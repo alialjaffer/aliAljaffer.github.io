@@ -25,14 +25,19 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+function certDateTime(label: string) {
+  const parsed = new Date(`1 ${label}`);
+  return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}`;
+}
+
 export default function Home() {
   const posts = [
     ...(getVisibleCaseStudies("blog") ?? []),
     ...(getVisibleCaseStudies("project") ?? []),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const latestPosts = posts.slice(0, 12);
-  const certs = [...certsData].sort((a, b) => b.order - a.order);
+  const visiblePosts = posts.slice(0, 12);
+  const certifications = [...certsData].sort((a, b) => b.order - a.order);
 
   return (
     <div className={`${styles.page} ${dmSans.variable} ${dmSerif.variable}`}>
@@ -40,68 +45,59 @@ export default function Home() {
         Skip to content
       </a>
 
-      <div className={styles.shell}>
-        <header>
+      <div className={styles.pageShell}>
+        <header className={styles.siteHeader}>
           <h1>Ali Aljaffer</h1>
-          <p className={styles.role}>Platform Engineer · Riyadh, KSA</p>
-          <nav aria-label="Links">
-            <ul className={styles.links}>
-              {contactData.map((contact) => (
-                <li key={contact.label}>
-                  <a
-                    className={styles.link}
-                    href={contact.value}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${contact.label} (opens in new tab)`}
-                  >
-                    {typeof contact.icon === "function" ? (
-                      <contact.icon aria-hidden="true" />
-                    ) : (
-                      <FontAwesomeIcon icon={contact.icon} aria-hidden="true" />
-                    )}
-                    <span>{contact.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <p className={styles.roleLine}>Platform Engineer · Riyadh, KSA</p>
+          <nav aria-label="Links" className={styles.linksRow}>
+            {contactData.map((contact) => (
+              <a
+                className={styles.profileLink}
+                href={contact.value}
+                key={contact.label}
+                rel="noreferrer"
+                target="_blank"
+                aria-label={`${contact.label} (opens in new tab)`}
+              >
+                {typeof contact.icon === "function" ? (
+                  <contact.icon aria-hidden="true" />
+                ) : (
+                  <FontAwesomeIcon aria-hidden="true" icon={contact.icon} />
+                )}
+                <span>{contact.label}</span>
+              </a>
+            ))}
           </nav>
         </header>
 
-        <main id="main-content" className={styles.main}>
-          <div className={styles.columns}>
-            <div className={styles.left}>
+        <main id="main-content">
+          <div className={styles.contentGrid}>
+            <div className={styles.introColumn}>
               <section aria-labelledby="about-heading">
-                <h2 id="about-heading" className={styles.sectionTitle}>
-                  About
-                </h2>
-                <p className={styles.about}>
+                <h2 id="about-heading">About</h2>
+                <p>
                   I started as a web developer and slowly fell down the
                   infrastructure rabbit hole - these days I build and run cloud
                   platforms in Riyadh for Saudi AZM.
                 </p>
               </section>
 
-              <section
-                aria-labelledby="certifications-heading"
-                className={styles.certs}
-              >
-                <h2 id="certifications-heading" className={styles.sectionTitle}>
-                  Certifications
-                </h2>
-                <ul className={styles.certList}>
-                  {certs.map((cert) => (
-                    <li key={cert.name} className={styles.certRow}>
+              <section aria-labelledby="certifications-heading">
+                <h2 id="certifications-heading">Certifications</h2>
+                <ul className={styles.certificationList}>
+                  {certifications.map((certification) => (
+                    <li key={certification.name}>
                       <a
-                        className={styles.certName}
-                        href={cert.url}
-                        target="_blank"
+                        className={styles.certificationLink}
+                        href={certification.url}
                         rel="noreferrer"
-                        aria-label={`${cert.name} (opens in new tab)`}
+                        target="_blank"
                       >
-                        {cert.name}
+                        <span>{certification.short ?? certification.name}</span>
+                        <time dateTime={certDateTime(certification.date)}>
+                          {certification.date}
+                        </time>
                       </a>
-                      <span className={styles.certDate}>{cert.date}</span>
                     </li>
                   ))}
                 </ul>
@@ -109,27 +105,25 @@ export default function Home() {
             </div>
 
             <section aria-labelledby="posts-heading">
-              <h2 id="posts-heading" className={styles.sectionTitle}>
-                Posts
-              </h2>
+              <h2 id="posts-heading">Posts</h2>
               <ul className={styles.postList}>
-                {latestPosts.map((post) => (
-                  <li key={post.caseStudyId}>
+                {visiblePosts.map((post) => (
+                  <li className={styles.postRow} key={post.caseStudyId}>
                     <Link
-                      className={styles.postRow}
+                      className={styles.postLink}
                       href={`/case-study/${post.caseStudyId}`}
                     >
                       <span className={styles.postTitle}>{post.name}</span>
-                      <span className={styles.leader} aria-hidden="true" />
-                      <time className={styles.postDate} dateTime={post.date}>
+                      <span aria-hidden="true" className={styles.postLeader} />
+                      <time dateTime={post.date}>
                         {dateFormat.format(new Date(post.date))}
                       </time>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <Link className={styles.archive} href="/archive">
-                All {posts.length} posts →
+              <Link className={styles.archiveLink} href="/archive">
+                All {posts.length} posts <span aria-hidden="true">→</span>
               </Link>
             </section>
           </div>

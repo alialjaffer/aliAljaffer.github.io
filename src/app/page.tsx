@@ -64,7 +64,7 @@ export default function Home() {
                 ) : (
                   <FontAwesomeIcon aria-hidden="true" icon={contact.icon} />
                 )}
-                <span>{contact.label}</span>
+                <span>{contact.label.toLowerCase()}</span>
               </a>
             ))}
           </nav>

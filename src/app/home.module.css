@@ -93,6 +93,8 @@
   gap: 0 22px;
   margin-top: 8px;
   font-family: var(--font-text), system-ui, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
 }
 
 .profileLink {

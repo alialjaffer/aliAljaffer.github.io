@@ -92,6 +92,7 @@
   align-items: center;
   gap: 0 22px;
   margin-top: 8px;
+  font-family: var(--font-text), system-ui, sans-serif;
 }
 
 .profileLink {

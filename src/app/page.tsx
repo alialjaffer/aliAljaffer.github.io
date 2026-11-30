@@ -3,6 +3,7 @@ import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { certsData, contactData } from "@/data/profile";
 import { getVisibleCaseStudies } from "@/lib/case-studies";
+import RandomArsenalIcon from "@/app/components/RandomArsenalIcon";
 import styles from "./home.module.css";
 
 const dmSans = DM_Sans({
@@ -47,7 +48,12 @@ export default function Home() {
 
       <div className={styles.pageShell}>
         <header className={styles.siteHeader}>
-          <h1>Ali Aljaffer</h1>
+          <div className={styles.headerTop}>
+            <h1>Ali Aljaffer</h1>
+            <div className={styles.arsenal}>
+              <RandomArsenalIcon />
+            </div>
+          </div>
           <p className={styles.roleLine}>Platform Engineer · Riyadh, KSA</p>
           <nav aria-label="Links" className={styles.linksRow}>
             {contactData.map((contact) => (
@@ -72,39 +78,22 @@ export default function Home() {
 
         <main id="main-content">
           <div className={styles.contentGrid}>
-            <div className={styles.introColumn}>
-              <section aria-labelledby="about-heading">
-                <h2 id="about-heading">About</h2>
-                <p>
-                  I started as a web developer and slowly fell down the
-                  infrastructure rabbit hole - these days I build and run cloud
-                  platforms in Riyadh for Saudi AZM.
-                </p>
-              </section>
+            <section
+              className={styles.aboutSection}
+              aria-labelledby="about-heading"
+            >
+              <h2 id="about-heading">About</h2>
+              <p>
+                I started as a web developer and slowly fell down the
+                infrastructure rabbit hole - these days I build and run cloud
+                platforms in Riyadh for Saudi AZM.
+              </p>
+            </section>
 
-              <section aria-labelledby="certifications-heading">
-                <h2 id="certifications-heading">Certifications</h2>
-                <ul className={styles.certificationList}>
-                  {certifications.map((certification) => (
-                    <li key={certification.name}>
-                      <a
-                        className={styles.certificationLink}
-                        href={certification.url}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        <span>{certification.short ?? certification.name}</span>
-                        <time dateTime={certDateTime(certification.date)}>
-                          {certification.date}
-                        </time>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-
-            <section aria-labelledby="posts-heading">
+            <section
+              className={styles.postsSection}
+              aria-labelledby="posts-heading"
+            >
               <h2 id="posts-heading">Posts</h2>
               <ul className={styles.postList}>
                 {visiblePosts.map((post) => (
@@ -125,6 +114,30 @@ export default function Home() {
               <Link className={styles.archiveLink} href="/archive">
                 All {posts.length} posts <span aria-hidden="true">→</span>
               </Link>
+            </section>
+
+            <section
+              className={styles.certificationsSection}
+              aria-labelledby="certifications-heading"
+            >
+              <h2 id="certifications-heading">Certifications</h2>
+              <ul className={styles.certificationList}>
+                {certifications.map((certification) => (
+                  <li key={certification.name}>
+                    <a
+                      className={styles.certificationLink}
+                      href={certification.url}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <span>{certification.short ?? certification.name}</span>
+                      <time dateTime={certDateTime(certification.date)}>
+                        {certification.date}
+                      </time>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </section>
           </div>
         </main>

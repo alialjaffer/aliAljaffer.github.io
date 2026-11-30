@@ -82,6 +82,24 @@
   line-height: 1.2;
 }
 
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.arsenal {
+  display: flex;
+  justify-content: flex-end;
+  transform: scale(0.9);
+  transform-origin: center right;
+}
+
+.arsenal svg {
+  color: #171717;
+}
+
 .roleLine {
   color: #555555;
 }
@@ -115,14 +133,23 @@
   display: grid;
   grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
   column-gap: 64px;
-  row-gap: 32px;
+  row-gap: 28px;
   margin-top: clamp(36px, 5vh, 48px);
 }
 
-.introColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.aboutSection {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.certificationsSection {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.postsSection {
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 
 .certificationLink {
@@ -202,18 +229,14 @@
   }
 
   .contentGrid {
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 28px;
-    row-gap: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
     margin-top: 32px;
   }
 
-  .introColumn {
-    gap: 24px;
-  }
-
   .certificationLink {
-    min-height: 44px;
+    min-height: 32px;
     font-size: 0.875rem;
   }
 

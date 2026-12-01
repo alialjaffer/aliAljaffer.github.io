@@ -3,13 +3,9 @@ export default function Loading() {
     <div
       role="status"
       aria-label="Loading"
-      className="min-h-screen flex items-center justify-center"
+      className="flex min-h-dvh items-center justify-center text-sm text-[#52525b]"
     >
-      <div className="flex space-x-2" aria-hidden="true">
-        <div className="w-3 h-3 rounded-full bounce-dot bg-dot-1"></div>
-        <div className="w-3 h-3 rounded-full bounce-dot bg-dot-2"></div>
-        <div className="w-3 h-3 rounded-full bounce-dot bg-dot-3"></div>
-      </div>
+      Loading...
     </div>
   );
 }

@@ -1,24 +1,9 @@
 import Link from "next/link";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { certsData, contactData } from "@/data/profile";
 import { getVisibleCaseStudies } from "@/lib/case-studies";
 import RandomArsenalIcon from "@/app/components/RandomArsenalIcon";
 import styles from "./home.module.css";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const dmSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-dm-serif",
-  display: "swap",
-});
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -41,7 +26,7 @@ export default function Home() {
   const certifications = [...certsData].sort((a, b) => b.order - a.order);
 
   return (
-    <div className={`${styles.page} ${dmSans.variable} ${dmSerif.variable}`}>
+    <div className={styles.page}>
       <a className={styles.skipLink} href="#main-content">
         Skip to content
       </a>

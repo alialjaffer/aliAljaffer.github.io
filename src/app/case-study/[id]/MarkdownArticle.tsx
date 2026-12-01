@@ -63,7 +63,7 @@ export default function MarkdownArticle({
   })();
 
   return (
-    <div className="markdown-content prose prose-invert">
+    <div className="markdown-content">
       <Markdown
         remarkPlugins={remarkPlugins}
         rehypePlugins={rehypePlugins}

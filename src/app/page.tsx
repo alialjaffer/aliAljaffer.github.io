@@ -23,7 +23,7 @@ export default function Home() {
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const visiblePosts = posts.slice(0, 12);
-  const certifications = [...certsData].sort((a, b) => b.order - a.order);
+  const certifications = certsData.toSorted((a, b) => b.order - a.order);
 
   return (
     <div className={styles.page}>
@@ -40,7 +40,7 @@ export default function Home() {
             </div>
           </div>
           <p className={styles.roleLine}>Platform Engineer · Riyadh, KSA</p>
-          <nav aria-label="Links" className={styles.linksRow}>
+          <nav aria-label="Social links" className={styles.linksRow}>
             {contactData.map((contact) => (
               <a
                 className={styles.profileLink}
@@ -61,7 +61,7 @@ export default function Home() {
           </nav>
         </header>
 
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <div className={styles.contentGrid}>
             <section
               className={styles.aboutSection}

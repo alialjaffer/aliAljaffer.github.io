@@ -49,14 +49,14 @@ export default function TerminalImage({
 
   if (status === "error") {
     return (
-      <figure className={`my-7 max-w-full ${className}`}>
+      <figure className={`my-6 max-w-full ${className}`}>
         <div
           role="img"
           aria-label={imageAlt}
           className="img-placeholder w-full "
           style={{
             aspectRatio: `${imageWidth} / ${imageHeight}`,
-            maxHeight: "60vh",
+            maxHeight: "60dvh",
           }}
         >
           <span>Image unavailable · {imageSrc.split("/").pop()}</span>
@@ -72,7 +72,7 @@ export default function TerminalImage({
 
   return (
     <>
-      <figure className={`my-7 max-w-full ${className}`}>
+      <figure className={`my-6 max-w-full ${className}`}>
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
@@ -91,7 +91,7 @@ export default function TerminalImage({
             sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 75vw, 50vw"
             priority={priority}
             style={{
-              maxHeight: "60vh",
+              maxHeight: "60dvh",
               objectFit: "contain",
               ...(status === "loading" && {
                 aspectRatio: `${imageWidth} / ${imageHeight}`,
@@ -108,7 +108,7 @@ export default function TerminalImage({
       </figure>
 
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <div className="flex flex-col items-center gap-3 max-w-[92vw] max-h-[90vh]">
+        <div className="flex flex-col items-center gap-3 max-w-[92dvw] max-h-[90dvh]">
           <div className=" p-1 min-h-0">
             <a
               href={imageSrc}
@@ -127,15 +127,15 @@ export default function TerminalImage({
                 style={{
                   width: "auto",
                   height: "auto",
-                  maxWidth: "88vw",
-                  maxHeight: caption ? "78vh" : "86vh",
+                  maxWidth: "88dvw",
+                  maxHeight: caption ? "78dvh" : "86dvh",
                 }}
               />
             </a>
           </div>
 
           {caption && (
-            <p className="text-neutral-300 text-xs text-center max-w-[88vw] break-words  pt-2">
+            <p className="text-neutral-300 text-xs text-center max-w-[88dvw] break-words  pt-2">
               {caption}
             </p>
           )}

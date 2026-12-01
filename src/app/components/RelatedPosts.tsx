@@ -6,7 +6,7 @@ export default function RelatedPosts({ items }: { items: CaseStudy[] }) {
   if (items.length === 0) return null;
 
   return (
-    <section aria-labelledby="related-heading" className="mt-12">
+    <section aria-labelledby="related-heading" className="mt-10">
       <SectionLabel id="related-heading" line="weak">
         Related
       </SectionLabel>

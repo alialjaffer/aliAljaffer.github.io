@@ -20,7 +20,6 @@ export default function PostRow({
   return (
     <Link
       href={`/case-study/${item.caseStudyId}`}
-      aria-label={`${item.name} - read more`}
       className="group flex min-h-11 items-center gap-2.5 text-base sm:min-h-8"
     >
       {showIcon && Icon && (

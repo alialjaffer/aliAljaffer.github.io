@@ -42,19 +42,20 @@ export default function ArchivePage() {
     <Layout>
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[760px] flex-1 px-5 pb-12 pt-8 sm:px-6"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[860px] flex-1 px-5 pb-10 pt-6 sm:px-6"
       >
         <BackLink href="/">← Home</BackLink>
 
-        <header className="mt-10 border-b border-[#e5e5e5] pb-5">
-          <h1 className="text-[2.3rem]">Archive</h1>
+        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+          <h1>Archive</h1>
           <p className="mt-2 text-sm text-[#52525b]">
             {items.length} {items.length === 1 ? "entry" : "entries"} ·
             everything, by year
           </p>
         </header>
 
-        <div className="mt-8 space-y-8">
+        <div className="mt-6 space-y-6">
           {years.map((year) => (
             <section key={year} aria-labelledby={`year-${year}`}>
               <SectionLabel id={`year-${year}`} note={`${byYear.get(year)!.length}`}>

@@ -17,7 +17,7 @@ main {
   --color-canvas-overlay: #ffffff;
   --color-canvas-inset: #fafafa;
   --color-canvas-subtle: #f4f4f5;
-  --color-border-default: #d4d4d8;
+  --color-border-default: #71717a;
   --color-border-muted: #e5e7eb;
   --color-neutral-muted: #e5e5e580;
   --color-accent-fg: #171717;
@@ -26,11 +26,11 @@ main {
   --color-accent-subtle: #f5f5f5;
   --color-btn-text: #111111;
   --color-btn-bg: #fafafa;
-  --color-btn-border: #d4d4d8;
+  --color-btn-border: #71717a;
   --color-btn-hover-bg: #f0f0f0;
-  --color-btn-hover-border: #a1a1aa;
+  --color-btn-hover-border: #52525b;
   --color-btn-active-bg: #e5e5e5;
-  --color-btn-active-border: #a1a1aa;
+  --color-btn-active-border: #52525b;
   --color-btn-selected-bg: #e5e5e5;
   --color-btn-primary-text: #fafafa;
   --color-btn-primary-bg: #171717;
@@ -71,14 +71,14 @@ export default function GiscusComments() {
     container.appendChild(script);
 
     return () => {
-      container.innerHTML = "";
+      container.replaceChildren();
     };
   }, []);
 
   return (
     <section
       aria-labelledby="comments-heading"
-      className="mt-12 border-t border-[#e5e5e5] pt-6"
+      className="mt-10 border-t border-[#e5e5e5] pt-6"
     >
       <h2
         id="comments-heading"

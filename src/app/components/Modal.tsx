@@ -46,7 +46,7 @@ export default function Modal({
         [×]
       </button>
       <div
-        className="max-w-[92vw] max-h-[90vh]"
+        className="max-w-[92dvw] max-h-[90dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {children}

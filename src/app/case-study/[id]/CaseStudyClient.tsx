@@ -20,7 +20,7 @@ interface CaseStudyProps {
   caseStudy: CaseStudy & { content: string };
   relatedPosts?: CaseStudy[];
   hasMath?: boolean;
-  headings: { text: string; slug: string }[];
+  headings: { text: string; slug: string; level: number }[];
   readingMinutes: number;
 }
 
@@ -36,18 +36,19 @@ export default function CaseStudyClient({
     <Layout>
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[760px] flex-1 px-5 pb-12 pt-8 sm:px-6"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[860px] flex-1 px-5 pb-10 pt-6 sm:px-6"
       >
         <BackLink href="/">← Home</BackLink>
 
-        <div className="mt-10">
+        <div className="mt-6">
           <CaseStudyHeader
             caseStudy={caseStudy}
             readingMinutes={readingMinutes}
           />
           <CaseStudyToc headings={headings} />
 
-          <div className="mt-10">
+          <div className="mt-6">
             {hasMath ? (
               <ArticleBodyMath content={caseStudy.content} />
             ) : (
@@ -58,7 +59,7 @@ export default function CaseStudyClient({
           {caseStudy.images?.some(
             (project_image) => project_image.url.length > 1,
           ) && (
-            <div className="markdown-content mt-12">
+            <div className="markdown-content mt-8">
               <h2 id="screenshots">Screenshots</h2>
               {caseStudy.images.map((image) =>
                 image.url.length > 0 ? (

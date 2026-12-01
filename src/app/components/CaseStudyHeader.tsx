@@ -27,9 +27,9 @@ export default function CaseStudyHeader({
   const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`;
 
   return (
-    <header className="pb-8">
-      <h1 className="text-[2.3rem] leading-[1.15]">{caseStudy.name}</h1>
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#52525b]">
+    <header className="pb-4">
+      <h1 className="leading-[1.15]">{caseStudy.name}</h1>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#52525b]">
         <time dateTime={caseStudy.date}>{formattedDate}</time>
         <span aria-hidden="true">·</span>
         <span>{readingMinutes} min read</span>
@@ -41,7 +41,7 @@ export default function CaseStudyHeader({
                 <Link
                   key={tag}
                   href={`/tags/${tagToSlug(tag)}/`}
-                  className="hover:text-[#171717] hover:underline hover:underline-offset-4"
+                  className="inline-flex min-h-6 items-center hover:text-[#171717] hover:underline hover:underline-offset-4"
                 >
                   #{tagToSlug(tag)}
                 </Link>

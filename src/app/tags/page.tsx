@@ -33,18 +33,19 @@ export default function TagsIndexPage() {
     <Layout>
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[760px] flex-1 px-5 pb-12 pt-8 sm:px-6"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[860px] flex-1 px-5 pb-10 pt-6 sm:px-6"
       >
         <BackLink href="/">← Home</BackLink>
 
-        <header className="mt-10 border-b border-[#e5e5e5] pb-5">
-          <h1 className="text-[2.3rem]">Tags</h1>
+        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+          <h1>Tags</h1>
           <p className="mt-2 text-sm text-[#52525b]">
             {tagCounts.length} {tagCounts.length === 1 ? "tag" : "tags"} in use
           </p>
         </header>
 
-        <ul className="mt-6">
+        <ul className="mt-4">
           {tagCounts.map(({ tag, count }) => (
             <li key={tag}>
               <Link

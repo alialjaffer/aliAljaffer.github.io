@@ -68,7 +68,7 @@ export default async function CaseStudyPage({
   const relatedPosts = getRelatedCaseStudies(caseStudy);
   const headings = extractHeadings(content);
   if (caseStudy.images?.some((image) => image.url.length > 1))
-    headings.push({ text: "Screenshots", slug: "screenshots" });
+    headings.push({ text: "Screenshots", slug: "screenshots", level: 2 });
   const url = `${SITE_URL}/case-study/${id}/`;
   const jsonLd = {
     "@context": "https://schema.org",

@@ -26,14 +26,10 @@ export default function RandomArsenalIcon() {
   // square crest, 44px); right-aligned so the icon hugs the same edge.
   return (
     <span className="flex items-center justify-end w-16 h-11 shrink-0">
-      {showCannon === null ? null : showCannon ? (
         <ArsenalCannonIcon
           className={`h-7 w-auto ${color}`}
           aria-hidden={true}
         />
-      ) : (
-        <ArsenalIcon className={`w-11 h-11 ${color}`} aria-hidden={true} />
-      )}
     </span>
   );
 }

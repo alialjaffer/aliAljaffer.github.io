@@ -39,6 +39,36 @@ const FONTS = [
     stack: "var(--font-public-sans), Arial, Helvetica, sans-serif",
   },
   {
+    value: "instrument",
+    label: "Instrument Sans",
+    stack: "var(--font-instrument), Arial, Helvetica, sans-serif",
+  },
+  {
+    value: "figtree",
+    label: "Figtree",
+    stack: "var(--font-figtree), Arial, Helvetica, sans-serif",
+  },
+  {
+    value: "onest",
+    label: "Onest",
+    stack: "var(--font-onest), Arial, Helvetica, sans-serif",
+  },
+  {
+    value: "atkinson",
+    label: "Atkinson Hyperlegible",
+    stack: "var(--font-atkinson), Arial, Helvetica, sans-serif",
+  },
+  {
+    value: "lexend",
+    label: "Lexend",
+    stack: "var(--font-lexend), Arial, Helvetica, sans-serif",
+  },
+  {
+    value: "source-serif",
+    label: "Source Serif 4",
+    stack: "var(--font-source-serif), Georgia, serif",
+  },
+  {
     value: "system",
     label: "System UI",
     stack: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',

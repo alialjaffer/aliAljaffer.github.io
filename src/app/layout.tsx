@@ -11,6 +11,12 @@ import {
   Source_Sans_3,
   Manrope,
   Public_Sans,
+  Instrument_Sans,
+  Figtree,
+  Onest,
+  Atkinson_Hyperlegible,
+  Lexend,
+  Source_Serif_4,
 } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -151,6 +157,54 @@ const publicSansFont = Public_Sans({
   preload: false,
 });
 
+const instrumentFont = Instrument_Sans({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-instrument",
+  display: "swap",
+  preload: false,
+});
+
+const figtreeFont = Figtree({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-figtree",
+  display: "swap",
+  preload: false,
+});
+
+const onestFont = Onest({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-onest",
+  display: "swap",
+  preload: false,
+});
+
+const atkinsonFont = Atkinson_Hyperlegible({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
+  display: "swap",
+  preload: false,
+});
+
+const lexendFont = Lexend({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-lexend",
+  display: "swap",
+  preload: false,
+});
+
+const sourceSerifFont = Source_Serif_4({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-source-serif",
+  display: "swap",
+  preload: false,
+});
+
 export default function RootLayout({
   children,
 }: {
@@ -159,7 +213,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${textFont.variable} ${bodyFont.variable} ${displayFont.variable} ${geistFont.variable} ${interFont.variable} ${ibmPlexFont.variable} ${sourceSansFont.variable} ${manropeFont.variable} ${publicSansFont.variable}`}
+      className={`${textFont.variable} ${bodyFont.variable} ${displayFont.variable} ${geistFont.variable} ${interFont.variable} ${ibmPlexFont.variable} ${sourceSansFont.variable} ${manropeFont.variable} ${publicSansFont.variable} ${instrumentFont.variable} ${figtreeFont.variable} ${onestFont.variable} ${atkinsonFont.variable} ${lexendFont.variable} ${sourceSerifFont.variable}`}
       data-scroll-behavior="smooth"
     >
       <head>

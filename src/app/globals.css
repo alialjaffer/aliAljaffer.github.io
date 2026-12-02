@@ -21,7 +21,7 @@
 
 :root {
   color-scheme: light;
-  --font-body: var(--font-dm-sans), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-atkinson), Arial, Helvetica, sans-serif;
 }
 
 * {

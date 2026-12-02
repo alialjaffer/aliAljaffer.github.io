@@ -100,6 +100,7 @@ const bodyFont = DM_Sans({
   weight: "variable",
   variable: "--font-dm-sans",
   display: "swap",
+  preload: false,
 });
 
 const displayFont = DM_Serif_Display({
@@ -186,7 +187,6 @@ const atkinsonFont = Atkinson_Hyperlegible({
   weight: ["400", "700"],
   variable: "--font-atkinson",
   display: "swap",
-  preload: false,
 });
 
 const lexendFont = Lexend({

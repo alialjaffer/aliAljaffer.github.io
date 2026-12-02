@@ -75,8 +75,8 @@ const FONTS = [
   },
 ];
 
-const STORAGE_KEY = "body-font";
-const DEFAULT_FONT = FONTS[0];
+const STORAGE_KEY = "body-font-atkinson";
+const DEFAULT_FONT = FONTS.find((font) => font.value === "atkinson") ?? FONTS[0];
 
 function applyFont(stack: string) {
   document.documentElement.style.setProperty("--font-body", stack);

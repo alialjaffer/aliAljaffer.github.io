@@ -69,9 +69,16 @@
 }
 
 .pageShell {
-  width: min(100% - 3rem, 72.5rem);
+  width: 100%;
+  max-width: 53.75rem;
   margin: 0 auto;
-  padding: 2.625rem 0 3rem;
+  padding: 2.625rem 1.25rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .pageShell {
+    padding-inline: 1.5rem;
+  }
 }
 
 .siteHeader h1 {
@@ -261,7 +268,6 @@
 
 @media (max-width: 700px) {
   .pageShell {
-    width: min(100% - 2.5rem, 32.5rem);
     padding-top: 1.75rem;
   }
 

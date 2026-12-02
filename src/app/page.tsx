@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { certsData, contactData } from "@/data/profile";
+import { certsData, contactData, learning } from "@/data/profile";
 import { getVisibleCaseStudies } from "@/lib/case-studies";
 import RandomArsenalIcon from "@/app/components/RandomArsenalIcon";
 import styles from "./home.module.css";
@@ -59,6 +59,26 @@ export default function Home() {
               </a>
             ))}
           </nav>
+          {learning.length > 0 && (
+            <p className={styles.learning}>
+              <span>currently learning:</span>
+              {learning.map(({ name, url, icon: Icon }, index) => (
+                <span key={name} className={styles.learningItem}>
+                  {index > 0 && <span aria-hidden="true">·</span>}
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${name} (opens in new tab)`}
+                    className={styles.learningLink}
+                  >
+                    <Icon aria-hidden="true" />
+                    {name.toLowerCase()}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
         </header>
 
         <main id="main-content" tabIndex={-1}>

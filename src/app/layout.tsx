@@ -2,7 +2,16 @@ import type React from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import {
+  DM_Sans,
+  DM_Serif_Display,
+  Geist,
+  Inter,
+  IBM_Plex_Sans,
+  Source_Sans_3,
+  Manrope,
+  Public_Sans,
+} from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
@@ -11,6 +20,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import UmamiEvents from "./components/UmamiEvents";
 import { SITE_URL } from "@/lib/site";
 import { contactData } from "@/data/profile";
+import FontSwitcher from "./components/FontSwitcher";
 
 const title = "Ali Aljaffer - Platform Engineer";
 const description =
@@ -93,6 +103,54 @@ const displayFont = DM_Serif_Display({
   display: "swap",
 });
 
+const geistFont = Geist({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-geist",
+  display: "swap",
+  preload: false,
+});
+
+const interFont = Inter({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-inter",
+  display: "swap",
+  preload: false,
+});
+
+const ibmPlexFont = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-ibm-plex",
+  display: "swap",
+  preload: false,
+});
+
+const sourceSansFont = Source_Sans_3({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-source-sans",
+  display: "swap",
+  preload: false,
+});
+
+const manropeFont = Manrope({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-manrope",
+  display: "swap",
+  preload: false,
+});
+
+const publicSansFont = Public_Sans({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-public-sans",
+  display: "swap",
+  preload: false,
+});
+
 export default function RootLayout({
   children,
 }: {
@@ -101,7 +159,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${textFont.variable} ${bodyFont.variable} ${displayFont.variable}`}
+      className={`${textFont.variable} ${bodyFont.variable} ${displayFont.variable} ${geistFont.variable} ${interFont.variable} ${ibmPlexFont.variable} ${sourceSansFont.variable} ${manropeFont.variable} ${publicSansFont.variable}`}
       data-scroll-behavior="smooth"
     >
       <head>
@@ -114,7 +172,12 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
+        <div className="relative min-h-dvh">
+          <div className="absolute right-4 top-3 z-40">
+            <FontSwitcher />
+          </div>
+          {children}
+        </div>
         <UmamiEvents />
         <Script
           strategy="afterInteractive"

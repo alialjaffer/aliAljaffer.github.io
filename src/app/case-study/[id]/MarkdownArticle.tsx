@@ -6,7 +6,11 @@ import {
   type ReactNode,
 } from "react";
 import Markdown, { type Components } from "react-markdown";
-import { headingSlug, headingSource } from "@/lib/heading";
+import {
+  headingSlug,
+  headingSource,
+  uniqueHeadingSlug,
+} from "@/lib/heading";
 
 type Plugins = ComponentProps<typeof Markdown>["rehypePlugins"];
 
@@ -62,8 +66,10 @@ export default function MarkdownArticle({
     return null;
   })();
 
+  const slugCounts = new Map<string, number>();
+
   return (
-    <div className="markdown-content prose prose-invert">
+    <div className="markdown-content">
       <Markdown
         remarkPlugins={remarkPlugins}
         rehypePlugins={rehypePlugins}
@@ -90,7 +96,36 @@ export default function MarkdownArticle({
             h2: (props: { children?: ReactNode; node?: HastElement }) => {
               const raw = rawHeading(props.node, content);
               const text = raw ? raw : childrenToText(props.children);
-              return <h2 id={headingSlug(text)}>{props.children}</h2>;
+              return (
+                <h2 id={uniqueHeadingSlug(headingSlug(text), slugCounts)}>
+                  {props.children}
+                </h2>
+              );
+            },
+            h3: (props: { children?: ReactNode; node?: HastElement }) => {
+              const raw = rawHeading(props.node, content);
+              const text = raw ? raw : childrenToText(props.children);
+              return (
+                <h3 id={uniqueHeadingSlug(headingSlug(text), slugCounts)}>
+                  {props.children}
+                </h3>
+              );
+            },
+            h4: (props: { children?: ReactNode; node?: HastElement }) => {
+              const raw = rawHeading(props.node, content);
+              const text = raw ? raw : childrenToText(props.children);
+              return (
+                <h4 id={uniqueHeadingSlug(headingSlug(text), slugCounts)}>
+                  {props.children}
+                </h4>
+              );
+            },
+            pre: (
+              props: React.HTMLAttributes<HTMLPreElement> & { node?: unknown },
+            ) => {
+              const { node, ...rest } = props;
+              void node;
+              return <pre {...rest} tabIndex={0} />;
             },
             p: "div",
             a: (

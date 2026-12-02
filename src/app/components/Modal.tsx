@@ -40,13 +40,13 @@ export default function Modal({
     >
       <button
         onClick={onClose}
-        className="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 text-xs font-bold tracking-[0.2em] uppercase text-neutral-50 hover:opacity-75 font-mono"
+        className="fixed right-4 top-4 z-10 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-50 hover:opacity-75 sm:right-6 sm:top-6"
         aria-label="Close"
       >
         [×]
       </button>
       <div
-        className="max-w-[92vw] max-h-[90vh]"
+        className="max-w-[92dvw] max-h-[90dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {children}

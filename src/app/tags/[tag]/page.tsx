@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Layout from "@/app/components/Layout";
 import BackLink from "@/app/components/BackLink";
-import ThemeToggle from "@/app/components/ThemeToggle";
-import SectionLabel from "@/app/components/SectionLabel";
 import PostRow from "@/app/components/PostRow";
 import Footer from "@/app/components/Footer";
 import NotFound from "@/app/not-found";
@@ -57,35 +55,27 @@ export default async function TagPage({
 
   return (
     <Layout>
-      <div className="sticky top-0 left-0 w-full z-50 bg-terminal-bg border-b border-terminal-border px-6 py-3 flex items-center gap-4">
-        <div className="flex-1 min-w-0">
-          <BackLink href="/">← HOME</BackLink>
-        </div>
-        <div className="flex-1 min-w-0 flex justify-end">
-          <ThemeToggle />
-        </div>
-      </div>
-
       <main
         id="main-content"
-        className="w-full flex-1 max-w-4xl mx-auto px-6 py-8"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[53.75rem] flex-1 px-5 pb-10 pt-6 sm:px-6"
       >
-        <header className="pb-6 border-b border-terminal-accent">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-terminal-accent">
-            #{tagToSlug(tag)}
-          </h1>
-          <p className="text-xs text-muted mt-2">
+        <BackLink href="/">← Home</BackLink>
+
+        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+          <h1>#{tagToSlug(tag)}</h1>
+          <p className="mt-2 text-sm text-[#52525b]">
             {items.length} {items.length === 1 ? "post" : "posts"}
           </p>
         </header>
-        <div className="mt-8">
-          <SectionLabel line="weak">Posts</SectionLabel>
-          <div className="space-y-2.5">
-            {items.map((item) => (
-              <PostRow key={item.caseStudyId} item={item} />
-            ))}
-          </div>
-        </div>
+
+        <ul className="mt-4">
+          {items.map((item) => (
+            <li key={item.caseStudyId}>
+              <PostRow item={item} />
+            </li>
+          ))}
+        </ul>
       </main>
       <Footer />
     </Layout>

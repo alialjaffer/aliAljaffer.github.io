@@ -1,37 +1,132 @@
-import SiteHeader from "@/app/components/SiteHeader";
-import BrandPlate from "@/app/components/BrandPlate";
-import AboutSection from "@/app/components/AboutSection";
-import CertsSection from "@/app/components/CertsSection";
-import CaseStudySection from "@/app/components/CaseStudySection";
-import Footer from "@/app/components/Footer";
+import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { certsData, contactData } from "@/data/profile";
 import { getVisibleCaseStudies } from "@/lib/case-studies";
+import RandomArsenalIcon from "@/app/components/RandomArsenalIcon";
+import styles from "./home.module.css";
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function certDateTime(label: string) {
+  const parsed = new Date(`1 ${label}`);
+  return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}`;
+}
 
 export default function Home() {
-  // Blog and projects are one merged list now: everything, newest first.
   const posts = [
     ...(getVisibleCaseStudies("blog") ?? []),
     ...(getVisibleCaseStudies("project") ?? []),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+  const visiblePosts = posts.slice(0, 12);
+  const certifications = certsData.toSorted((a, b) => b.order - a.order);
+
   return (
-    <div className="text-fg font-mono min-h-dvh flex flex-col">
-      <SiteHeader />
-      <BrandPlate />
+    <div className={styles.page}>
+      <a className={styles.skipLink} href="#main-content">
+        Skip to content
+      </a>
 
-      <main
-        id="main-content"
-        className="w-full max-w-4xl mx-auto px-6 pt-5 pb-6 flex-1 flex flex-col gap-6"
-      >
-        <AboutSection />
-        <CaseStudySection
-          id="blog-heading"
-          title="Blog"
-          items={posts}
-        />
-        <CertsSection />
-      </main>
+      <div className={styles.pageShell}>
+        <header className={styles.siteHeader}>
+          <div className={styles.headerTop}>
+            <h1>Ali Aljaffer</h1>
+            <div className={styles.arsenal}>
+              <RandomArsenalIcon />
+            </div>
+          </div>
+          <p className={styles.roleLine}>Platform Engineer · Riyadh, KSA</p>
+          <nav aria-label="Social links" className={styles.linksRow}>
+            {contactData.map((contact) => (
+              <a
+                className={styles.profileLink}
+                href={contact.value}
+                key={contact.label}
+                rel="noreferrer"
+                target="_blank"
+                aria-label={`${contact.label} (opens in new tab)`}
+              >
+                {typeof contact.icon === "function" ? (
+                  <contact.icon aria-hidden="true" />
+                ) : (
+                  <FontAwesomeIcon aria-hidden="true" icon={contact.icon} />
+                )}
+                <span>{contact.label.toLowerCase()}</span>
+              </a>
+            ))}
+          </nav>
+        </header>
 
-      <Footer />
+        <main id="main-content" tabIndex={-1}>
+          <div className={styles.contentGrid}>
+            <section
+              className={styles.aboutSection}
+              aria-labelledby="about-heading"
+            >
+              <h2 id="about-heading">About</h2>
+              <p>
+                I started as a web developer and slowly fell down the
+                infrastructure rabbit hole - these days I build and run cloud
+                platforms in Riyadh for Saudi AZM.
+              </p>
+            </section>
+
+            <section
+              className={styles.postsSection}
+              aria-labelledby="posts-heading"
+            >
+              <h2 id="posts-heading">Posts</h2>
+              <ul className={styles.postList}>
+                {visiblePosts.map((post) => (
+                  <li className={styles.postRow} key={post.caseStudyId}>
+                    <Link
+                      className={styles.postLink}
+                      href={`/case-study/${post.caseStudyId}`}
+                    >
+                      <span className={styles.postTitle}>{post.name}</span>
+                      <span aria-hidden="true" className={styles.postLeader} />
+                      <time dateTime={post.date}>
+                        {dateFormat.format(new Date(post.date))}
+                      </time>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link className={styles.archiveLink} href="/archive">
+                All {posts.length} posts <span aria-hidden="true">→</span>
+              </Link>
+            </section>
+
+            <section
+              className={styles.certificationsSection}
+              aria-labelledby="certifications-heading"
+            >
+              <h2 id="certifications-heading">Certifications</h2>
+              <ul className={styles.certificationList}>
+                {certifications.map((certification) => (
+                  <li key={certification.name}>
+                    <a
+                      className={styles.certificationLink}
+                      href={certification.url}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <span>{certification.short ?? certification.name}</span>
+                      <time dateTime={certDateTime(certification.date)}>
+                        {certification.date}
+                      </time>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

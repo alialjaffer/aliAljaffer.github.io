@@ -1,56 +1,76 @@
-"use client";
-import { useEffect, useRef } from "react";
-import ScrollableList from "@/app/components/ScrollableList";
-import CaseStudyTocMenu from "@/app/components/CaseStudyTocMenu";
-import { useActiveHeading } from "@/app/components/useActiveHeading";
+interface TocHeading {
+  text: string;
+  slug: string;
+  level: number;
+}
 
 interface CaseStudyTocProps {
-  headings: { text: string; slug: string }[];
+  headings: TocHeading[];
+}
+
+function numberHeadings(headings: TocHeading[]) {
+  let top = 0;
+  let sub = 0;
+  let subsub = 0;
+
+  return headings.map((heading) => {
+    if (heading.level === 2) {
+      top += 1;
+      sub = 0;
+      subsub = 0;
+      return { ...heading, number: String(top).padStart(2, "0") };
+    }
+    if (heading.level === 3) {
+      sub += 1;
+      subsub = 0;
+      return { ...heading, number: `${String(top).padStart(2, "0")}.${sub}` };
+    }
+    subsub += 1;
+    return {
+      ...heading,
+      number: `${String(top).padStart(2, "0")}.${sub}.${subsub}`,
+    };
+  });
 }
 
 export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
-  const active = useActiveHeading(headings.map((h) => h.slug));
-  const chipRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-
-  useEffect(() => {
-    if (!active) return;
-    chipRefs.current[active]?.scrollIntoView({
-      inline: "nearest",
-      block: "nearest",
-    });
-  }, [active]);
-
   if (headings.length < 2) return null;
 
   return (
-    <nav aria-label="On this page" className="min-w-0 flex-1">
-      <CaseStudyTocMenu
-        headings={headings}
-        active={active}
-        className="md:hidden"
-      />
-      <ScrollableList
-        direction="horizontal"
-        className="hidden md:flex items-center gap-4 overflow-x-auto snap-x snap-proximity py-2.5 scrollbar-hidden"
-      >
-        {headings.map((h) => (
-          <a
-            key={h.slug}
-            href={`#${h.slug}`}
-            ref={(el) => {
-              chipRefs.current[h.slug] = el;
-            }}
-            aria-current={active === h.slug ? "true" : undefined}
-            className={`brand-label whitespace-nowrap snap-start ${
-              active === h.slug
-                ? "brand-pill font-bold text-fg"
-                : "text-muted hover:text-fg"
+    <nav
+      aria-label="On this page"
+      className="mt-4 border-y border-[#e5e5e5] py-3"
+    >
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
+        On this page
+      </p>
+      <ul className="mt-2 md:columns-2 md:gap-x-8">
+        {numberHeadings(headings).map((heading) => (
+          <li
+            key={heading.slug}
+            className={`break-inside-avoid py-0.5 ${
+              heading.level === 3
+                ? "pl-3"
+                : heading.level === 4
+                  ? "pl-6"
+                  : ""
             }`}
           >
-            {h.text}
-          </a>
+            <a
+              href={`#${heading.slug}`}
+              className="flex min-h-6 items-center gap-2 text-sm text-[#52525b] hover:text-[#171717] hover:underline hover:underline-offset-4"
+            >
+              <span
+                aria-hidden="true"
+                className="min-w-12 shrink-0 text-right text-xs tabular-nums text-[#71717a]"
+              >
+                {heading.number}
+              </span>
+              <span>{heading.text}</span>
+            </a>
+          </li>
         ))}
-      </ScrollableList>
+      </ul>
     </nav>
   );
 }

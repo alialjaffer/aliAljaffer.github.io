@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import type { CaseStudy } from "@/app/types";
@@ -28,55 +27,49 @@ export default function CaseStudyHeader({
   const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`;
 
   return (
-    <header className="pb-6">
-      <ViewTransition name={`title-${caseStudy.caseStudyId}`} share="morph">
-      <h1 className="text-balance leading-tight text-terminal-accent text-[2rem] md:text-[length:var(--brand-h1-size)]">
-        {caseStudy.name}
-      </h1>
-      </ViewTransition>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mt-3">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-          <time dateTime={caseStudy.date}>{formattedDate}</time>
-          <span aria-hidden="true">·</span>
-          <span>{readingMinutes} min read</span>
-          {caseStudy.tags.length > 0 && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="flex flex-wrap gap-x-1.5 gap-y-1.5 font-mono">
-                {caseStudy.tags.map((tag) => (
-                  <Link
-                    key={tag}
-                    href={`/tags/${tagToSlug(tag)}/`}
-                    className="brand-tag hover:underline hover:text-fg"
-                  >
-                    #{tagToSlug(tag)}
-                  </Link>
-                ))}
-              </span>
-            </>
-          )}
-        </div>
-        <div className="flex items-center gap-1 text-xs text-muted">
+    <header className="pb-4">
+      <h1 className="leading-[1.15]">{caseStudy.name}</h1>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#52525b]">
+        <time dateTime={caseStudy.date}>{formattedDate}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingMinutes} min read</span>
+        {caseStudy.tags.length > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span className="flex flex-wrap gap-x-3 gap-y-1">
+              {caseStudy.tags.map((tag) => (
+                <Link
+                  key={tag}
+                  href={`/tags/${tagToSlug(tag)}/`}
+                  className="inline-flex min-h-6 items-center hover:text-[#171717] hover:underline hover:underline-offset-4"
+                >
+                  #{tagToSlug(tag)}
+                </Link>
+              ))}
+            </span>
+          </>
+        )}
+        <span className="flex items-center gap-1 sm:ml-auto">
           <span className="mr-1">Share</span>
           <a
             href={xShareUrl}
             target="_blank"
             rel="noreferrer"
             aria-label="Share on X"
-            className="inline-flex size-7 items-center justify-center hover:text-fg"
+            className="inline-flex size-11 items-center justify-center hover:bg-[#f4f4f5] hover:text-[#171717] sm:size-8"
           >
-            <FontAwesomeIcon icon={faXTwitter} className="size-3.5" />
+            <FontAwesomeIcon icon={faXTwitter} className="size-4" />
           </a>
           <a
             href={linkedInShareUrl}
             target="_blank"
             rel="noreferrer"
             aria-label="Share on LinkedIn"
-            className="inline-flex size-7 items-center justify-center hover:text-fg"
+            className="inline-flex size-11 items-center justify-center hover:bg-[#f4f4f5] hover:text-[#171717] sm:size-8"
           >
-            <FontAwesomeIcon icon={faLinkedin} className="size-3.5" />
+            <FontAwesomeIcon icon={faLinkedin} className="size-4" />
           </a>
-        </div>
+        </span>
       </div>
     </header>
   );

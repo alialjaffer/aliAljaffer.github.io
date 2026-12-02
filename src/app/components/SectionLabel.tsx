@@ -1,14 +1,9 @@
 import type { ReactNode } from "react";
 
-// Rule-with-label heading shared by the home page sections, the archive year
-// groups, and the related-posts header. `id` is the anchor target used by
-// jump links (and aria-labelledby on each <section>). Weak hairline for
-// sub-lists, strong line for top-level page sections.
 export default function SectionLabel({
   id,
   children,
   note,
-  line = "strong",
 }: {
   id?: string;
   children: ReactNode;
@@ -16,22 +11,15 @@ export default function SectionLabel({
   line?: "strong" | "weak";
 }) {
   return (
-    <div className="flex items-center gap-3 mb-3">
-      <h2 className="brand-section-title whitespace-nowrap">
+    <div className="mb-3 flex items-center gap-3">
+      <h2 className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
         <span id={id} className="scroll-mt-24">
           {children}
         </span>
       </h2>
-      <span
-        aria-hidden="true"
-        className={`flex-1 ${
-          line === "strong" ? "brand-section-rule" : "h-px bg-terminal-border"
-        }`}
-      />
+      <span aria-hidden="true" className="h-px flex-1 bg-[#e5e5e5]" />
       {note && (
-        <span className="text-xs text-muted whitespace-nowrap">
-          {note}
-        </span>
+        <span className="whitespace-nowrap text-xs text-[#52525b]">{note}</span>
       )}
     </div>
   );

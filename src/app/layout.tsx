@@ -2,7 +2,10 @@ import type React from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
-import brand from "@/brand/brand.json";
+import {
+  DM_Serif_Display,
+  Atkinson_Hyperlegible,
+} from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
@@ -66,13 +69,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: brand.light.paper },
-    { media: "(prefers-color-scheme: dark)", color: brand.night.paper },
-  ],
+  colorScheme: "light",
+  themeColor: "#ffffff",
 };
 
-const TextFont = localFont({
+const textFont = localFont({
   src: [
     { path: "../brand/fonts/Karla.woff2", style: "normal", weight: "200 800" },
     { path: "../brand/fonts/Karla-Italic.woff2", style: "italic", weight: "200 800" },
@@ -81,17 +82,17 @@ const TextFont = localFont({
   display: "swap",
 });
 
-const MonoFont = localFont({
-  src: "../brand/fonts/SplineSansMono.woff2",
-  weight: "300 700",
-  variable: "--font-mono",
+const displayFont = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-dm-serif",
   display: "swap",
 });
 
-const DisplayFont = localFont({
-  src: "../brand/fonts/Fraunces.woff2",
-  weight: "100 900",
-  variable: "--font-display",
+const atkinsonFont = Atkinson_Hyperlegible({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
   display: "swap",
 });
 
@@ -100,30 +101,22 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const defaultLang = "en";
   return (
     <html
-      lang={defaultLang}
-      className={`${TextFont.variable} ${MonoFont.variable} ${DisplayFont.variable}`}
+      lang="en"
+      className={`${textFont.variable} ${displayFont.variable} ${atkinsonFont.variable}`}
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://umami.alialjaffer.com" />
         <link rel="preconnect" href="https://assets.alialjaffer.com" />
         <link rel="dns-prefetch" href="https://giscus.app" />
-        {/* Prevent flash of wrong theme before React hydrates */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('theme'),p=window.matchMedia('(prefers-color-scheme:dark)').matches;if(s==='dark'||(s===null&&p))document.documentElement.classList.add('dark')}catch(e){}})()`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-page">
+      <body>
         {children}
         <UmamiEvents />
         <Script

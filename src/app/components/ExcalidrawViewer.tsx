@@ -71,7 +71,7 @@ export default function ExcalidrawViewer({
   const failure = src ? error : "No src provided";
   if (failure) {
     return (
-      <div className="text-terminal-red font-mono text-sm p-4 border border-terminal-red rounded">
+      <div className="rounded border border-red-200 p-4 text-sm text-red-600">
         Failed to load drawing: {failure}
       </div>
     );
@@ -80,7 +80,7 @@ export default function ExcalidrawViewer({
   return (
     <div
       style={{ height: typeof height === "number" ? `${height}px` : height }}
-      className="my-6 rounded overflow-hidden border border-terminal-comment"
+      className="my-6 overflow-hidden rounded border border-[#e5e5e5]"
     >
       {data && (
         <Excalidraw

@@ -43,7 +43,7 @@ export default function ArchivePage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-[860px] flex-1 px-5 pb-10 pt-6 sm:px-6"
+        className="mx-auto w-full max-w-[53.75rem] flex-1 px-5 pb-10 pt-6 sm:px-6"
       >
         <BackLink href="/">← Home</BackLink>
 

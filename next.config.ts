@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["ali.tail6c5083.ts.net", "*.tail6c5083.ts.net"],
   webpack: (config, { isServer }) => {
     // Only allow fs module on server-side
     if (!isServer) {

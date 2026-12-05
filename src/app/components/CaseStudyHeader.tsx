@@ -27,9 +27,12 @@ export default function CaseStudyHeader({
   const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`;
 
   return (
-    <header className="pb-4">
-      <h1 className="leading-[1.15]">{caseStudy.name}</h1>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#52525b]">
+    <header className="max-w-[680px] border-b border-[#d9d4cb] pb-8 pt-7">
+      <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-[#a34e30]">
+        {caseStudy.type === "blog" ? "Case study" : "Project"}
+      </p>
+      <h1 className="leading-[1.12]">{caseStudy.name}</h1>
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#5f5b54]">
         <time dateTime={caseStudy.date}>{formattedDate}</time>
         <span aria-hidden="true">·</span>
         <span>{readingMinutes} min read</span>
@@ -41,7 +44,7 @@ export default function CaseStudyHeader({
                 <Link
                   key={tag}
                   href={`/tags/${tagToSlug(tag)}/`}
-                  className="inline-flex min-h-6 items-center hover:text-[#171717] hover:underline hover:underline-offset-4"
+                  className="inline-flex min-h-6 items-center hover:text-[#a34e30] hover:underline hover:underline-offset-4"
                 >
                   #{tagToSlug(tag)}
                 </Link>
@@ -56,7 +59,7 @@ export default function CaseStudyHeader({
             target="_blank"
             rel="noreferrer"
             aria-label="Share on X"
-            className="inline-flex size-11 items-center justify-center hover:bg-[#f4f4f5] hover:text-[#171717] sm:size-8"
+            className="inline-flex size-11 items-center justify-center hover:bg-[#f0e6e1] hover:text-[#a34e30] sm:size-8"
           >
             <FontAwesomeIcon icon={faXTwitter} className="size-4" />
           </a>
@@ -65,7 +68,7 @@ export default function CaseStudyHeader({
             target="_blank"
             rel="noreferrer"
             aria-label="Share on LinkedIn"
-            className="inline-flex size-11 items-center justify-center hover:bg-[#f4f4f5] hover:text-[#171717] sm:size-8"
+            className="inline-flex size-11 items-center justify-center hover:bg-[#f0e6e1] hover:text-[#a34e30] sm:size-8"
           >
             <FontAwesomeIcon icon={faLinkedin} className="size-4" />
           </a>

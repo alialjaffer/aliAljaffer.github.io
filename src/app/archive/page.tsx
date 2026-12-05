@@ -43,13 +43,13 @@ export default function ArchivePage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-[53.75rem] flex-1 px-5 pb-10 pt-6 sm:px-6"
+        className="mx-auto w-full max-w-[760px] flex-1 px-7 pb-10 pt-6"
       >
         <BackLink href="/">← Home</BackLink>
 
-        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+        <header className="mt-6 border-b border-[#d9d4cb] pb-4">
           <h1>Archive</h1>
-          <p className="mt-2 text-sm text-[#52525b]">
+          <p className="mt-2 text-sm text-[#5f5b54]">
             {items.length} {items.length === 1 ? "entry" : "entries"} ·
             everything, by year
           </p>

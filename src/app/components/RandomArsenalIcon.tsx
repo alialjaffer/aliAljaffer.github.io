@@ -4,7 +4,7 @@ export default function RandomArsenalIcon() {
   return (
     <span className="flex h-11 w-16 shrink-0 items-center justify-end">
       <ArsenalCannonIcon
-        className="h-7 w-auto text-[#171717]"
+        className="h-7 w-auto text-[#1e1c19]"
         aria-hidden={true}
       />
     </span>

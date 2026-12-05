@@ -62,7 +62,7 @@ export default function TerminalImage({
           <span>Image unavailable · {imageSrc.split("/").pop()}</span>
         </div>
         {caption && (
-          <figcaption className="mt-2 text-sm text-[#52525b]">
+          <figcaption className="mt-2 text-sm text-[#5f5b54]">
             {caption}
           </figcaption>
         )}
@@ -101,7 +101,7 @@ export default function TerminalImage({
           />
         </button>
         {caption && (
-          <figcaption className="mt-2 text-sm text-[#52525b]">
+          <figcaption className="mt-2 text-sm text-[#5f5b54]">
             {caption}
           </figcaption>
         )}

@@ -80,7 +80,7 @@ export default function ExcalidrawViewer({
   return (
     <div
       style={{ height: typeof height === "number" ? `${height}px` : height }}
-      className="my-6 overflow-hidden rounded border border-[#e5e5e5]"
+      className="my-6 overflow-hidden rounded border border-[#d9d4cb]"
     >
       {data && (
         <Excalidraw

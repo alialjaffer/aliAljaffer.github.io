@@ -10,34 +10,34 @@ const CATEGORY_ID = "DIC_kwDOIZBWHM4DBcZ5";
 // Inlined as a data URI so giscus.app never needs a cross-origin request.
 const GISCUS_LIGHT_CSS = `
 main {
-  --color-fg-default: #111111;
-  --color-fg-muted: #525252;
-  --color-fg-subtle: #737373;
-  --color-canvas-default: #ffffff;
-  --color-canvas-overlay: #ffffff;
-  --color-canvas-inset: #fafafa;
-  --color-canvas-subtle: #f4f4f5;
+  --color-fg-default: #1e1c19;
+  --color-fg-muted: #5f5b54;
+  --color-fg-subtle: #6a665f;
+  --color-canvas-default: #f7f4ef;
+  --color-canvas-overlay: #f7f4ef;
+  --color-canvas-inset: #efeae3;
+  --color-canvas-subtle: #f0e6e1;
   --color-border-default: #71717a;
-  --color-border-muted: #e5e7eb;
-  --color-neutral-muted: #e5e5e580;
-  --color-accent-fg: #171717;
-  --color-accent-emphasis: #171717;
-  --color-accent-muted: #d4d4d466;
-  --color-accent-subtle: #f5f5f5;
-  --color-btn-text: #111111;
-  --color-btn-bg: #fafafa;
-  --color-btn-border: #71717a;
-  --color-btn-hover-bg: #f0f0f0;
-  --color-btn-hover-border: #52525b;
-  --color-btn-active-bg: #e5e5e5;
-  --color-btn-active-border: #52525b;
-  --color-btn-selected-bg: #e5e5e5;
-  --color-btn-primary-text: #fafafa;
-  --color-btn-primary-bg: #171717;
-  --color-btn-primary-border: #171717;
-  --color-btn-primary-hover-bg: #262626;
-  --color-btn-primary-hover-border: #171717;
-  --color-btn-primary-selected-bg: #262626;
+  --color-border-muted: #d9d4cb;
+  --color-neutral-muted: #d9d4cb80;
+  --color-accent-fg: #a34e30;
+  --color-accent-emphasis: #a34e30;
+  --color-accent-muted: #a34e3066;
+  --color-accent-subtle: #f0e6e1;
+  --color-btn-text: #1e1c19;
+  --color-btn-bg: #efeae3;
+  --color-btn-border: #d9d4cb;
+  --color-btn-hover-bg: #f0e6e1;
+  --color-btn-hover-border: #a34e30;
+  --color-btn-active-bg: #d9d4cb;
+  --color-btn-active-border: #a34e30;
+  --color-btn-selected-bg: #d9d4cb;
+  --color-btn-primary-text: #f7f4ef;
+  --color-btn-primary-bg: #a34e30;
+  --color-btn-primary-border: #a34e30;
+  --color-btn-primary-hover-bg: #8f4329;
+  --color-btn-primary-hover-border: #8f4329;
+  --color-btn-primary-selected-bg: #8f4329;
   --color-success-fg: #166534;
   --color-attention-fg: #854d0e;
   --color-danger-fg: #b91c1c;
@@ -78,11 +78,11 @@ export default function GiscusComments() {
   return (
     <section
       aria-labelledby="comments-heading"
-      className="mt-10 border-t border-[#e5e5e5] pt-6"
+      className="mt-10 border-t border-[#d9d4cb] pt-6"
     >
       <h2
         id="comments-heading"
-        className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]"
+        className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-[#5f5b54]"
       >
         Comments
       </h2>

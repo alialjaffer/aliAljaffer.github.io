@@ -34,13 +34,13 @@ export default function TagsIndexPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-[53.75rem] flex-1 px-5 pb-10 pt-6 sm:px-6"
+        className="mx-auto w-full max-w-[760px] flex-1 px-7 pb-10 pt-6"
       >
         <BackLink href="/">← Home</BackLink>
 
-        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+        <header className="mt-6 border-b border-[#d9d4cb] pb-4">
           <h1>Tags</h1>
-          <p className="mt-2 text-sm text-[#52525b]">
+          <p className="mt-2 text-sm text-[#5f5b54]">
             {tagCounts.length} {tagCounts.length === 1 ? "tag" : "tags"} in use
           </p>
         </header>
@@ -52,14 +52,14 @@ export default function TagsIndexPage() {
                 href={`/tags/${tagToSlug(tag)}/`}
                 className="group flex min-h-11 items-center gap-2.5 text-base sm:min-h-8"
               >
-                <span className="min-w-0 truncate group-hover:underline group-hover:underline-offset-4">
+                <span className="min-w-0 truncate font-serif text-lg text-[#1e1c19] group-hover:text-[#a34e30] group-hover:underline group-hover:underline-offset-4">
                   #{tagToSlug(tag)}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="min-w-4 flex-1 border-b border-dotted border-[#d4d4d8]"
+                  className="min-w-4 flex-1 border-b border-dotted border-[#cfc9c0]"
                 />
-                <span className="shrink-0 text-sm text-[#52525b]">{count}</span>
+                <span className="shrink-0 font-mono text-xs text-[#5f5b54]">{count}</span>
               </Link>
             </li>
           ))}

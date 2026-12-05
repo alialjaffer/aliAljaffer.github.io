@@ -37,14 +37,11 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
   if (headings.length < 2) return null;
 
   return (
-    <nav
-      aria-label="On this page"
-      className="mt-4 border-y border-[#e5e5e5] py-3"
-    >
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
+    <nav aria-label="On this page" className="border-t border-[#d9d4cb] py-4">
+      <p className="mb-3 font-mono text-xs uppercase tracking-[0.12em] text-[#5f5b54]">
         On this page
       </p>
-      <ul className="mt-2 md:columns-2 md:gap-x-8">
+      <ul className="md:columns-2 md:gap-x-8">
         {numberHeadings(headings).map((heading) => (
           <li
             key={heading.slug}
@@ -58,11 +55,11 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
           >
             <a
               href={`#${heading.slug}`}
-              className="flex min-h-6 items-center gap-2 text-sm text-[#52525b] hover:text-[#171717] hover:underline hover:underline-offset-4"
+              className="flex min-h-6 items-center gap-2 text-sm text-[#5f5b54] hover:text-[#a34e30] hover:underline hover:underline-offset-4"
             >
               <span
                 aria-hidden="true"
-                className="min-w-12 shrink-0 text-right text-xs tabular-nums text-[#71717a]"
+                className="min-w-12 shrink-0 text-right font-mono text-xs tabular-nums text-[#71717a]"
               >
                 {heading.number}
               </span>

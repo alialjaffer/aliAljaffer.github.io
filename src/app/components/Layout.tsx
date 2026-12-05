@@ -1,19 +1,16 @@
 import type React from "react";
+import { SkipLink } from "./SkipLink";
 
-interface LayoutProps {
+export default function Layout({
+  children,
+  className = "",
+}: {
   children: React.ReactNode;
   className?: string;
-}
-
-export default function Layout({ children, className = "" }: LayoutProps) {
+}) {
   return (
-    <div className={`min-h-dvh flex flex-col ${className}`}>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded focus:bg-[#171717] focus:px-3 focus:py-2 focus:text-sm focus:text-white"
-      >
-        Skip to main content
-      </a>
+    <div className={`min-h-dvh flex flex-col bg-[#f7f4ef] text-[#1e1c19] ${className}`}>
+      <SkipLink />
       {children}
     </div>
   );

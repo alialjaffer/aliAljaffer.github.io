@@ -91,8 +91,20 @@ const displayFont = DM_Serif_Display({
 
 const atkinsonFont = Atkinson_Hyperlegible({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400",
   variable: "--font-atkinson",
+  display: "swap",
+});
+
+const monoFont = localFont({
+  src: [
+    {
+      path: "../brand/fonts/SplineSansMono.woff2",
+      style: "normal",
+      weight: "400",
+    },
+  ],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -104,7 +116,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${textFont.variable} ${displayFont.variable} ${atkinsonFont.variable}`}
+      className={`${textFont.variable} ${displayFont.variable} ${atkinsonFont.variable} ${monoFont.variable}`}
       data-scroll-behavior="smooth"
     >
       <head>

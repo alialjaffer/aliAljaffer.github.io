@@ -12,14 +12,15 @@ export default function SectionLabel({
 }) {
   return (
     <div className="mb-3 flex items-center gap-3">
-      <h2 className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
+      <h2 className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.14em] text-[#5f5b54]">
         <span id={id} className="scroll-mt-24">
           {children}
         </span>
       </h2>
-      <span aria-hidden="true" className="h-px flex-1 bg-[#e5e5e5]" />
+      <span aria-hidden="true" className="h-px w-5 bg-[#a34e30]" />
+      <span aria-hidden="true" className="h-px flex-1 bg-[#d9d4cb]" />
       {note && (
-        <span className="whitespace-nowrap text-xs text-[#52525b]">{note}</span>
+        <span className="whitespace-nowrap text-xs text-[#5f5b54]">{note}</span>
       )}
     </div>
   );

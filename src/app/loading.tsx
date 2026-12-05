@@ -3,7 +3,7 @@ export default function Loading() {
     <div
       role="status"
       aria-label="Loading"
-      className="flex min-h-dvh items-center justify-center text-sm text-[#52525b]"
+      className="flex min-h-dvh items-center justify-center bg-[#f7f4ef] text-sm text-[#5f5b54]"
     >
       Loading...
     </div>

@@ -39,12 +39,12 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
   return (
     <nav
       aria-label="On this page"
-      className="mt-4 border-y border-[#e5e5e5] py-3"
+      className="mx-auto mt-4 max-w-[578px] border-y border-[#e5e5e5] py-3"
     >
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
         On this page
       </p>
-      <ul className="mt-2 md:columns-2 md:gap-x-8">
+      <ul className="mt-2">
         {numberHeadings(headings).map((heading) => (
           <li
             key={heading.slug}

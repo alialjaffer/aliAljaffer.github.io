@@ -98,6 +98,19 @@ a:hover {
   overflow-wrap: break-word;
 }
 
+/* Reading measure for case studies. At the 17px body size 578px is about 74
+   characters per line; the full 812px column was 107, well past the 45-75 range
+   that stays comfortable to read. Figures, code blocks and tables are direct
+   children that are not listed here, so they keep the full width. The :is()
+   wrapper is not cosmetic: the per-element rules further down set margin
+   shorthands at the same specificity, and without it headings, lists and quotes
+   would be narrowed but stay flush left while the paragraphs centred. */
+.markdown-content
+  > :is(div:not(:has(figure, pre, table)), h2, h3, ul, ol, blockquote) {
+  max-width: 578px;
+  margin-inline: auto;
+}
+
 .markdown-content > :first-child {
   margin-top: 0;
 }

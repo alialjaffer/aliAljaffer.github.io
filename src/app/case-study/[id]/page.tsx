@@ -5,6 +5,7 @@ import {
   getCaseStudy,
   getAllCaseStudyIds,
   getRelatedCaseStudies,
+  getAdjacentCaseStudies,
 } from "@/lib/case-studies";
 import { getMarkdownContent } from "@/lib/markdown-loader";
 import { hasMath } from "@/lib/has-math";
@@ -66,6 +67,7 @@ export default async function CaseStudyPage({
     return NotFound({ message: `No content found for case study: ${id}` });
   }
   const relatedPosts = getRelatedCaseStudies(caseStudy);
+  const adjacent = getAdjacentCaseStudies(caseStudy);
   const headings = extractHeadings(content);
   if (caseStudy.images?.some((image) => image.url.length > 1))
     headings.push({ text: "Screenshots", slug: "screenshots", level: 2 });
@@ -97,6 +99,7 @@ export default async function CaseStudyPage({
           content: content || "",
         }}
         relatedPosts={relatedPosts}
+        adjacent={adjacent}
         hasMath={hasMath(content)}
         headings={headings}
         readingMinutes={estimateReadingMinutes(content)}

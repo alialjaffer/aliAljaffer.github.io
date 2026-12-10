@@ -405,3 +405,10 @@ a:hover {
 .scrollbar-hidden::-webkit-scrollbar {
   display: none;
 }
+
+/* Skip rendering off-screen sections to improve initial paint.
+   contain-intrinsic-size gives a hint so scrollbar size stays stable. */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 300px;
+}

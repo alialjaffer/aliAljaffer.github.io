@@ -123,3 +123,20 @@ function isCaseStudy(data: unknown): data is CaseStudy {
         (Array.isArray(obj.images) && obj.images.length == 0)
     : true;
 }
+
+// Returns prev and next posts by date, for sequential navigation on case studies.
+export function getAdjacentCaseStudies(
+  current: CaseStudy,
+): { prev: CaseStudy | null; next: CaseStudy | null } {
+  const all = (getAllCaseStudies() ?? [])
+    .filter((s) => s.show)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const idx = all.findIndex((s) => s.caseStudyId === current.caseStudyId);
+  if (idx === -1) return { prev: null, next: null };
+
+  return {
+    prev: idx > 0 ? all[idx - 1] : null,
+    next: idx < all.length - 1 ? all[idx + 1] : null,
+  };
+}

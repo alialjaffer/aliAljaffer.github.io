@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const REPO = "aliAljaffer/aliAljaffer.github.io";
 const REPO_ID = "R_kgDOIZBWHA";
@@ -48,10 +48,37 @@ const GISCUS_THEME = `data:text/css;charset=UTF-8,${encodeURIComponent(GISCUS_LI
 
 export default function GiscusComments() {
   const containerRef = useRef<HTMLDivElement>(null);
+  // Comments sit below the fold, so the giscus script only loads once the
+  // section is near the viewport. Without IntersectionObserver it loads
+  // immediately.
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      // Load a little before the section scrolls into view.
+      { rootMargin: "300px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || !visible) return;
 
     const script = document.createElement("script");
     script.src = "https://giscus.app/client.js";
@@ -73,7 +100,7 @@ export default function GiscusComments() {
     return () => {
       container.replaceChildren();
     };
-  }, []);
+  }, [visible]);
 
   return (
     <section

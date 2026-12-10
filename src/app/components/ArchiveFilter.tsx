@@ -33,7 +33,8 @@ export default function ArchiveFilter({ items }: ArchiveFilterProps) {
       result = result.filter(
         (item) =>
           item.name.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q),
+          item.description.toLowerCase().includes(q) ||
+          item.tags.some((t) => t.toLowerCase().includes(q)),
       );
     }
 

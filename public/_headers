@@ -2,7 +2,7 @@
 /*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
-  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
 
 # Next writes Open Graph images without a file extension, so the platform
 # cannot infer a type. Both shapes cover the root, tag and case-study pages.

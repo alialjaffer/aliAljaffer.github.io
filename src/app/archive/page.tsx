@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Layout from "@/app/components/Layout";
 import BackLink from "@/app/components/BackLink";
-import SectionLabel from "@/app/components/SectionLabel";
-import PostRow from "@/app/components/PostRow";
 import Footer from "@/app/components/Footer";
+import ArchiveFilter from "@/app/components/ArchiveFilter";
 import { getVisibleCaseStudies } from "@/lib/case-studies";
 import { SITE_URL } from "@/lib/site";
 
@@ -31,13 +30,6 @@ export default function ArchivePage() {
     ...(getVisibleCaseStudies("project") ?? []),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const byYear = new Map<string, typeof items>();
-  for (const item of items) {
-    const year = new Date(item.date).getUTCFullYear().toString();
-    byYear.set(year, [...(byYear.get(year) ?? []), item]);
-  }
-  const years = [...byYear.keys()].sort((a, b) => Number(b) - Number(a));
-
   return (
     <Layout>
       <main
@@ -55,22 +47,7 @@ export default function ArchivePage() {
           </p>
         </header>
 
-        <div className="mt-6 space-y-6">
-          {years.map((year) => (
-            <section key={year} aria-labelledby={`year-${year}`}>
-              <SectionLabel id={`year-${year}`} note={`${byYear.get(year)!.length}`}>
-                {year}
-              </SectionLabel>
-              <ul>
-                {byYear.get(year)!.map((item) => (
-                  <li key={item.caseStudyId}>
-                    <PostRow item={item} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <ArchiveFilter items={items} />
       </main>
       <Footer />
     </Layout>

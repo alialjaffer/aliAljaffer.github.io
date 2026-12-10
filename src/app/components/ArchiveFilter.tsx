@@ -53,20 +53,20 @@ export default function ArchiveFilter({ items }: ArchiveFilterProps) {
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#e5e5e5] pb-3">
         <input
           type="search"
           placeholder="Search posts…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="min-h-11 flex-1 rounded border border-[#d4d4d8] bg-white px-3 text-sm text-[#171717] placeholder:text-[#71717a] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+          className="min-h-11 min-w-0 flex-1 bg-white text-sm text-[#171717] outline-none placeholder:text-[#71717a]"
           aria-label="Search posts"
         />
         {allTags.length > 0 && (
           <select
             value={tag ?? ""}
             onChange={(e) => setTag(e.target.value || null)}
-            className="min-h-11 rounded border border-[#d4d4d8] bg-white px-3 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+            className="min-h-11 bg-white text-sm text-[#171717] outline-none"
             aria-label="Filter by tag"
           >
             <option value="">All tags</option>

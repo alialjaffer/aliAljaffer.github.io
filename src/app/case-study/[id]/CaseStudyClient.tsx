@@ -1,6 +1,6 @@
 import Layout from "@/app/components/Layout";
 import BackLink from "@/app/components/BackLink";
-import TerminalImage from "@/app/components/TerminalImage";
+import ScreenshotGallery from "@/app/components/ScreenshotGallery";
 import CaseStudyToc from "@/app/components/CaseStudyToc";
 import CaseStudyHeader from "@/app/components/CaseStudyHeader";
 import RelatedPosts from "@/app/components/RelatedPosts";
@@ -65,19 +65,12 @@ export default function CaseStudyClient({
             (project_image) => project_image.url.length > 1,
           ) && (
             <div className="markdown-content mt-8">
-              <h2 id="screenshots">Screenshots</h2>
-              {caseStudy.images.map((image) =>
-                image.url.length > 0 ? (
-                  <TerminalImage
-                    key={image.url}
-                    src={image.url}
-                    alt={image["alt-text"]}
-                    caption={image.caption}
-                    width={600}
-                    height={400}
-                  />
-                ) : null,
-              )}
+              {/* Nested so the heading escapes the centred reading measure and
+                  lines up with the full-width gallery. */}
+              <div>
+                <h2 id="screenshots">Screenshots</h2>
+                <ScreenshotGallery images={caseStudy.images} />
+              </div>
             </div>
           )}
 

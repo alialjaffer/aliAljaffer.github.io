@@ -12,6 +12,8 @@ interface TerminalImageProps {
   height?: string | number;
   className?: string;
   priority?: boolean;
+  /** Stretch the image to the container width instead of its intrinsic size. */
+  fill?: boolean;
 }
 
 export default function TerminalImage({
@@ -22,11 +24,13 @@ export default function TerminalImage({
   height = 400,
   className = "",
   priority = false,
+  fill = false,
 }: TerminalImageProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
     "loading",
   );
+  const [portrait, setPortrait] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
   // Convert src to string, handling undefined and Blob cases
@@ -44,12 +48,17 @@ export default function TerminalImage({
   // An image that settled before hydration never fires onLoad or onError, so read its state once mounted.
   useEffect(() => {
     const img = imgRef.current;
-    if (img?.complete) setStatus(img.naturalWidth > 0 ? "loaded" : "error");
+    if (img?.complete) {
+      setStatus(img.naturalWidth > 0 ? "loaded" : "error");
+      setPortrait(img.naturalHeight > img.naturalWidth);
+    }
   }, [imageSrc]);
 
   if (status === "error") {
     return (
-      <figure className={`my-6 max-w-full ${className}`}>
+      <figure
+        className={`my-6 max-w-full ${imageHeight > imageWidth ? "text-center" : ""} ${className}`}
+      >
         <div
           role="img"
           aria-label={imageAlt}
@@ -72,7 +81,9 @@ export default function TerminalImage({
 
   return (
     <>
-      <figure className={`my-6 max-w-full ${className}`}>
+      <figure
+        className={`my-6 max-w-full ${portrait ? "text-center" : ""} ${className}`}
+      >
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
@@ -85,9 +96,13 @@ export default function TerminalImage({
             alt={imageAlt}
             width={imageWidth}
             height={imageHeight}
-            onLoad={() => setStatus("loaded")}
+            onLoad={(e) => {
+              const img = e.currentTarget;
+              setPortrait(img.naturalHeight > img.naturalWidth);
+              setStatus("loaded");
+            }}
             onError={() => setStatus("error")}
-            className={`block max-w-full object-contain ${status === "loading" ? "w-full" : "w-auto h-auto"}`}
+            className={`block max-w-full object-contain ${status === "loading" ? "w-full" : `${fill ? "w-full" : "w-auto"} h-auto`}`}
             sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 75vw, 50vw"
             priority={priority}
             style={{

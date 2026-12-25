@@ -21,6 +21,7 @@ import { MdMoneyOff } from "react-icons/md";
 import { CgGym } from "react-icons/cg";
 import { FaiIcon } from "@/app/components/FaiIcon";
 import { GrooszyIcon } from "@/app/components/GrooszyIcon";
+import { SubBarIcon } from "@/app/components/SubBarIcon";
 
 export const postIcons: Record<string, IconType> = {
   "airpods-status": BiHeadphone,
@@ -43,6 +44,7 @@ export const postIcons: Record<string, IconType> = {
   "logic-for-documentation": TbLogicNor,
   keda: TbChartDots3,
   s2t: FaGolang,
+  subbar: SubBarIcon,
   "teamwork-and-collaboration": SiGithub,
   "tuwaiq-tracker": PiBinoculars,
 };

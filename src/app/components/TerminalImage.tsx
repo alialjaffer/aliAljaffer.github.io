@@ -15,10 +15,16 @@ interface TerminalImageProps {
   height?: string | number;
   className?: string;
   priority?: boolean;
-  /** Stretch the image to the container width instead of its intrinsic size. */
-  fill?: boolean;
+  /** Crop to an even gallery tile and keep the caption for the enlarged view. */
+  thumbnail?: boolean;
   /** Show the placeholder without requesting an image known to be gone. */
   unavailable?: boolean;
+}
+
+/** Phone shots and thin strips lose too much when cropped to a 4:3 tile. */
+function fitsTile(img: HTMLImageElement): boolean {
+  const ratio = img.naturalWidth / img.naturalHeight;
+  return ratio >= 0.75 && ratio <= 2;
 }
 
 export default function TerminalImage({
@@ -30,14 +36,14 @@ export default function TerminalImage({
   height = 400,
   className = "",
   priority = false,
-  fill = false,
+  thumbnail = false,
   unavailable = false,
 }: TerminalImageProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
     unavailable ? "error" : "loading",
   );
-  const [portrait, setPortrait] = useState(false);
+  const [cropped, setCropped] = useState(true);
   const imgRef = useRef<HTMLImageElement>(null);
 
   const imageSrc = src || "/placeholder.svg";
@@ -63,28 +69,28 @@ export default function TerminalImage({
     const img = imgRef.current;
     if (img?.complete) {
       setStatus(img.naturalWidth > 0 ? "loaded" : "error");
-      setPortrait(img.naturalHeight > img.naturalWidth);
+      setCropped(fitsTile(img));
     }
   }, [imageSrc]);
 
   if (status === "error") {
     return (
       <figure
-        className={`my-6 max-w-full ${imageHeight > imageWidth ? "text-center" : ""} ${className}`}
+        className={`my-6 max-w-full text-center ${className}`}
       >
         <div
           role="img"
           aria-label={imageAlt}
           className="img-placeholder w-full "
           style={{
-            aspectRatio: `${imageWidth} / ${imageHeight}`,
+            aspectRatio: thumbnail ? "4 / 3" : `${imageWidth} / ${imageHeight}`,
             maxHeight: "60dvh",
           }}
         >
           <span className="block">Image unavailable</span>
           <span className="block">{imageSrc.split("/").pop()}</span>
         </div>
-        {caption && (
+        {caption && !thumbnail && (
           <figcaption className="mt-2 text-sm text-[#52525b]">
             {caption}
           </figcaption>
@@ -96,12 +102,12 @@ export default function TerminalImage({
   return (
     <>
       <figure
-        className={`my-6 max-w-full ${portrait ? "text-center" : ""} ${className}`}
+        className={`my-6 max-w-full text-center ${className}`}
       >
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className={`max-w-full hover:opacity-90 motion-safe:transition-opacity p-0 ${status === "loading" ? "img-stripes block w-full" : "inline-block bg-transparent"}`}
+          className={`max-w-full hover:opacity-90 motion-safe:transition-opacity p-0 ${status === "loading" ? "img-stripes block w-full" : `${thumbnail ? "block w-full" : "inline-block"} bg-transparent`}`}
           aria-label={imageAlt ? `Enlarge image: ${imageAlt}` : "Enlarge image"}
         >
           <picture className="contents">
@@ -113,28 +119,29 @@ export default function TerminalImage({
               width={imageWidth}
               height={imageHeight}
               onLoad={(e) => {
-                const img = e.currentTarget;
-                setPortrait(img.naturalHeight > img.naturalWidth);
+                setCropped(fitsTile(e.currentTarget));
                 setStatus("loaded");
               }}
               onError={() => setStatus("error")}
-              className={`block max-w-full object-contain ${status === "loading" ? "w-full" : `${fill ? "w-full" : "w-auto"} h-auto`}`}
+              className={`block max-w-full ${thumbnail ? `aspect-4/3 w-full bg-[#f4f4f5] ${cropped ? "object-cover object-top" : "object-contain"}` : `object-contain h-auto ${status === "loading" ? "w-full" : "w-auto"}`}`}
               sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 75vw, 50vw"
               priority={priority && !displaySrc}
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority ? "high" : undefined}
-              style={{
-                maxHeight: "60dvh",
-                objectFit: "contain",
-                ...(status === "loading" && {
-                  aspectRatio: `${imageWidth} / ${imageHeight}`,
-                  height: "auto",
-                }),
-              }}
+              style={
+                thumbnail
+                  ? undefined
+                  : {
+                      maxHeight: "60dvh",
+                      ...(status === "loading" && {
+                        aspectRatio: `${imageWidth} / ${imageHeight}`,
+                      }),
+                    }
+              }
             />
           </picture>
         </button>
-        {caption && (
+        {caption && !thumbnail && (
           <figcaption className="mt-2 text-sm text-[#52525b]">
             {caption}
           </figcaption>

@@ -7,16 +7,22 @@ interface ScreenshotGalleryProps {
 }
 
 /**
- * Responsive gallery for case-study screenshots. The grid fits as many columns
- * as the container allows and collapses to one column on narrow screens, so
- * portrait phone shots and wide terminal captures share the same layout.
+ * Case-study screenshots as even tiles: two columns for two or four shots,
+ * otherwise three, and one on narrow screens. Captions show when enlarged.
  */
 export default function ScreenshotGallery({ images }: ScreenshotGalleryProps) {
   const shots = images.filter((image) => image.url.length > 0);
   if (shots.length === 0) return null;
 
+  const columns =
+    shots.length === 1
+      ? ""
+      : shots.length === 2 || shots.length === 4
+        ? "sm:grid-cols-2"
+        : "sm:grid-cols-2 md:grid-cols-3";
+
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] items-start gap-5">
+    <div className={`grid grid-cols-1 gap-3 ${columns}`}>
       {shots.map((image) => (
         <div key={image.url} className="min-w-0 [&_figure]:my-0">
           <TerminalImage
@@ -25,7 +31,7 @@ export default function ScreenshotGallery({ images }: ScreenshotGalleryProps) {
             unavailable={inDeadRegion(image.url)}
             alt={image["alt-text"]}
             caption={image.caption}
-            fill
+            thumbnail
           />
         </div>
       ))}

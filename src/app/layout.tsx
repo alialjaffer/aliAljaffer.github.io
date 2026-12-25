@@ -1,7 +1,6 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import localFont from "next/font/local";
 import {
   DM_Serif_Display,
   Atkinson_Hyperlegible,
@@ -73,15 +72,6 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-const textFont = localFont({
-  src: [
-    { path: "../brand/fonts/Karla.woff2", style: "normal", weight: "200 800" },
-    { path: "../brand/fonts/Karla-Italic.woff2", style: "italic", weight: "200 800" },
-  ],
-  variable: "--font-text",
-  display: "swap",
-});
-
 const displayFont = DM_Serif_Display({
   subsets: ["latin"],
   weight: "400",
@@ -104,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${textFont.variable} ${displayFont.variable} ${atkinsonFont.variable}`}
+      className={`${displayFont.variable} ${atkinsonFont.variable}`}
       data-scroll-behavior="smooth"
     >
       <head>

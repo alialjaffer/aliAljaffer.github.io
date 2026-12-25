@@ -43,7 +43,7 @@ export default function ExcalidrawViewer({
       if (!entry.isIntersecting) return;
       setVisible(true);
       io.disconnect();
-    });
+    }, { rootMargin: "200px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [visible]);

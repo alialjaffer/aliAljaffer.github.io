@@ -34,6 +34,7 @@
   --color-raised: var(--brand-paper-2);
   --color-sunken: var(--brand-paper-3);
   --color-accent: var(--brand-accent-ink);
+  --color-complement: var(--brand-complement);
 }
 
 :root {

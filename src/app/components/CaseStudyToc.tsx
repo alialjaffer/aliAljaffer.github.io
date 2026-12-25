@@ -18,18 +18,15 @@ function numberHeadings(headings: TocHeading[]) {
       top += 1;
       sub = 0;
       subsub = 0;
-      return { ...heading, number: String(top).padStart(2, "0") };
+      return { ...heading, number: String(top) };
     }
     if (heading.level === 3) {
       sub += 1;
       subsub = 0;
-      return { ...heading, number: `${String(top).padStart(2, "0")}.${sub}` };
+      return { ...heading, number: `${top}.${sub}` };
     }
     subsub += 1;
-    return {
-      ...heading,
-      number: `${String(top).padStart(2, "0")}.${sub}.${subsub}`,
-    };
+    return { ...heading, number: `${top}.${sub}.${subsub}` };
   });
 }
 

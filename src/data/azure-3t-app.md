@@ -5,6 +5,7 @@ azure-3t-app:
   caseStudyId: app
   description: A three-tier Azure web app deployed with Terraform and containers, built during the DevOps bootcamp.
   repo: "https://github.com/aliAljaffer/azure-3t-app"
+  url: ""
   images:
     - caption: "System Design - In-depth with the Azure Gateway"
       alt-text: ""

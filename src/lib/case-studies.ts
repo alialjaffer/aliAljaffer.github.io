@@ -80,7 +80,7 @@ export function getAllCaseStudies(): CaseStudy[] | null {
       // the project type
       if (data[caseStudyId]?.show != false && !isCaseStudy(data[caseStudyId])) {
         throw new Error(
-          "FrontMatter shape does not match a CaseStudy shape for file" + file,
+          "FrontMatter shape does not match a CaseStudy shape for file " + file,
         );
       }
       return {
@@ -112,16 +112,14 @@ function isCaseStudy(data: unknown): data is CaseStudy {
     typeof obj.url === "string" &&
     typeof obj.description === "string" &&
     typeof obj.show === "boolean" &&
-    obj.images
-    ? (Array.isArray(obj.images) &&
+    (!obj.images ||
+      (Array.isArray(obj.images) &&
         obj.images.every(
           (img: ProjectImage) =>
             typeof img.caption === "string" &&
             typeof img["alt-text"] === "string" &&
             typeof img.url === "string",
-        )) ||
-        (Array.isArray(obj.images) && obj.images.length == 0)
-    : true;
+        )));
 }
 
 // Returns prev and next posts by date, for sequential navigation on case studies.

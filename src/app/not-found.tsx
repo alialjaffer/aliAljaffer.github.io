@@ -6,10 +6,7 @@ export default function NotFound({ message }: { message?: string }) {
       data-page-type="404"
       className="flex min-h-dvh flex-col items-center justify-center px-6 text-center"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
-        404
-      </p>
-      <h1 className="mt-3 text-[2.3rem]">Page not found.</h1>
+      <h1 className="text-[2.3rem]">Page not found.</h1>
       {message && (
         <p className="mt-2 max-w-md text-sm text-[#52525b]">{message}</p>
       )}

@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import Image from "next/image";
 import Modal from "./Modal";
 
 interface TerminalImageProps {
   src?: string | Blob;
+  /** Smaller AVIF shown in the page. The enlarged view keeps `src`. */
+  displaySrc?: string;
   alt?: string;
   caption?: string;
   width?: string | number;
@@ -18,6 +21,7 @@ interface TerminalImageProps {
 
 export default function TerminalImage({
   src,
+  displaySrc,
   alt,
   caption,
   width = 600,
@@ -44,6 +48,14 @@ export default function TerminalImage({
     typeof height === "string" ? parseInt(height) || 400 : height || 400;
 
   if (!caption || caption.length === 0) caption = alt;
+
+  if (priority && displaySrc) {
+    preload(displaySrc, {
+      as: "image",
+      type: "image/avif",
+      fetchPriority: "high",
+    });
+  }
 
   // An image that settled before hydration never fires onLoad or onError, so read its state once mounted.
   useEffect(() => {
@@ -91,30 +103,35 @@ export default function TerminalImage({
           className={`max-w-full hover:opacity-90 motion-safe:transition-opacity p-0 ${status === "loading" ? "img-stripes block w-full" : "inline-block bg-transparent"}`}
           aria-label={imageAlt ? `Enlarge image: ${imageAlt}` : "Enlarge image"}
         >
-          <Image
-            ref={imgRef}
-            src={imageSrc}
-            alt={imageAlt}
-            width={imageWidth}
-            height={imageHeight}
-            onLoad={(e) => {
-              const img = e.currentTarget;
-              setPortrait(img.naturalHeight > img.naturalWidth);
-              setStatus("loaded");
-            }}
-            onError={() => setStatus("error")}
-            className={`block max-w-full object-contain ${status === "loading" ? "w-full" : `${fill ? "w-full" : "w-auto"} h-auto`}`}
-            sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 75vw, 50vw"
-            priority={priority}
-            style={{
-              maxHeight: "60dvh",
-              objectFit: "contain",
-              ...(status === "loading" && {
-                aspectRatio: `${imageWidth} / ${imageHeight}`,
-                height: "auto",
-              }),
-            }}
-          />
+          <picture className="contents">
+            {displaySrc && <source srcSet={displaySrc} type="image/avif" />}
+            <Image
+              ref={imgRef}
+              src={imageSrc}
+              alt={imageAlt}
+              width={imageWidth}
+              height={imageHeight}
+              onLoad={(e) => {
+                const img = e.currentTarget;
+                setPortrait(img.naturalHeight > img.naturalWidth);
+                setStatus("loaded");
+              }}
+              onError={() => setStatus("error")}
+              className={`block max-w-full object-contain ${status === "loading" ? "w-full" : `${fill ? "w-full" : "w-auto"} h-auto`}`}
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 75vw, 50vw"
+              priority={priority && !displaySrc}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
+              style={{
+                maxHeight: "60dvh",
+                objectFit: "contain",
+                ...(status === "loading" && {
+                  aspectRatio: `${imageWidth} / ${imageHeight}`,
+                  height: "auto",
+                }),
+              }}
+            />
+          </picture>
         </button>
         {caption && (
           <figcaption className="mt-2 text-sm text-[#52525b]">

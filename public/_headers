@@ -21,6 +21,9 @@
 /drawings/*
   Cache-Control: public, max-age=86400
 
+/post-images/*
+  Cache-Control: public, max-age=86400
+
 /s2t.png
   Cache-Control: public, max-age=86400
 

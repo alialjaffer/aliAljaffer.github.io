@@ -1,7 +1,6 @@
-"use client";
-
 import TerminalImage from "./TerminalImage";
 import type { CaseStudyImage } from "@/app/types";
+import { displayVariant } from "@/lib/post-images";
 
 interface ScreenshotGalleryProps {
   images: CaseStudyImage[];
@@ -22,6 +21,7 @@ export default function ScreenshotGallery({ images }: ScreenshotGalleryProps) {
         <div key={image.url} className="min-w-0 [&_figure]:my-0">
           <TerminalImage
             src={image.url}
+            displaySrc={displayVariant(image.url)}
             alt={image["alt-text"]}
             caption={image.caption}
             fill

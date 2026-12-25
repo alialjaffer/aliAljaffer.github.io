@@ -1,0 +1,23 @@
+{
+  "/keda-architecture.png": "/post-images/keda-architecture.avif",
+  "/recommended-path.png": "/post-images/recommended-path.avif",
+  "/s2t.png": "/post-images/s2t.avif",
+  "https://assets.alialjaffer.com/images/alb-in-ack/alb-addons.png": "/post-images/alb-in-ack/alb-addons.avif",
+  "https://assets.alialjaffer.com/images/fai/board-desktop-dark.png": "/post-images/fai/board-desktop-dark.avif",
+  "https://assets.alialjaffer.com/images/fai/board-desktop-light.png": "/post-images/fai/board-desktop-light.avif",
+  "https://assets.alialjaffer.com/images/fai/board-phone-light.png": "/post-images/fai/board-phone-light.avif",
+  "https://assets.alialjaffer.com/images/fai/calendar-desktop-light.png": "/post-images/fai/calendar-desktop-light.avif",
+  "https://assets.alialjaffer.com/images/fai/stats-desktop-dark.png": "/post-images/fai/stats-desktop-dark.avif",
+  "https://assets.alialjaffer.com/images/fai/task-phone-dark.png": "/post-images/fai/task-phone-dark.avif",
+  "https://assets.alialjaffer.com/images/grooszy/import-review-desktop-light.png": "/post-images/grooszy/import-review-desktop-light.avif",
+  "https://assets.alialjaffer.com/images/grooszy/overview-desktop-dark.png": "/post-images/grooszy/overview-desktop-dark.avif",
+  "https://assets.alialjaffer.com/images/grooszy/overview-desktop-light.png": "/post-images/grooszy/overview-desktop-light.avif",
+  "https://assets.alialjaffer.com/images/grooszy/overview-phone-dark.png": "/post-images/grooszy/overview-phone-dark.avif",
+  "https://assets.alialjaffer.com/images/grooszy/suggestions-desktop-dark.png": "/post-images/grooszy/suggestions-desktop-dark.avif",
+  "https://assets.alialjaffer.com/images/grooszy/transactions-phone-light.png": "/post-images/grooszy/transactions-phone-light.avif",
+  "https://assets.alialjaffer.com/images/homelab/grafana.png": "/post-images/homelab/grafana.avif",
+  "https://assets.alialjaffer.com/images/homelab/homelab.jpg": "/post-images/homelab/homelab.avif",
+  "https://assets.alialjaffer.com/images/homelab/kubectl.png": "/post-images/homelab/kubectl.avif",
+  "https://assets.alialjaffer.com/images/homelab/longhorn.png": "/post-images/homelab/longhorn.avif",
+  "https://assets.alialjaffer.com/images/homelab/velero.png": "/post-images/homelab/velero.avif"
+}

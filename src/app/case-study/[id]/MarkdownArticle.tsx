@@ -1,5 +1,6 @@
 import TerminalImage from "@/app/components/TerminalImage";
 import ExcalidrawViewer from "@/app/components/ExcalidrawViewer";
+import { displayVariant } from "@/lib/post-images";
 import {
   isValidElement,
   type ComponentProps,
@@ -85,6 +86,7 @@ export default function MarkdownArticle({
               return (
                 <TerminalImage
                   src={src}
+                  displaySrc={displayVariant(src)}
                   alt={props.alt}
                   width={props.width}
                   height={props.height}

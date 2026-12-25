@@ -9,7 +9,8 @@
     "server": "json-server --port 3001 ./src/data/case-studies.json",
     "start": "next start",
     "lint": "eslint .",
-    "brand": "sh scripts/brand.sh"
+    "brand": "sh scripts/brand.sh",
+    "images": "node scripts/post-images.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
@@ -50,6 +51,7 @@
     "cross-env": "^7.0.3",
     "eslint": "^9",
     "eslint-config-next": "^16.2.9",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

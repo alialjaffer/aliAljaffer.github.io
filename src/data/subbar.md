@@ -37,7 +37,7 @@ subbar:
   show: true
   date: "2026-12-25"
   type: "project"
-  tags: ["Productivity", "Finance", "Linux"]
+  tags: ["macOS", "Linux", "Productivity", "Finance"]
 ---
 
 ## Overview

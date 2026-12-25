@@ -12,6 +12,7 @@ export const CASE_STUDY_TAGS = [
   "CI/CD",
   "Homelab",
   "Linux",
+  "macOS",
   "Networking",
   "Web Development",
   "Machine Learning",

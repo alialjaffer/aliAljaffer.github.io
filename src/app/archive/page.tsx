@@ -41,10 +41,6 @@ export default function ArchivePage() {
 
         <header className="mt-6 border-b border-[#e5e5e5] pb-4">
           <h1>Archive</h1>
-          <p className="mt-2 text-sm text-[#52525b]">
-            {items.length} {items.length === 1 ? "entry" : "entries"} ·
-            everything, by year
-          </p>
         </header>
 
         <ArchiveFilter items={items} />

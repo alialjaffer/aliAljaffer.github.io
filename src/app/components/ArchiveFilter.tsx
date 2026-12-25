@@ -92,10 +92,7 @@ export default function ArchiveFilter({ items }: ArchiveFilterProps) {
               aria-labelledby={`year-${year}`}
               style={{ contentVisibility: "auto", containIntrinsicSize: "0 200px" }}
             >
-              <SectionLabel
-                id={`year-${year}`}
-                note={`${byYear.get(year)!.length}`}
-              >
+              <SectionLabel id={`year-${year}`}>
                 {year}
               </SectionLabel>
               <ul>

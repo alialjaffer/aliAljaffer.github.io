@@ -8,7 +8,7 @@ export default function NotFound({ message }: { message?: string }) {
     >
       <h1 className="text-[2.3rem]">Page not found.</h1>
       {message && (
-        <p className="mt-2 max-w-md text-sm text-[#52525b]">{message}</p>
+        <p className="mt-2 max-w-md text-sm text-muted">{message}</p>
       )}
       <Link
         href="/"

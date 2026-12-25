@@ -23,7 +23,7 @@ export default function PostRow({
       className="group flex min-h-11 items-center gap-2.5 text-base sm:min-h-8"
     >
       {showIcon && Icon && (
-        <span className="flex w-6 shrink-0 items-center text-[#52525b]">
+        <span className="flex w-6 shrink-0 items-center text-muted">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
       )}
@@ -33,9 +33,9 @@ export default function PostRow({
       </span>
       <span
         aria-hidden="true"
-        className="min-w-4 flex-1 border-b border-dotted border-[#d4d4d8]"
+        className="min-w-4 flex-1 border-b border-dotted border-rule"
       />
-      <time className="shrink-0 text-sm text-[#52525b]">{date}</time>
+      <time className="shrink-0 text-sm text-muted">{date}</time>
     </Link>
   );
 }

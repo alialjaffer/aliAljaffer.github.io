@@ -62,7 +62,7 @@ export default async function TagPage({
       >
         <BackLink href="/">← Home</BackLink>
 
-        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+        <header className="mt-6 border-b border-rule pb-4">
           <h1>#{tagToSlug(tag)}</h1>
         </header>
 

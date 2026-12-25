@@ -29,7 +29,7 @@ export default function CaseStudyHeader({
   return (
     <header className="pb-4">
       <h1 className="leading-[1.15]">{caseStudy.name}</h1>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#52525b]">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
         <time dateTime={caseStudy.date}>{formattedDate}</time>
         <span>{readingMinutes} min read</span>
         {caseStudy.tags.length > 0 && (
@@ -38,7 +38,7 @@ export default function CaseStudyHeader({
               <Link
                 key={tag}
                 href={`/tags/${tagToSlug(tag)}/`}
-                className="inline-flex min-h-6 items-center hover:text-[#171717] hover:underline hover:underline-offset-4"
+                className="inline-flex min-h-6 items-center hover:text-ink hover:underline hover:underline-offset-4"
               >
                 #{tagToSlug(tag)}
               </Link>
@@ -52,7 +52,7 @@ export default function CaseStudyHeader({
             target="_blank"
             rel="noreferrer"
             aria-label="Share on X"
-            className="inline-flex size-11 items-center justify-center hover:bg-[#f4f4f5] hover:text-[#171717] sm:size-8"
+            className="inline-flex size-11 items-center justify-center hover:bg-sunken hover:text-ink sm:size-8"
           >
             <FontAwesomeIcon icon={faXTwitter} className="size-4" />
           </a>
@@ -61,7 +61,7 @@ export default function CaseStudyHeader({
             target="_blank"
             rel="noreferrer"
             aria-label="Share on LinkedIn"
-            className="inline-flex size-11 items-center justify-center hover:bg-[#f4f4f5] hover:text-[#171717] sm:size-8"
+            className="inline-flex size-11 items-center justify-center hover:bg-sunken hover:text-ink sm:size-8"
           >
             <FontAwesomeIcon icon={faLinkedin} className="size-4" />
           </a>

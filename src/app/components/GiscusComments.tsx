@@ -1,43 +1,46 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import brand from "@/brand/brand.json";
 
 const REPO = "aliAljaffer/aliAljaffer.github.io";
 const REPO_ID = "R_kgDOIZBWHA";
 const CATEGORY = "Announcements";
 const CATEGORY_ID = "DIC_kwDOIZBWHM4DBcZ5";
 
+const c = brand.light;
+
 // Inlined as a data URI so giscus.app never needs a cross-origin request.
 const GISCUS_LIGHT_CSS = `
 main {
-  --color-fg-default: #111111;
-  --color-fg-muted: #525252;
-  --color-fg-subtle: #737373;
-  --color-canvas-default: #ffffff;
-  --color-canvas-overlay: #ffffff;
-  --color-canvas-inset: #fafafa;
-  --color-canvas-subtle: #f4f4f5;
-  --color-border-default: #71717a;
-  --color-border-muted: #e5e7eb;
-  --color-neutral-muted: #e5e5e580;
-  --color-accent-fg: #171717;
-  --color-accent-emphasis: #171717;
-  --color-accent-muted: #d4d4d466;
-  --color-accent-subtle: #f5f5f5;
-  --color-btn-text: #111111;
-  --color-btn-bg: #fafafa;
-  --color-btn-border: #71717a;
-  --color-btn-hover-bg: #f0f0f0;
-  --color-btn-hover-border: #52525b;
-  --color-btn-active-bg: #e5e5e5;
-  --color-btn-active-border: #52525b;
-  --color-btn-selected-bg: #e5e5e5;
-  --color-btn-primary-text: #fafafa;
-  --color-btn-primary-bg: #171717;
-  --color-btn-primary-border: #171717;
-  --color-btn-primary-hover-bg: #262626;
-  --color-btn-primary-hover-border: #171717;
-  --color-btn-primary-selected-bg: #262626;
+  --color-fg-default: ${c.ink};
+  --color-fg-muted: ${c.ink_soft};
+  --color-fg-subtle: ${c.ink_faint};
+  --color-canvas-default: ${c.paper};
+  --color-canvas-overlay: ${c.paper};
+  --color-canvas-inset: ${c.paper_2};
+  --color-canvas-subtle: ${c.paper_2};
+  --color-border-default: ${c.ink_faint};
+  --color-border-muted: ${c.rule};
+  --color-neutral-muted: ${c.rule}80;
+  --color-accent-fg: ${c.ink};
+  --color-accent-emphasis: ${c.ink};
+  --color-accent-muted: ${c.rule}66;
+  --color-accent-subtle: ${c.paper_2};
+  --color-btn-text: ${c.ink};
+  --color-btn-bg: ${c.paper_2};
+  --color-btn-border: ${c.ink_faint};
+  --color-btn-hover-bg: ${c.paper_3};
+  --color-btn-hover-border: ${c.ink_soft};
+  --color-btn-active-bg: ${c.paper_3};
+  --color-btn-active-border: ${c.ink_soft};
+  --color-btn-selected-bg: ${c.paper_3};
+  --color-btn-primary-text: ${c.paper_2};
+  --color-btn-primary-bg: ${c.ink};
+  --color-btn-primary-border: ${c.ink};
+  --color-btn-primary-hover-bg: ${c.ink_soft};
+  --color-btn-primary-hover-border: ${c.ink};
+  --color-btn-primary-selected-bg: ${c.ink_soft};
   --color-success-fg: #166534;
   --color-attention-fg: #854d0e;
   --color-danger-fg: #b91c1c;
@@ -105,11 +108,11 @@ export default function GiscusComments() {
   return (
     <section
       aria-labelledby="comments-heading"
-      className="mt-10 border-t border-[#e5e5e5] pt-6"
+      className="mt-10 border-t border-rule pt-6"
     >
       <h2
         id="comments-heading"
-        className="mb-4 text-xs font-semibold tracking-[0.12em] text-[#52525b]"
+        className="mb-4 text-xs font-semibold tracking-[0.12em] text-muted"
       >
         Comments
       </h2>

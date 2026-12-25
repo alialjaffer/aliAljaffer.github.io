@@ -36,9 +36,9 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
   return (
     <nav
       aria-label="On this page"
-      className="mx-auto mt-4 max-w-[578px] border-y border-[#e5e5e5] py-3"
+      className="mx-auto mt-4 max-w-[578px] border-y border-rule py-3"
     >
-      <p className="text-xs font-semibold tracking-[0.12em] text-[#52525b]">
+      <p className="text-xs font-semibold tracking-[0.12em] text-muted">
         On this page
       </p>
       <ul className="mt-2">
@@ -55,11 +55,11 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
           >
             <a
               href={`#${heading.slug}`}
-              className="flex min-h-6 items-center gap-2 text-sm text-[#52525b] hover:text-[#171717] hover:underline hover:underline-offset-4"
+              className="flex min-h-6 items-center gap-2 text-sm text-muted hover:text-ink hover:underline hover:underline-offset-4"
             >
               <span
                 aria-hidden="true"
-                className="min-w-12 shrink-0 text-right text-xs tabular-nums text-[#71717a]"
+                className="min-w-12 shrink-0 text-right text-xs tabular-nums text-faint"
               >
                 {heading.number}
               </span>

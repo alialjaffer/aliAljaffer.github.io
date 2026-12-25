@@ -1,16 +1,14 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import {
-  DM_Serif_Display,
-  Atkinson_Hyperlegible,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import UmamiEvents from "./components/UmamiEvents";
+import brand from "@/brand/brand.json";
 import { SITE_URL } from "@/lib/site";
 import { contactData } from "@/data/profile";
 
@@ -69,20 +67,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#ffffff",
+  themeColor: brand.light.paper,
 };
 
-const displayFont = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-dm-serif",
-  display: "swap",
-});
-
-const atkinsonFont = Atkinson_Hyperlegible({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-atkinson",
+const karla = localFont({
+  src: [
+    { path: "../brand/fonts/Karla.woff2", weight: "200 800", style: "normal" },
+    { path: "../brand/fonts/Karla-Italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--font-karla",
   display: "swap",
 });
 
@@ -94,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${atkinsonFont.variable}`}
+      className={karla.variable}
       data-scroll-behavior="smooth"
     >
       <head>

@@ -15,7 +15,7 @@ export default function BackLink({
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-11 items-center text-sm text-[#52525b] hover:text-[#171717] hover:underline hover:underline-offset-4 ${className}`}
+      className={`inline-flex min-h-11 items-center text-sm text-muted hover:text-ink hover:underline hover:underline-offset-4 ${className}`}
     >
       {children}
     </Link>

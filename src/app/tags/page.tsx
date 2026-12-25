@@ -38,9 +38,9 @@ export default function TagsIndexPage() {
       >
         <BackLink href="/">← Home</BackLink>
 
-        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+        <header className="mt-6 border-b border-rule pb-4">
           <h1>Tags</h1>
-          <p className="mt-2 text-sm text-[#52525b]">
+          <p className="mt-2 text-sm text-muted">
             {tagCounts.length} {tagCounts.length === 1 ? "tag" : "tags"} in use
           </p>
         </header>
@@ -57,9 +57,9 @@ export default function TagsIndexPage() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="min-w-4 flex-1 border-b border-dotted border-[#d4d4d8]"
+                  className="min-w-4 flex-1 border-b border-dotted border-rule"
                 />
-                <span className="shrink-0 text-sm text-[#52525b]">{count}</span>
+                <span className="shrink-0 text-sm text-muted">{count}</span>
               </Link>
             </li>
           ))}

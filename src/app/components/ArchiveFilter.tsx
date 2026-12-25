@@ -54,20 +54,20 @@ export default function ArchiveFilter({ items }: ArchiveFilterProps) {
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#e5e5e5] pb-3">
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-rule pb-3">
         <input
           type="search"
           placeholder="Search posts…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="min-h-11 min-w-0 flex-1 bg-white text-sm text-[#171717] outline-none placeholder:text-[#71717a]"
+          className="min-h-11 min-w-0 flex-1 bg-paper text-sm text-ink outline-none placeholder:text-faint"
           aria-label="Search posts"
         />
         {allTags.length > 0 && (
           <select
             value={tag ?? ""}
             onChange={(e) => setTag(e.target.value || null)}
-            className="min-h-11 bg-white text-sm text-[#171717] outline-none"
+            className="min-h-11 bg-paper text-sm text-ink outline-none"
             aria-label="Filter by tag"
           >
             <option value="">All tags</option>
@@ -81,7 +81,7 @@ export default function ArchiveFilter({ items }: ArchiveFilterProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-6 text-sm text-[#52525b]">
+        <p className="mt-6 text-sm text-muted">
           No posts match your filters.
         </p>
       ) : (

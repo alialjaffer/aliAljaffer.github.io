@@ -91,7 +91,7 @@ export default function TerminalImage({
           <span className="block">{imageSrc.split("/").pop()}</span>
         </div>
         {caption && !thumbnail && (
-          <figcaption className="mt-2 text-sm text-[#52525b]">
+          <figcaption className="mt-2 text-sm text-muted">
             {caption}
           </figcaption>
         )}
@@ -123,7 +123,7 @@ export default function TerminalImage({
                 setStatus("loaded");
               }}
               onError={() => setStatus("error")}
-              className={`block max-w-full ${thumbnail ? `aspect-4/3 w-full bg-[#f4f4f5] ${cropped ? "object-cover object-top" : "object-contain"}` : `object-contain h-auto ${status === "loading" ? "w-full" : "w-auto"}`}`}
+              className={`block max-w-full ${thumbnail ? `aspect-4/3 w-full bg-sunken ${cropped ? "object-cover object-top" : "object-contain"}` : `object-contain h-auto ${status === "loading" ? "w-full" : "w-auto"}`}`}
               sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 75vw, 50vw"
               priority={priority && !displaySrc}
               loading={priority ? "eager" : "lazy"}
@@ -142,7 +142,7 @@ export default function TerminalImage({
           </picture>
         </button>
         {caption && !thumbnail && (
-          <figcaption className="mt-2 text-sm text-[#52525b]">
+          <figcaption className="mt-2 text-sm text-muted">
             {caption}
           </figcaption>
         )}

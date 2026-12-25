@@ -91,14 +91,14 @@ function AdjacentNav({ adjacent }: { adjacent: AdjacentPosts }) {
   return (
     <nav
       aria-label="Post navigation"
-      className="mt-10 flex items-center justify-between gap-4 border-t border-[#e5e5e5] pt-6"
+      className="mt-10 flex items-center justify-between gap-4 border-t border-rule pt-6"
     >
       {prev ? (
         <Link
           href={`/case-study/${prev.caseStudyId}`}
-          className="group flex min-w-0 max-w-[45%] flex-col gap-1 text-sm text-[#52525b] hover:text-[#171717]"
+          className="group flex min-w-0 max-w-[45%] flex-col gap-1 text-sm text-muted hover:text-ink"
         >
-          <span className="text-xs tracking-wider text-[#71717a]">
+          <span className="text-xs tracking-wider text-faint">
             ← Previous
           </span>
           <span className="truncate group-hover:underline group-hover:underline-offset-4">
@@ -111,9 +111,9 @@ function AdjacentNav({ adjacent }: { adjacent: AdjacentPosts }) {
       {next ? (
         <Link
           href={`/case-study/${next.caseStudyId}`}
-          className="group flex min-w-0 max-w-[45%] flex-col items-end gap-1 text-right text-sm text-[#52525b] hover:text-[#171717]"
+          className="group flex min-w-0 max-w-[45%] flex-col items-end gap-1 text-right text-sm text-muted hover:text-ink"
         >
-          <span className="text-xs tracking-wider text-[#71717a]">
+          <span className="text-xs tracking-wider text-faint">
             Next →
           </span>
           <span className="truncate group-hover:underline group-hover:underline-offset-4">

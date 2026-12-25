@@ -28,8 +28,8 @@
   --brand-h1-size: 40px;
   --brand-h2-size: 25.6px;
   --brand-h3-size: 20px;
-  --brand-heading-weight: 700;
-  --brand-display-settings: normal;
+  --brand-heading-weight: 500;
+  --brand-display-settings: "SOFT" 90, "WONK" 1;
   --brand-label-track: 0.04em;
   --brand-font-label: var(--font-text);
   --brand-paper: #ececed;

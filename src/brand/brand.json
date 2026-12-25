@@ -79,16 +79,16 @@
     "h1_size": "40px",
     "h2_size": "25.6px",
     "h3_size": "20px",
-    "heading_weight": 700,
+    "heading_weight": 500,
     "heading_rule": false,
-    "display_settings": "normal",
+    "display_settings": "\"SOFT\" 90, \"WONK\" 1",
     "label_font": "text",
     "label_track": "0.04em"
   },
   "fonts": {
     "text": "Karla",
     "code": "Spline Sans Mono",
-    "display": "Karla"
+    "display": "Fraunces"
   },
   "stylesheets": [
     "fonts/fonts.css"

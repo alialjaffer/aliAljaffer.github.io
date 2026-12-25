@@ -1,9 +1,24 @@
 import Link from "next/link";
+import localFont from "next/font/local";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { certsData, contactData, learning } from "@/data/profile";
 import { getVisibleCaseStudies } from "@/lib/case-studies";
 import RandomArsenalIcon from "@/app/components/RandomArsenalIcon";
 import styles from "./home.module.css";
+
+const textFont = localFont({
+  src: "../brand/fonts/Karla.woff2",
+  weight: "200 800",
+  variable: "--font-text",
+  display: "swap",
+});
+
+const nameFont = localFont({
+  src: "../brand/fonts/Fraunces-Latin.woff2",
+  weight: "500",
+  variable: "--font-name",
+  display: "swap",
+});
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -26,7 +41,7 @@ export default function Home() {
   const certifications = certsData.toSorted((a, b) => b.order - a.order);
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${textFont.variable} ${nameFont.variable}`}>
       <a className={styles.skipLink} href="#main-content">
         Skip to content
       </a>

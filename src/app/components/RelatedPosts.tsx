@@ -7,7 +7,7 @@ export default function RelatedPosts({ items }: { items: CaseStudy[] }) {
 
   return (
     <section aria-labelledby="related-heading" className="mt-10">
-      <SectionLabel id="related-heading" line="weak">
+      <SectionLabel id="related-heading">
         Related
       </SectionLabel>
       <ul>

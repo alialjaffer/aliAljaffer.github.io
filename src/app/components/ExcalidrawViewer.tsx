@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const Excalidraw = dynamic(
   async () => {
@@ -33,6 +33,20 @@ export default function ExcalidrawViewer({
   const [data, setData] = useState<SceneData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [api, setApi] = useState<ExcalidrawAPI | null>(null);
+  const [visible, setVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (visible || !el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setVisible(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visible]);
 
   useEffect(() => {
     if (!api || !data) return;
@@ -53,7 +67,7 @@ export default function ExcalidrawViewer({
   }, [api, data]);
 
   useEffect(() => {
-    if (!src) return;
+    if (!src || !visible) return;
     const ac = new AbortController();
     fetch(src, { signal: ac.signal })
       .then((r) => {
@@ -68,7 +82,7 @@ export default function ExcalidrawViewer({
         setError(e.message);
       });
     return () => ac.abort();
-  }, [src]);
+  }, [src, visible]);
 
   const failure = src ? error : "No src provided";
   if (failure) {
@@ -81,6 +95,7 @@ export default function ExcalidrawViewer({
 
   return (
     <div
+      ref={containerRef}
       style={{ height: typeof height === "number" ? `${height}px` : height }}
       className="my-6 overflow-hidden rounded border border-[#e5e5e5]"
     >

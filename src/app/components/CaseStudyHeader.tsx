@@ -31,23 +31,19 @@ export default function CaseStudyHeader({
       <h1 className="leading-[1.15]">{caseStudy.name}</h1>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#52525b]">
         <time dateTime={caseStudy.date}>{formattedDate}</time>
-        <span aria-hidden="true">·</span>
         <span>{readingMinutes} min read</span>
         {caseStudy.tags.length > 0 && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span className="flex flex-wrap gap-x-3 gap-y-1">
-              {caseStudy.tags.map((tag) => (
-                <Link
-                  key={tag}
-                  href={`/tags/${tagToSlug(tag)}/`}
-                  className="inline-flex min-h-6 items-center hover:text-[#171717] hover:underline hover:underline-offset-4"
-                >
-                  #{tagToSlug(tag)}
-                </Link>
-              ))}
-            </span>
-          </>
+          <span className="flex flex-wrap gap-x-3 gap-y-1">
+            {caseStudy.tags.map((tag) => (
+              <Link
+                key={tag}
+                href={`/tags/${tagToSlug(tag)}/`}
+                className="inline-flex min-h-6 items-center hover:text-[#171717] hover:underline hover:underline-offset-4"
+              >
+                #{tagToSlug(tag)}
+              </Link>
+            ))}
+          </span>
         )}
         <span className="flex items-center gap-1 sm:ml-auto">
           <span className="mr-1">Share</span>

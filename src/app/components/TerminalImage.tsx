@@ -68,7 +68,8 @@ export default function TerminalImage({
             maxHeight: "60dvh",
           }}
         >
-          <span>Image unavailable · {imageSrc.split("/").pop()}</span>
+          <span className="block">Image unavailable</span>
+          <span className="block">{imageSrc.split("/").pop()}</span>
         </div>
         {caption && (
           <figcaption className="mt-2 text-sm text-[#52525b]">

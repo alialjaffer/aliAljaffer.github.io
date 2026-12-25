@@ -153,6 +153,8 @@ jobs:
             --platform managed \
             --cpu 1 \
             --memory 128Mi \
+            --min 0 \
+            --min-instances 0 \
             --region ${REGION} \
             --allow-unauthenticated \
             --project ${GCP_PROJECT}

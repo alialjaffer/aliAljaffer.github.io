@@ -6,7 +6,7 @@ import Image from "next/image";
 import Modal from "./Modal";
 
 interface TerminalImageProps {
-  src?: string | Blob;
+  src?: string;
   /** Smaller AVIF shown in the page. The enlarged view keeps `src`. */
   displaySrc?: string;
   alt?: string;
@@ -40,9 +40,7 @@ export default function TerminalImage({
   const [portrait, setPortrait] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
-  // Convert src to string, handling undefined and Blob cases
-  const imageSrc =
-    src instanceof Blob ? URL.createObjectURL(src) : src || "/placeholder.svg";
+  const imageSrc = src || "/placeholder.svg";
   const imageAlt = alt || caption || "Figure";
 
   const imageWidth =

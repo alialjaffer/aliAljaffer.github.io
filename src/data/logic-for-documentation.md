@@ -64,7 +64,7 @@ The fix is small but non-negotiable: every $\exists$ claim needs an identity rig
 
 #### Quantifier Order ($\forall x\exists y$ is not the same as $\exists x\forall y$)
 
-The order of $\forall$ and $\exists$ changes the meaning of a sentence completely. It sounds obvious. It isn't, and it's infuriating every single time you catch it in the wild.
+The order of $\forall$ and $\exists$ changes the meaning of a sentence completely, and it's infuriating every single time you catch it flipped in the wild.
 
 "$\forall$ errors, $\exists$ a solution" says every error has some fix, maybe a different one each time. "$\exists$ a solution, $\forall$ errors" says one single fix works for every error. Those are different claims.
 
@@ -96,13 +96,17 @@ $$
 
 By the way, $\equiv$ means equivalent, or equal.
 
-I keep saying error messages are contrapositives, so let me be careful with that. "Disk full" isn't the contrapositive of anything. But look at what a useful failure message actually does: the request failed, so which condition didn't hold? "If you have write access, the file saves" pairs with "If the file did not save, you do not have write access". That's the contrapositive doing its job in the wild.
+I keep saying error messages are contrapositives, so let me be careful with that. "Disk full" isn't the contrapositive of anything.
+
+Still, look at what a useful failure message does: the request failed, so which condition didn't hold? "If you have write access, the file saves" pairs with "If the file did not save, you do not have write access." That's the contrapositive doing real work.
 
 And the "an error occurred" school of writing? It states $\neg Q$ and stops. Your reader has a failure and zero explanations.
 
 #### The Converse However..
 
-The converse of $P \implies Q$ is $Q \implies P$, and it is **not equivalent** to the original. People trip on this constantly, partly because some converses happen to be true, which hides the ones that aren't. "If it is raining, the ground is wet" is true. "If the ground is wet, it is raining" is not; it could be water spilled from a bottle, or any other source of water on the ground.
+The converse of $P \implies Q$ is $Q \implies P$, and it is **not equivalent** to the original. People trip on this constantly, partly because some converses happen to be true, which hides the ones that aren't.
+
+"If it is raining, the ground is wet" is true. "If the ground is wet, it is raining" is not; it could be water spilled from a bottle, or any other source of water on the ground.
 
 Docs version: "If the user is an admin, they can delete records" is a claim about admins. "If a user can delete records, they are an admin" is a claim about who has delete access, and any other role with delete access just made your docs liars. Different claims, so write the one you mean.
 
@@ -112,7 +116,11 @@ Negation breaks writing in two ways. Double negatives first, since they're the l
 
 > "You cannot proceed without completing verification."
 
-That means "you must complete verification to proceed." The reader just did a truth-table in their head, and that computation was your job. "Do not proceed without saving" is "Save before you proceed". "The field cannot be left empty" is "The field is required", and it appears on roughly every form ever shipped. And "It is not uncommon for this to fail" - someone typed eight words to avoid saying "this sometimes fails".
+That means "you must complete verification to proceed." The reader just did a truth-table in their head, and that computation was your job.
+
+- "Do not proceed without saving" is "Save before you proceed."
+- "The field cannot be left empty" is "The field is required," and it appears on roughly every form ever shipped.
+- "It is not uncommon for this to fail" - someone typed eight words to avoid saying "this sometimes fails."
 
 ### "Not All" Is Not "No"
 
@@ -146,7 +154,7 @@ In English, "not (A and B)" equals "not A, or not B", and "not (A or B)" equals 
 | "Do not use uppercase and special characters."                 | "Do not use uppercase. Do not use special characters."     |
 | "The button is disabled unless you are logged in or verified." | "The button is enabled if you are logged in and verified." |
 
-"Do not use uppercase and special characters" is one condition pretending to be two. Cut it in half and each half can fail, and get its own error, on its own. Short conditions scan. Long negated compound ones don't.
+"Do not use uppercase and special characters" is one condition pretending to be two. Cut it in half and each half can fail with its own error. Short conditions are much easier to scan than long negated compound ones.
 
 ## "If" Is Not "If and Only If"
 
@@ -175,11 +183,13 @@ Logic's or is inclusive: $P \lor Q$ means at least one of them is true. English 
 
 Can you do both? Logical or says yes. If only one is allowed you have to write "but not both", or close it like the file format case: "The file must be `.json` or `.yaml`. Only one file is read per run."
 
-"And" fails differently. "The user must be active and verified" leaves a reader who is active but not verified with no idea which half they violated. Split it so each half can fail on its own and the error message can point at the right one: "The user must be active. The user must be verified." Same for "Provide the API key" and "Provide the tenant ID". Two errors, two messages.
+"And" fails differently. "The user must be active and verified" leaves a reader who is active but not verified with no idea which half they violated.
+
+Split it so each half can fail on its own and the error message can point at the right one: "The user must be active. The user must be verified." Do the same for "Provide the API key" and "Provide the tenant ID," so each error gets its own message.
 
 ## Putting It All Together: A Rewrite
 
-Here's a paragraph from a fictional API reference doc, and it reads like every internal wiki I've ever touched. Same shape, different nouns. Someone writes the happy path once, someone else pastes the error handling from a different era, and nobody reads the result until something breaks:
+Here's a paragraph from a fictional API reference doc, and it reads like every internal wiki I've ever touched. Someone writes the happy path once, someone else pastes the error handling from a different era, and nobody reads the result until something breaks:
 
 > Users need to be authenticated to use the API. Some endpoints require admin access. If the token is missing or expired, things may not work. Contact support if you have problems.
 
@@ -214,4 +224,4 @@ What actually changed:
 - missing vs. expired got two separate if-then branches ($\lor$ resolved)
 - the support contact has a real location and tells you what to include
 
-Nothing new was added. The logic didn't change, the information didn't change, the precision did.
+Nothing new was added. The logic and information stayed the same, and the wording finally got precise.

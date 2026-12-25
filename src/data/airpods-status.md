@@ -21,7 +21,7 @@ airpods-status:
 
 ## Overview
 
-Small GNOME Shell extension that puts your AirPods battery percentage right in the top bar. No clicking, no waiting, just glance up and you know. The label changes color with the charge: green above 50%, amber between 21-50%, red at 20% or below.
+Small GNOME Shell extension that puts your AirPods battery percentage right in the top bar so you can check it with a glance. The label changes color with the charge: green above 50%, amber between 21-50%, red at 20% or below.
 
 ## The Problem
 
@@ -37,7 +37,7 @@ The extension spawns `airpods-tui --waybar-watch` as a subprocess with `Gio.Subp
 {"class":"connected","percentage":54,"text":"54%","tooltip":"AirPods Max\n54%"}
 ```
 
-That's it. No polling, no temp files, no daemon to babysit. If the subprocess dies, the extension notices the stream closing and respawns it after 5 seconds.
+That's it! It reads straight from the stream without polling, temp files, or a separate daemon to babysit. If the subprocess dies, the extension notices the stream closing and respawns it after 5 seconds.
 
 An earlier version of this polled a `.env` file written by `airpods-tui --daemon`, which turned out to update inconsistently. Reading `--waybar-watch` directly is simpler and never goes stale.
 
@@ -45,8 +45,8 @@ An earlier version of this polled a `.env` file written by `airpods-tui --daemon
 
 - Live battery percentage in the GNOME top bar, no manual checks.
 - Color-coded label: green, amber, red by charge level.
-- No file polling. Reads the tool's own live JSON stream directly.
-- Self-healing: respawns `airpods-tui` if it exits unexpectedly.
+- Reads the tool's live JSON stream directly instead of polling a file.
+- Respawns `airpods-tui` if it exits unexpectedly.
 
 ## Challenges
 

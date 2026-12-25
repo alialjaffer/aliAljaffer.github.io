@@ -23,7 +23,7 @@ tuwaiq-tracker:
 
 ## Overview
 
-Built as an alternative, but not a replacement, to [Tuwaiq Academy](https://tuwaiq.edu.sa/), **Tuwaiq Tracker** aims to provide a different approach in the UI/UX of navigating the catalog of courses offered by the academy. Overall, my aim was to simplify the UI, extracting only the essential information from each course, and displaying them to the user in a tidy, classical manner. This eliminates loading times and greatly improves site performance.
+I built **Tuwaiq Tracker** as an alternative (not a replacement) to [Tuwaiq Academy](https://tuwaiq.edu.sa/) with a simpler way to browse the course catalog. I stripped each course down to the details you actually need and laid them out cleanly, which gets rid of the loading screens and makes the site a lot faster.
 
 [Arabic] Video showcase and architecture discussion:
 
@@ -65,7 +65,7 @@ To understand the amount of friction in the academy website, let's take a look a
 
 The issue I found was that the loading screen takes up 5 seconds to load the courses, but... the user only sees 9 courses once everything loads up. To me, that's extremely slow. So loading one course takes ~1.8 seconds? I just HAD to improve that metric.
 
-The plan is to not introduce any loading screens, beyond the initial load of the website, and displaying ALL available courses at once. Not just 9 courses. In less time.
+The plan is to skip loading screens after the initial load and display ALL available courses at once instead of 9, in less time.
 
 ### Course Categorization and Search
 
@@ -94,7 +94,9 @@ A whopping 52 second load time. This is a metric I will be looking to improve on
 
 ## Approach
 
-To start, I knew I wanted to use **Next.js**. While I could've gone with a simpler approach, either **HTML/CSS/JS** or plain **React**, I wanted the benefits and reusability of **React**, while maintaining the great SEO benefits of having static pages. For that, Next is perfect. So, I setup a **Next.js + TypeScript** project and a GitHub repository.
+To start, I knew I wanted to use **Next.js**. I could've gone simpler with **HTML/CSS/JS** or plain **React**, but I wanted React's reusability alongside the SEO benefits of static pages.
+
+For that, Next is perfect. So I set up a **Next.js + TypeScript** project and a GitHub repository.
 
 I started with Figma for the design and overall look of the website. I wanted it simple and straight to the point. This was my first draft:
 
@@ -104,7 +106,9 @@ The final product did adapt the main components, so I was happy with the design 
 
 Now, I had to investigate how Tuwaiq Academy loads their courses. After a few glances at the `Network` tab in Chrome Dev Tools, I see that they have a public API. Score! I used **Postman** to send hits to the API so I can study the structure of the responses, to adapt on my website.
 
-For the course database, I opted for **MongoDB**. My database would only have two tables: **courses**, to store course information, and **settings**, to store configurations and `last_update_to_courses` timestamp. Since the tables are not related, **NoSQL** was a go. I wrote a JavaScript script (heh) for Node to run, and set up a cron job for it to run every 6 hours. The script would check the API for any courses, then compare the course creation date to the database's `last_update_to_courses`. If the creation date comes after the last update timestamp, I knew it was a newly added course and I can insert it into the **courses** table.
+For the course database, I opted for **MongoDB**. It only has two tables: **courses**, to store course information, and **settings**, to store configurations and the `last_update_to_courses` timestamp. Since the tables aren't related, **NoSQL** was a go.
+
+I wrote a JavaScript script (heh) for Node to run, and set up a cron job to run it every 6 hours. It checks the API for courses and compares each course's creation date to `last_update_to_courses`. If the creation date is newer, it inserts the course into **courses**.
 
 Once the database was up and running, and I knew how the website should look like, I started working on the frontend. Was a fun task figuring out which components should stay client-side and which would be server-side.
 
@@ -114,7 +118,9 @@ Lastly, once all was well and hooked-up, I deployed the website to Vercel, the c
 
 ![System Design behind the TuwaiqTracker website](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/SystemDesign-PlanAv2.png)
 
-**UPDATE JUL 10, 2025**: As of today, I replaced the CRON job with AWS [[aws/application-integration-eventbridge|EventBridge]] rule, which triggers a [[aws/compute-lambda|Lambda]] function every 6 hours to perform a course-update check. On failure of the check, I receive Email alerts thanks to AWS [[aws/application-integration-sns|SNS]]. I believe this is a better approach and enhances the monitoring aspects for the website. I will keep the system design diagram as-is, because it's still a valid approach. Just wanted to mention that it's not the approach that the website currently runs on for transparency. 😁
+**UPDATE JUL 10, 2025**: As of today, I replaced the CRON job with an AWS [[aws/application-integration-eventbridge|EventBridge]] rule, which triggers a [[aws/compute-lambda|Lambda]] function every 6 hours to check for new courses. If the check fails, I get email alerts through AWS [[aws/application-integration-sns|SNS]], which gives me way better monitoring than a bare cron job.
+
+I'm keeping the system design diagram as-is since it's still a valid approach. Just wanted to mention it's not what the site runs on right now for transparency. 😁
 
 ## Key Outcomes
 
@@ -122,7 +128,7 @@ Lastly, once all was well and hooked-up, I deployed the website to Vercel, the c
 
 Achieved load time improvement of **660%** (Avg. 0.787 seconds vs. Tuwaiq Academy's 5.19 seconds) with no throttling. When throttling for Slow 4G speeds, that improvement increases to **1457%** (Avg. 3.59 seconds vs. Tuwaiq Academy's 52.24 seconds).
 
-Additionally, the data transferred went down by **96%**, using only **342kB** vs. **8.9MB** used by Tuwaiq Academy.
+Data transferred also went down by **96%**, using only **342kB** vs. **8.9MB** used by Tuwaiq Academy.
 
 ![Tuwaiq Tracker: metrics of website load, no throttle: 342kB Transferred, 0.987 seconds Finish.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqTrackerLoadTimes.png)
 
@@ -136,13 +142,13 @@ And these are the Lighthouse metrics:
 
 When you load into the website, ALL available courses are loaded in. I decided to forego showing users courses with a deadline that has already passed. The website is also screen-responsive, and was designed for mobile-first.
 
-Additionally, I added visual cues to courses, for example: Categories now are color-coded by the border, and newly added courses have a blue circle on top of them.
+I also added visual cues to courses: categories are color-coded by the border, and newly added courses have a blue circle on top of them.
 
 ![A screenshot of the homepage with all the information presented readily to users.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/website.png)
 
 ### Rapid search, "globally"
 
-Added the ability to search and sort across all categories. Moreover, since all course data is loaded in the client/browser initially, the search functionality is instantaneous.
+Added the ability to search and sort across all categories. Since all course data loads in the browser initially, search is instantaneous.
 
 ## Website Accomplishments
 

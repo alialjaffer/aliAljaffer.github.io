@@ -26,7 +26,9 @@ catus-locatus:
 
 ![Frontend look](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/frontend.png)
 
-I was sponsored by [Saudi Digital Academy (SDA)](https://sda.edu.sa/) to attend a 3-month [DevOps & Cloud Computing Bootcamp](https://sda.edu.sa/ar/bootcamp/299) conducted by IronHack [(IronHack's version of the bootcamp)](https://www.ironhack.com/de-en/devops-cloud-computing/remote). In it, I improved my skills in Bash scripting, Linux, GitOps, Azure, Ansible, Terraform, Kubernetes, and more. As part of the final project, we were given the task of deploying a three-tier application onto a Kubernetes Cluster (Azure Kubernetes Service). The application code was provided to us, but I chose to deploy this app instead.
+I was sponsored by [Saudi Digital Academy (SDA)](https://sda.edu.sa/) to attend a 3-month [DevOps & Cloud Computing Bootcamp](https://sda.edu.sa/ar/bootcamp/299) conducted by IronHack [(IronHack's version of the bootcamp)](https://www.ironhack.com/de-en/devops-cloud-computing/remote). In it, I improved my skills in Bash scripting, Linux, GitOps, Azure, Ansible, Terraform, Kubernetes, and more.
+
+For the final project, we had to deploy a three-tier application onto a Kubernetes Cluster (Azure Kubernetes Service). The application code was provided to us, but I chose to deploy this app instead.
 
 You can find the source code of the Kubernetes-deployed version here: [aliAljaffer/catus-locatus-k8s](https://github.com/aliAljaffer/catus-locatus-k8s)
 
@@ -60,9 +62,9 @@ Nothing fancy here, just a multi-stage build of a containerized app. The fronten
 
 ### Kubernetes
 
-For Kubernetes, we had a choice on how to deliver the resources for it, because we were also going to use Terraform, and it has a Kubernetes provider already. I decided that if a resource makes more sense to create via Terraform, then we'd do it there. Otherwise, just write the YAML for it since it was quicker probably. Things like Kubernetes Secrets and ConfigMaps made more sense to write in Terraform, because the secrets were values you could get from the resources provisioned by Terraform's AzureRM provider, so it was better to store references to resources rather than hardcode the secret values in a YAML manifest for a Secret.
+For Kubernetes, we had a choice on how to deliver the resources, because Terraform already has a Kubernetes provider. I decided that if a resource makes more sense to create via Terraform, we'd do it there. Otherwise, we'd just write the YAML for it since that was quicker probably.
 
-Additionally, I chose to go with the Helm provider as well, to install needed Helm Charts such as External-DNS, Cert-Manager, and Nginx-Ingress.
+Things like Kubernetes Secrets and ConfigMaps made more sense in Terraform, because their values come from resources provisioned by Terraform's AzureRM provider. It was better to store references to those resources rather than hardcode secret values in a YAML manifest. I also used the Helm provider to install needed Helm charts such as External-DNS, Cert-Manager, and Nginx-Ingress.
 
 The folder structure looked like this:
 
@@ -75,7 +77,9 @@ ali@Ali:~/catus-locatus-k8s/k8s$ tree .
 └── networking
 ```
 
-Backend and frontend contained deployments and HPAs, the monitoring folder container deployments, configmaps, and services for Grafana and Prometheus, and the networking folder contained clusterIPs and an Nginx Ingress Controller.
+- `backend/` and `frontend/`: deployments and HPAs
+- `monitoring/`: deployments, ConfigMaps, and services for Grafana and Prometheus
+- `networking/`: ClusterIPs and an Nginx Ingress Controller
 
 ### Terraform
 
@@ -87,7 +91,7 @@ Our main Infrastructure-as-Code tool. Since the domain we were using (this same 
 
 See master pipeline here: [.github/workflows/master-workflow.yml](https://github.com/aliAljaffer/catus-locatus-k8s/blob/main/.github/workflows/master-workflow.yml)
 
-For pipelines, I wrote them for Github Actions. I used a master workflow pattern, where only one workflow would be triggered on-push, and it would then run other workflows based on the changes made in the commit. This proved efficient because when making changes to the backend code, only the backend image would be rebuilt, eliminating unnecessary creation of images for the frontend.
+For pipelines, I wrote them for GitHub Actions using a master workflow pattern. Only one workflow triggers on push, and it runs the other workflows based on what changed in the commit. That kept things fast: changing backend code only rebuilds the backend image instead of rebuilding the frontend for no reason.
 
 ### Teamwork and Project Management
 
@@ -158,7 +162,9 @@ A cool looking cluster! At the heart of it, we have an `nginx-ingress`, directin
 
 `/*` takes you to the frontend `ClusterIP`, where a deployment with `replicas=3` is being monitored by a `HorizontalPodAutoscaler` that is set to scale up on `70%CPUUtilization`, with `minReplicas=3` and `maxReplicas=15`. (Our tests later showed that 15 maybe a bit high?) Lastly there's a `ConfigMap` for the frontend with an optional ENV variable.
 
-`/api*` in the other hand takes you to the backend deployment's `ClusterIP`, the deployment holds similar parameters and accompanying resources as the frontend, but they differ in that the backend also has a K8s `Secret` resource. The `Secret` contains database authentication information, as well as the Azure Storage Container connection string for connectiong to the user uploads container. These secrets are obtained from Azure Key Vault, which has an access policy to allow the user-assigned identity of the application to access its secrets using a `ServiceAccount`, that helps a `SecretProviderClass` get these secrets using the Secret Store CSI Driver.
+`/api*` on the other hand takes you to the backend deployment's `ClusterIP`. It has similar parameters and resources to the frontend, except the backend also has a K8s `Secret` resource with database credentials and the Azure Storage Container connection string for user uploads.
+
+Those secrets come from Azure Key Vault. An access policy lets the app's user-assigned identity read them using a `ServiceAccount`, and the Secret Store CSI Driver pulls them in through a `SecretProviderClass`.
 
 Then, we have the monitoring stack: Prometheus and Grafana. Nothing special to mention here: We mount the Grafana deployment with two ConfigMaps - One to enable the default data source to point at our app's metrics, and the other to mount the dashboard JSON file.
 
@@ -184,7 +190,7 @@ This dashboard immediately proved its efficiency because during load-testing, I 
 
 **Permissions**: As mentioned before, Principle of Least Privilege was used generously here. Maybe except in the Key Vault access policies, where we had issues with Terraform destroying and recreating the Key Vault on every `terraform plan`, even when no changes occurred?
 
-**Containers**: For containers, we used Multi-Stage Dockerfiles, with versioned images to guarantee consistency. Moreover, we also hardened the image security by creating a user with limited permissions. See the Dockerfile for the frontend below!
+**Containers**: For containers, we used Multi-Stage Dockerfiles with versioned images to keep builds consistent. We also hardened the image by creating a user with limited permissions. See the Dockerfile for the frontend below!
 
 ```Dockerfile
 FROM node:25.0.0-alpine AS build
@@ -225,13 +231,13 @@ CMD ["nginx", "-g", "daemon off;"]
 
 Extremely satisfied with the outcome of this project. Really believe it's an eye-opener to Production-ready development, architecting, and deployment.
 
-- **TLS/SSL Termination with Ease**: Using `external-dns` and `cert-manager`, we achieved an automated process with TLS certificate issuance. It was my first time implementing the two, so it was a bit of a challenge, but now I know what to do for my next project :D
+- **TLS/SSL Termination with Ease**: Using `external-dns` and `cert-manager`, we automated TLS certificate issuance. It was my first time setting up both together, so it was a bit of a challenge, but now I know what to do for my next project :D
 
-- **Rolling updates**: Both of our two deployments run rolling updates strategy, ensuring there's NO DOWNTIME on new version deployments!
+- **Rolling updates**: Both of our deployments use a rolling update strategy, so new versions roll out with NO DOWNTIME!
 
-- **Fully automated infrastructure**: Thanks to Terraform, we could delete and recreate this entire infrastructure in MINUTES! All the resources in the system diagrams above are created via Terraform and Github Actions Workflows.
+- **Fully automated infrastructure**: Thanks to Terraform, we could delete and recreate this entire infrastructure in MINUTES! All the resources in the system diagrams above are created via Terraform and GitHub Actions Workflows.
 
-- **Spatial Queries**: This is more of a fullstack development feature rather than a DevOps one, but in the backend, since we're using a Map-focused app, I utilized spatial queries with PostgreSQL's POSTGIS extension! It did WONDERS for query times!
+- **Spatial Queries**: This is more of a fullstack development feature than a DevOps one, but since we're building a map-focused app, I used spatial queries with PostgreSQL's POSTGIS extension! It did WONDERS for query times!
 
 ![Spatial query using the POSTGIS extension](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/spatial-query.png)
 

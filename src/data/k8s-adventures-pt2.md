@@ -108,7 +108,7 @@ The main difficulty comes from the number of new tools you need to be familiar w
 - Learn how to create a default deny Network Policy, and how to restrict access to the metadata server.
 - Study the contents of the directory `/etc/kubernetes` along with inspecting the manifests. It's crucial!
 - In worker nodes, another useful directory to know is `/var/lib/kubelet` it contains the Kubelet configurations
-- To view pod logs when the API server is down, go to `/val/log/pods` where you'll find directories for each pod and inside you'll have the `.log` files.
+- To view pod logs when the API server is down, go to `/var/log/pods` where you'll find directories for each pod and inside you'll have the `.log` files.
 - Learn how to enable Audit Logging and the four logging levels: `None`, `Metadata`, `Request`, `RequestResponse`
 - Give Kubernetes Goat (Found in Links below) a try - it's an intentionally vulnerable Kubernetes cluster that has many security holes that you'll fix.
 
@@ -123,7 +123,7 @@ The main difficulty comes from the number of new tools you need to be familiar w
 
 These are multiple choice quizzes. THese should be a breeze after finishing the CK\* exams. If you're going for Kubestronaut, always do these last. I say this because CKS is TOUGH and lots of people got discouraged by it - so doing the KCNA and KCSA AFTER you cleared the CKS saves you money in the sense that these two are not really that important, and you won't feel pressured or stressed when doing the CKS if you haven't done these two yet.
 
-No tips, just these two cool websites: [KCNA Practice Exams](https://kcsa.purutuladhar.com/) and [KCSA Practice Exams](https://kcna.purutuladhar.com/), both by [Puru Tuladhar](https://www.purutuladhar.com/).
+No tips, just these two cool websites: [KCNA Practice Exams](https://kcna.purutuladhar.com/) and [KCSA Practice Exams](https://kcsa.purutuladhar.com/), both by [Puru Tuladhar](https://www.purutuladhar.com/).
 
 ## Conclusion - Is it the end?
 

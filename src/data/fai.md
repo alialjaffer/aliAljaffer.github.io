@@ -27,7 +27,7 @@ fai:
 
 ## Overview
 
-**fai** keeps tasks, notes, calendars, reminders, and time tracking in one place. I wanted to capture a task in three seconds on any device and see every reminder in one place. It has three clients:
+**fai** keeps tasks, notes, calendars, reminders, and time tracking together. I wanted to capture a task in three seconds on any device and see every reminder in one place. It has three clients:
 
 - A web app, in any browser.
 - An Electron desktop app for Windows, macOS, and Linux (Homebrew cask and installers).
@@ -90,7 +90,12 @@ Two gotchas. The old `/search` endpoint returns `410 Gone`, so I use `/rest/api/
 
 ## How It Runs
 
-fai shares grooszy's spine. Keycloak OIDC with direct JWT validation (no `oauth2-proxy`). `AUTH_MODE` splits Compose (`proxy-header` behind Caddy) from Kubernetes (`oidc`). Postgres runs on a CNPG cluster with scheduled backups, attachments sit on a Longhorn RWX PVC, and `TELEGRAM_STATE_FILE` lives on that same PVC. A ServiceMonitor feeds a Grafana dashboard. Images are built on ARC runners and pushed to ghcr plus Harbor, and AI goes through `chat-gateway`. The [homelab post](/case-study/homelab/) covers the shared plumbing.
+fai shares grooszy's spine (covered in the [homelab post](/case-study/homelab/)):
+
+- **Auth**: Keycloak OIDC with direct JWT validation (no `oauth2-proxy`). `AUTH_MODE` splits Compose (`proxy-header` behind Caddy) from Kubernetes (`oidc`).
+- **Storage**: Postgres runs on a CNPG cluster with scheduled backups. Attachments and `TELEGRAM_STATE_FILE` share a Longhorn RWX PVC.
+- **Monitoring**: A ServiceMonitor feeds a Grafana dashboard.
+- **Builds and AI**: Images build on ARC runners and push to ghcr and Harbor. AI goes through `chat-gateway`.
 
 ## Key Outcomes
 
@@ -110,4 +115,4 @@ fai shares grooszy's spine. Keycloak OIDC with direct JWT validation (no `oauth2
 
 ## Conclusion
 
-I built fai because tasks kept slipping through the gaps between my apps. It gives me one board across three clients, and a bot I can talk to.
+I built fai so tasks would stop falling through the cracks between Jira, notes, and my memory. Now everything lands in one spot whether I'm at my desk or talking to Telegram.

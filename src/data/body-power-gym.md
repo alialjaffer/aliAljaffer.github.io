@@ -27,7 +27,9 @@ body-power-gym:
 
 ## Overview
 
-Body & Power Gym (BAPGYM) is a gym local to Tarut Island community. It serves hundreds of gym-goers daily and provides weight-lifting stations, free weights, spa, sauna, studio space, two cardio sections, and more. I volunteered to create a website and discussed it with the gym owner. I spent two-three weeks gathering requirements and getting feedback for progress. Once I got the gist of what they needed, I started working on the project.
+Body & Power Gym (BAPGYM) is a gym local to the Tarut Island community. It serves hundreds of gym-goers daily and provides weight-lifting stations, free weights, a spa, sauna, studio space, two cardio sections, and more.
+
+I volunteered to create a website and discussed it with the gym owner. After two to three weeks of gathering requirements and getting feedback, I had the gist of what they needed and started working on it.
 
 The project is a frontend (Next.js) and a CMS backend (Strapi) hosted entirely on AWS.
 
@@ -69,7 +71,9 @@ For the frontend I went with Next.js. It's such an easy-to-work-with framework t
 
 ### The Backend
 
-I went with Strapi because it seemed easy to work with, just looking at the documentation. (And it was.) It also has great features like Webhook integration, plugins like i18n, and the support for 3 database engines: SQLite, MySQL, PostgreSQL. For development, I started with SQLite, as it was lite (heh), local, and easily transferrable. For production, I knew I'd switch to MySQL due to my familiarity with it. For file uploads like images and videos, I set up an [[aws/storage-s3|S3]] bucket and used Strapi's `plugins.js` file to configure the upload parameters.
+I went with Strapi because it seemed easy to work with, just looking at the documentation. (And it was.) It also has webhook integration, plugins like i18n, and support for 3 database engines: SQLite, MySQL, and PostgreSQL.
+
+For development, I started with SQLite, as it was lite (heh), local, and easily transferable. For production, I knew I'd switch to MySQL due to my familiarity with it. For file uploads like images and videos, I set up an [[aws/storage-s3|S3]] bucket and used Strapi's `plugins.js` file to configure the upload parameters.
 
 ### Isolating Services
 
@@ -77,21 +81,29 @@ For this project, I valued security. All services that should be isolated are in
 
 ### Containers?
 
-I also thought, why not containerize? Containerization would tremendously help with [[cloud/scalability|scalability]] of the website. The website is under load? Spin up another instance. Not too busy? Scale down. I containerized each of the two layers: frontend and backend. With this solution, I can **cost-optimize** by launching the backend on an ECS Fargate _Spot_ instance - to get discounts up to 70%! Moreover, when there's no traffic going the backend's way, I can **scale-to-zero**, for even more savings on cost. The decision to decouple the app definitely paid off. Additionally, there are only 5 staff members at the gym, so no worries around the availability of Spot instances.
+I also thought, why not containerize? It helps a lot with the [[cloud/scalability|scalability]] of the website. Website under load? Spin up another instance. Not too busy? Scale down.
+
+I containerized both the frontend and backend. That lets me **cost-optimize** by running the backend on an ECS Fargate _Spot_ instance for discounts up to 70%, and **scale-to-zero** when there's no traffic hitting it. There are only 5 staff members at the gym, so Spot availability isn't a real worry. Decoupling the two definitely paid off.
 
 Unlike the backend instance, the frontend container would be the one always running, and getting **[[aws/management-and-governance-auto-scaling|Auto Scaling]]**, as it'd be the one seeing most of the traffic. I set a `minimum: 1`, `maximum:5`, and a `desired:1` as initial numbers. Thanks to ECS, I can always scale-up or -down in seconds.
 
 ### Balancing the Load
 
-To direct traffic to the instances, I used an Application Load Balancer which is perfect for conditional routing of traffic and load balancing. With an `HTTPS:443` listener, I setup a rule to redirect traffic to the backend, if the hostname was `admin.bapgym.com`, and to direct to the frontend for any others, like `bapgym.com`. I also added an `HTTP:80` listener that redirected traffic to HTTPS. I added a `CNAME` record for both domains that pointed to the ALB's DNS name. And voila!
+To direct traffic to the instances, I used an Application Load Balancer for conditional routing and load balancing. With an `HTTPS:443` listener, I set up a rule to route `admin.bapgym.com` to the backend and everything else (like `bapgym.com`) to the frontend.
+
+I also added an `HTTP:80` listener that redirects traffic to HTTPS, plus a `CNAME` record for both domains pointing to the ALB's DNS name. And voila!
 
 ### The Database
 
-After I was done with website development, database schema planning, and filling out data, the website was locally-working. Now is the time to move the database to AWS. And **RDS MySQL** was a breeze to work with. As I mentioned earlier, all services that should be isolated, were isolated, so was the RDS instance. I placed it in a private subnet, right next to the backend, and disabled public accessibility. I added security groups to allow inbound traffic on port 3306 (MySQL) if the source was the backend, and only the backend. Now the database is locked-in tight.
+After website development, database schema planning, and filling out data, everything worked locally. Time to move the database to AWS. **RDS MySQL** was a breeze to work with.
+
+Like every other service that needed isolation, I put the RDS instance in a private subnet right next to the backend and disabled public accessibility. I added security groups to allow inbound traffic on port 3306 (MySQL) only from the backend. Now the database is locked-in tight.
 
 ### Auto Scaling... In/Out?
 
-So, for the ALB to work, it had to send health checks to both instances. Health checks mean just what they sound like - the ALB checks how healthy an instance is. If it's under load, it'll help out in redirecting traffic to another identical (and running) instance, if possible. But the issue was that for an ECS service to scale down, it had to have inactivity. Health Checks "ping" an endpoint of an instance, and it returns a `Response 200 - OK`. So, the act of Health Checking keeps the instance alive... forever. Which defeats the purpose of wanting to scale-down the backend to zero!
+For the ALB to work, it sends health checks to both instances - basically checking if each one is healthy and ready for traffic. If one is under load, it redirects traffic to another running instance if possible.
+
+Here's the catch: for an ECS service to scale down, it needs inactivity. Health checks keep pinging an endpoint and getting `Response 200 - OK`, so they keep the instance alive... forever. Which defeats the purpose of scaling the backend to zero!
 
 #### The Solution
 
@@ -115,13 +127,17 @@ The same lambda function comes to the rescue. This time, we will be counting the
 
 #### Content Changes
 
-Webhooks are wonderful. They are basically a way for service A to notify service B that an event occurred. In our case, service A would be Strapi, and service B would be AWS (somehow). Basically we want a way to tell the frontend to rebuild itself, when a PUBLISH or UNPUBLISH event happens in Strapi - so new content is added. One way to achieve this is with [[aws/networking-api-gateway|API Gateway]], with an endpoint (`/webhook` for example) that triggers a Lambda to rebuild the frontend.
+Webhooks are wonderful. They're basically a way for service A to notify service B that an event happened - in this case, Strapi notifying AWS (somehow).
+
+When a PUBLISH or UNPUBLISH event happens in Strapi, we want the frontend to rebuild itself so new content shows up. One way to do that is with [[aws/networking-api-gateway|API Gateway]] and an endpoint (`/webhook` for example) that triggers a Lambda to rebuild the frontend.
 
 ![CI/CD Flow for a Strapi content change by a staff member](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/cicd-staff.png)
 
 #### Source Code Changes
 
-The source code for the website and the backend is on two separate repositories on GitHub. With GitHub, we can use GitHub Actions. There are many ways to trigger an action, one of which is when we push new source code to the repository. For our action, we'll set up a way to build the container image using the new source code and push it to Elastic Container Registry (ECR). ECR is basically a repository for container images. We have two repositories for each container: `bapgym/frontend` and `bapgym/backend`. We'll also setup a rule in EventBridge: If a PUSH event occurs successfully on one of the repositories, trigger a Lambda function that would force the ECS service to redeploy - causing new changes to take effect immediately.
+The frontend and backend live in two separate GitHub repositories. On push, a GitHub Action builds the new container image and pushes it to Elastic Container Registry (ECR) - basically a repository for container images.
+
+We have two ECR repos: `bapgym/frontend` and `bapgym/backend`. I also set up an EventBridge rule: whenever a PUSH succeeds on either repo, it triggers a Lambda function that forces the ECS service to redeploy so the new changes take effect right away.
 
 ![CI/CD Flow for a Source Code change by a developer](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/cicd-dev.png)
 
@@ -131,21 +147,21 @@ The source code for the website and the backend is on two separate repositories 
 
 ## Key Outcomes
 
-- **Designed and implemented multi-tier AWS architecture** with VPC, public/private subnets across 2 AZs, NAT Gateway, and Internet Gateway to secure a full-stack application deployment resulting in 99.9% uptime for the frontend and minimal downtime due to Cold Start for the backend.
+- **Multi-tier AWS architecture**: Built a VPC with public and private subnets across 2 AZs, a NAT Gateway, and an Internet Gateway. The frontend stayed at 99.9% uptime, with brief cold starts only on the backend.
 
-- **Secure networking topology** on a VPC with private subnets for ECS services and database, security groups with least-privilege access, and NAT Gateway for outbound connectivity to isolate application workloads from direct internet access while maintaining external API functionality. Secure database access eliminates direct exposure to the internet, lowering the risk of a cyber attack.
+- **Secure networking**: ECS services and the RDS database live in private subnets with least-privilege security groups, using a NAT Gateway for outbound traffic. Nothing talks to the database directly from the internet.
 
-- **Highly scalable** solution leveraging containerization, load balancing and CI/CD practices to allow for robust deployment and horizontal scaling on an "As-Needed" basis determined by the application load balancer.
+- **Auto scaling**: Containers, an ALB, and ECS Auto Scaling spin up extra frontend tasks when traffic picks up and shrink back down when it's quiet.
 
-- **Automated Scale-to-Zero** techniques and choice of systems and architecture mean that cost is driven down significantly.
+- **Automated Scale-to-Zero**: Running the backend on Fargate Spot and scaling it to zero keeps hosting costs way down.
 
-- **Architected multi-stage CI/CD pipeline** using GitHub Actions, AWS CodeBuild, ECR, and ECS with automated build triggers on Git push events and Strapi webhooks to streamline application deployment workflow achieving zero-downtime deployments and 95% reduction in manual intervention.
+- **CI/CD pipeline**: GitHub Actions, AWS CodeBuild, ECR, and ECS handle deploys automatically from Git pushes and Strapi webhooks. That gave me zero-downtime deploys and cut manual steps by 95%.
 
 ## Challenges
 
 - **The Network**: Mapping out the network, setting up security groups, and keeping track of which service A can access service B was a lot! Thankfully, it all ended up working, but I did struggle. Shoutout to `StackOverflow` and the AWS subreddit.
 
-- **Container size optimization**: My final container backend size was 2.64GB which was huge, in container terms. I managed to lower it down to 1.4GB by leveraging multi-stage builds and using optimized base images for the apps I'm using. I realize even 1.4GB is large, I just couldn't lower it even more without removing essential parts of the app. Still, that's a **46%** reduction in size!
+- **Container size optimization**: My final container backend size was 2.64GB which was huge, in container terms. I managed to lower it down to 1.4GB using multi-stage builds and optimized base images for the apps I'm using. I realize even 1.4GB is large, I just couldn't lower it even more without removing essential parts of the app. Still, that's a **46%** reduction in size!
   - UPDATE 2/7/2025: I finally figured out what was causing the image bloat and got it down to 47MB! It was the `output` method on my `NextConfig` that was including _all_ the libraries, even the unused ones. I cleaned up the `package.json` and ran `depcheck` to make sure all the included packages are actually in-use.
 
 ## Conclusion

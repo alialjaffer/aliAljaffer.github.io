@@ -38,29 +38,33 @@ The objective was to deploy the application in a secure and scalable way. I deci
 
 ## Approach
 
-I began working on resources from the outside-in, as you would. Armed with my VS Code and the [AzureRM](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs) documentation pages on Terraform Registry. I already knew what I wanted to build, as I started the project with a rough system diagram of resources to provision. I started out using Container Apps and not App Service, but quickly switched to App Service for many reasons, including VNet integration. This would be helpful in subnet isolation of resources.
+I began working on resources from the outside-in, as you would. Armed with my VS Code and the [AzureRM](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs) documentation pages on Terraform Registry, I already knew what I wanted to build from a rough system diagram.
+
+I started out using Container Apps, then quickly switched to App Service for VNet integration and easier subnet isolation.
 
 ## Architectural Design
 
-Not shown are monitoring alerts and autoscaling settings. This just serves as a good starting point for the actual design.
+Not shown are monitoring alerts and autoscaling settings. This diagram just covers the core design.
 
 ![System Design of the application, showing provisional resources. Not shown are monitoring alerts and autoscaling settings.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/azure-3t-app/sd2.png)
 
 ## Key Outcomes
 
-- Scalable solution, offering autoscaling based on CPU and Memory Utilization using Azure Monitor Autoscale settings.
+- Autoscales based on CPU and memory usage through Azure Monitor Autoscale settings.
 
-- Monitors the provisioned resources for CPU/Memory/Network utilization and sends alerts via Email for remediation.
+- Monitors CPU, memory, and network usage and sends email alerts when something needs attention.
 
-- Principle of [[cloud/principle-of-least-privilege|least privilege]] is applied to Network Security Groups, offering a high level of security.
+- Applies the principle of [[cloud/principle-of-least-privilege|least privilege]] to Network Security Groups.
 
-- Frontend, backend, and database all isolated in their own subnets with private communication between them using private endpoints for the database and IP restrictions on the frontend/backend, limiting communication to the Application Gateway.
+- Isolates the frontend, backend, and database in their own subnets. The database uses private endpoints, and IP restrictions keep the frontend and backend reachable only from the Application Gateway.
 
-- Application Gateway is the only form of public access available on the website, managing traffic using path-based routing between the frontend and backend.
+- Routes all public access through the Application Gateway using path-based routing between the frontend and backend.
 
 ## Challenges
 
-- Container Apps use Container App Environments, which isolate containers and provide ease of communication between them. The problem is that these environments take a while to provision, are limited to one subnet, and have low usage limits on the Subscription provided by the bootcamp on Azure. It felt a waste to create an environment for each of the front and backend. So, I switched to App Services which didn't rely on environments and provided amazing features like autoscaling and VNet integration!
+- Container Apps use Container App Environments to isolate containers and let them talk to each other. Those environments take a while to provision, are limited to one subnet, and hit low usage limits on the bootcamp's Azure subscription.
+
+  It felt a waste to create an environment for each of the frontend and backend, so I switched to App Service for autoscaling and VNet integration without the extra layer.
 
 - Application Gateway settings have confusing naming like backend pool, backend setting, etc. I'm more used to AWS' Application Load Balancer and find them way easier to deal with compared to Azure AGW.
 

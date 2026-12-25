@@ -26,7 +26,9 @@ image-captioning:
 
 ## Overview
 
-[[cloud/serverless|Serverless]] Alt-Text Generation for better accessibility on the web using AI, built mostly on Amazon Web Services. Started as a proof-of-concept and ended up just working on building it. 😊 Frontend is built on **React**, Backend is entirely serverless and secured using AWS [[aws/security-cognito|Cognito]]. The resulting caption is returned to the user through a fully decoupled, secure, and scalable architecture.
+[[cloud/serverless|Serverless]] Alt-Text Generation for better accessibility on the web using AI, built mostly on Amazon Web Services. Started as a proof-of-concept and ended up just working on building it. 😊
+
+The frontend is built with **React**, and the backend is serverless and secured with AWS [[aws/security-cognito|Cognito]]. Each uploaded image goes through Lambda to SageMaker and comes back as a caption.
 
 Video showcase and architecture discussion:
 
@@ -50,9 +52,13 @@ The main concern to me was the cost of building this project. However, knowing t
 
 ## Approach
 
-I began whiteboarding an architecture that I _thought_ would work. In practice, the main services I included did end up being used, but I used many more services than planned. I started with building the frontend using React, a JavaScript framework I'm familiar with. While I realize the website is simple and doesn't require much reactivity, I just wanted the ease-of-use and the ability to separate the app into components for reusability.
+I began whiteboarding an architecture that I _thought_ would work. In practice, the main services I included did end up being used, but I used many more services than planned.
 
-Once that was done, I setup two [[aws/storage-s3|S3]] buckets: `textify-website` for hosting the website files, and `textify-img` for hosting user uploads. In `textify-img`, I set up a bucket-wide Lifecycle Rule to expire objects after 24hrs. This is the minimum storage period available. I did not plan on storing user uploads, so this automates that requirement. Next, I created a GitHub Action that fires on `push` events onto the website repository. It runs a 4-step job:
+I started with building the frontend using React, a JavaScript framework I'm familiar with. While I realize the website is simple and doesn't require much reactivity, I just wanted the ease-of-use and the ability to separate the app into components for reusability.
+
+Once that was done, I setup two [[aws/storage-s3|S3]] buckets: `textify-website` for hosting the website files, and `textify-img` for hosting user uploads. In `textify-img`, I set up a bucket-wide Lifecycle Rule to expire objects after 24hrs. This is the minimum storage period available. I did not plan on storing user uploads, so this automates that requirement.
+
+Next, I created a GitHub Action that fires on `push` events onto the website repository. It runs a 4-step job:
 
 1. `builder`: Builds the React code into a simple HTML, CSS, JS structure that can be hosted statically anywhere. The results are saved as an artifact of the job to be later used on step 3.
 2. `remove-old`: Removes the previous website files in `textify-website`.
@@ -61,7 +67,9 @@ Once that was done, I setup two [[aws/storage-s3|S3]] buckets: `textify-website`
 
 And thanks to this process, development and deployment are automated and taken care of.
 
-Next, I created two [[aws/compute-lambda|Lambda]] functions. One function receives an image file `image/*` from the frontend, and uploads it to `textify-img/uploads`, then passes the object key to the second Lambda, which sends the image for processing using [[aws/machine-learning-sagemaker|SageMaker]] AI. The model used for captioning is [Salesforce/blip-image-captioning-large](https://huggingface.co/Salesforce/blip-image-captioning-large) running on an `ml.m5.xlarge` instance.
+Next, I created two [[aws/compute-lambda|Lambda]] functions. One receives an `image/*` file from the frontend and uploads it to `textify-img/uploads`, then passes the object key to the second Lambda.
+
+That second Lambda sends the image to [[aws/machine-learning-sagemaker|SageMaker]] AI for processing. The model used for captioning is [Salesforce/blip-image-captioning-large](https://huggingface.co/Salesforce/blip-image-captioning-large) running on an `ml.m5.xlarge` instance.
 
 To handle uploads, I setup an [[aws/networking-api-gateway|API Gateway]] with a `/upload` **POST** route. This is what triggers the first Lambda to receive the user image.
 
@@ -69,9 +77,9 @@ CloudFront was used as a CDN, with `textify-website` S3 bucket as the origin. Fi
 
 ### Security
 
-To keep the image upload feature from being abused, I setup authentication using Cognito as a JWT authorizer, and used `oidc-client-ts` for session management and authorization flow on the frontend. Moreover, **CORS** was enabled and setup for the API Gateway routes.
+To keep the image upload feature from being abused, I setup authentication using Cognito as a JWT authorizer, and used `oidc-client-ts` for session management and authorization flow on the frontend. I also enabled and set up **CORS** for the API Gateway routes.
 
-Size limitations that are enforced both on the frontend and the lambda backend should prevent malicious actors from uploading massive, distruptive files into the object storage.
+Size limitations that are enforced both on the frontend and the lambda backend should prevent malicious actors from uploading massive, disruptive files into the object storage.
 
 ## Architectural Design
 
@@ -79,26 +87,21 @@ Size limitations that are enforced both on the frontend and the lambda backend s
 
 ## Key Outcomes
 
-- **Scalable System**: With the use of a serverless backbone, this solution mostly scales really well. Lambda automatically scales based on demand, API Gateway has burst rates, and if limits are hit, AWS Support can provide a higher limit.
-  - API Gateway supports burst rates and throttling.
+- **Scalable System**: The serverless setup handles growth on its own: API Gateway absorbs burst rates and throttles when needed, Lambda scales with concurrent requests, S3 and CloudFront serve static files without much fuss, and AWS Support can raise quotas if traffic ever calls for it.
 
-  - Lambda scales with concurrent requests.
+- **Less Manual Work**: As the only developer, automating builds, uploads, and CloudFront cache invalidations saves me from doing repetitive steps by hand and avoids silly mistakes!
 
-  - AWS support can increase quotas as demand grows.
+- **Easier Alt-Text**: Generating captions automatically makes adding `alt` text to websites and social posts a lot quicker.
 
-  - S3 and CloudFront offer virtually unlimited throughput.
+- **Cheap to Run**: Lambda, S3, API Gateway, and Cognito all sit in the AWS free tier, which keeps costs low for a personal project with light traffic.
 
-- **Great Developer Experience (DX)**: As the sole developer, automation saves me a lot of the headache of doing repetitive tasks, and ensures less human errors are made!
-
-- **Improved Web Accessibility at Scale**: By automating alt-text generation, this system promotes accessible design for websites and social media content - a benefit that becomes more impactful the more it's used.
-
-- **Cost Efficiency for Early-Stage Projects**: Leveraging AWS free tier services (Lambda, S3, API Gateway, Cognito) makes this a cost-effective solution, especially valuable for prototypes, personal tools, and low-traffic use cases.
-
-- **Security and Abuse Mitigation**: Integration with Cognito for user auth and API protection ensures only authenticated users can generate captions, preventing misuse of compute-intensive resources.
+- **Locked Down Against Abuse**: Cognito auth makes sure only signed-in users can call the API and spin up SageMaker captioning jobs.
 
 ## Challenges
 
-- **Asynchronous Execution**: For Lambdas, I was envisioning a workflow for the image like this: `upload-to-s3 -> send-to-sagemaker`, but I was receiving only the response from the first lambda. I had two options: Either I use [Step Functions](https://aws.amazon.com/step-functions/), or call the second lambda from the first and await the response. I chose the latter, which ended up looking like: `upload-to-s3` (upload then trigger the next step and wait) -> `send-to-sagemaker` (await sagemaker response) -> `upload-to-s3` (sends response from sagemaker).
+- **Asynchronous Execution**: For Lambdas, I was envisioning a workflow like `upload-to-s3 -> send-to-sagemaker`, but I kept getting back only the response from the first Lambda.
+
+  I had two options: use [Step Functions](https://aws.amazon.com/step-functions/), or call the second Lambda from the first and wait for the response. I went with the second option: `upload-to-s3` (upload then trigger the next step and wait) -> `send-to-sagemaker` (await SageMaker response) -> `upload-to-s3` (returns the response).
 
 ```python
 response = lambda_client.invoke(

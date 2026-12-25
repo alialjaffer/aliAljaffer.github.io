@@ -41,7 +41,7 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
       aria-label="On this page"
       className="mx-auto mt-4 max-w-[578px] border-y border-[#e5e5e5] py-3"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
+      <p className="text-xs font-semibold tracking-[0.12em] text-[#52525b]">
         On this page
       </p>
       <ul className="mt-2">

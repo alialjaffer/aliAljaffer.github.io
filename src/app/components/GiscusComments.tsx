@@ -109,7 +109,7 @@ export default function GiscusComments() {
     >
       <h2
         id="comments-heading"
-        className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]"
+        className="mb-4 text-xs font-semibold tracking-[0.12em] text-[#52525b]"
       >
         Comments
       </h2>

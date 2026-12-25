@@ -40,7 +40,7 @@ export default function Modal({
     >
       <button
         onClick={onClose}
-        className="fixed right-4 top-4 z-10 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-50 hover:opacity-75 sm:right-6 sm:top-6"
+        className="fixed right-4 top-4 z-10 text-xs font-semibold tracking-[0.12em] text-neutral-50 hover:opacity-75 sm:right-6 sm:top-6"
         aria-label="Close"
       >
         [×]

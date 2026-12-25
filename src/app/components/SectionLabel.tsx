@@ -9,7 +9,7 @@ export default function SectionLabel({
 }) {
   return (
     <div className="mb-3 flex items-center gap-3">
-      <h2 className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-[#52525b]">
+      <h2 className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#52525b]">
         <span id={id} className="scroll-mt-24">
           {children}
         </span>

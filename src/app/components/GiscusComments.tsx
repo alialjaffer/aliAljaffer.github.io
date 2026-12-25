@@ -23,8 +23,8 @@ main {
   --color-border-default: ${c.ink_faint};
   --color-border-muted: ${c.rule};
   --color-neutral-muted: ${c.rule}80;
-  --color-accent-fg: ${c.ink};
-  --color-accent-emphasis: ${c.ink};
+  --color-accent-fg: ${c.accent_ink};
+  --color-accent-emphasis: ${c.accent};
   --color-accent-muted: ${c.rule}66;
   --color-accent-subtle: ${c.paper_2};
   --color-btn-text: ${c.ink};
@@ -41,9 +41,9 @@ main {
   --color-btn-primary-hover-bg: ${c.ink_soft};
   --color-btn-primary-hover-border: ${c.ink};
   --color-btn-primary-selected-bg: ${c.ink_soft};
-  --color-success-fg: #166534;
-  --color-attention-fg: #854d0e;
-  --color-danger-fg: #b91c1c;
+  --color-success-fg: ${c.accent_ink};
+  --color-attention-fg: ${c.ink_soft};
+  --color-danger-fg: ${c.complement};
 }
 `;
 

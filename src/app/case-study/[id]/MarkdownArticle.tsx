@@ -1,6 +1,6 @@
 import TerminalImage from "@/app/components/TerminalImage";
 import ExcalidrawViewer from "@/app/components/ExcalidrawViewer";
-import { displayVariant } from "@/lib/post-images";
+import { displayVariant, inDeadRegion } from "@/lib/post-images";
 import {
   isValidElement,
   type ComponentProps,
@@ -18,10 +18,6 @@ type Plugins = ComponentProps<typeof Markdown>["rehypePlugins"];
 type HastElement = {
   position?: { start?: { offset?: number }; end?: { offset?: number } };
 };
-
-const DEAD_REGION = "me-south-1";
-export const inDeadRegion = (imageSrc: string) =>
-  imageSrc.includes(DEAD_REGION);
 
 function childrenToText(children: ReactNode): string {
   if (typeof children === "string") return children;

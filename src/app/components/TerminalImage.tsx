@@ -17,6 +17,8 @@ interface TerminalImageProps {
   priority?: boolean;
   /** Stretch the image to the container width instead of its intrinsic size. */
   fill?: boolean;
+  /** Show the placeholder without requesting an image known to be gone. */
+  unavailable?: boolean;
 }
 
 export default function TerminalImage({
@@ -29,10 +31,11 @@ export default function TerminalImage({
   className = "",
   priority = false,
   fill = false,
+  unavailable = false,
 }: TerminalImageProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
-    "loading",
+    unavailable ? "error" : "loading",
   );
   const [portrait, setPortrait] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);

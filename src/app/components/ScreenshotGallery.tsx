@@ -1,6 +1,6 @@
 import TerminalImage from "./TerminalImage";
 import type { CaseStudyImage } from "@/app/types";
-import { displayVariant } from "@/lib/post-images";
+import { displayVariant, inDeadRegion } from "@/lib/post-images";
 
 interface ScreenshotGalleryProps {
   images: CaseStudyImage[];
@@ -22,6 +22,7 @@ export default function ScreenshotGallery({ images }: ScreenshotGalleryProps) {
           <TerminalImage
             src={image.url}
             displaySrc={displayVariant(image.url)}
+            unavailable={inDeadRegion(image.url)}
             alt={image["alt-text"]}
             caption={image.caption}
             fill

@@ -9,16 +9,16 @@ author-clock:
   images:
     - caption: "The Pi is laid bare. But working. Floss for size reference."
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/author-clock/IMG_4943.jpg
+      url: https://assets.alialjaffer.com/images/author-clock/IMG_4943.jpg
     - caption: "Raspberry Pi case has arrived! (and 800 ISO film)"
       alt-text: "Raspberry Pi case has arrived! (and 800 ISO film)"
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/author-clock/IMG_4996.jpg
+      url: https://assets.alialjaffer.com/images/author-clock/IMG_4996.jpg
     - caption: "The system housing - not a fan initially. Mom saw it and thought it was a Saher camera."
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/author-clock/IMG_5232.jpg
+      url: https://assets.alialjaffer.com/images/author-clock/IMG_5232.jpg
     - caption: "The inside of the box"
       alt-text: "Inside of the box showing raspberry pi, 7-inch screen, and speakers"
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/author-clock/IMG_5245.jpg
+      url: https://assets.alialjaffer.com/images/author-clock/IMG_5245.jpg
   show: true
   date: "2025-09-05"
   type: "blog"
@@ -53,7 +53,7 @@ For Spotify Connect capabilities, I used [dtcooper](https://github.com/dtcooper)
 
 For media streaming, I used [Kodi](https://kodi.tv/) with add-ons like [TubeCast](https://kodi.wiki/view/Add-on:TubeCast) and Fen Lite.
 
-![Screenshot of the Author Clock app showing the time, date, and matching quote.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/author-clock/localhost_5173_.png)
+![Screenshot of the Author Clock app showing the time, date, and matching quote.](https://assets.alialjaffer.com/images/author-clock/localhost_5173_.png)
 
 ## Tools Used and Cost (SAR & €)
 

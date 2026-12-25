@@ -11,10 +11,10 @@ tuwaiq-tracker:
   images:
     - caption: Wide-screen view of the website, on an iPad screen
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/FinalDraft-Wide.png
+      url: https://assets.alialjaffer.com/images/tuwaiq-academy/FinalDraft-Wide.png
     - caption: Mobile view of the website
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/FinalDraft-Mobile.png
+      url: https://assets.alialjaffer.com/images/tuwaiq-academy/FinalDraft-Mobile.png
   show: true
   date: "2024-09-20"
   type: "project"
@@ -37,7 +37,7 @@ You can check it out here: [https://tuwaiqtracker.com/](https://tuwaiqtracker.co
 
 For feedback: [ali@tuwaiqtracker.com](ali@tuwaiqtracker.com) 😄
 
-And a mini pdf document I made a few months ago: [PDF](https://alialjaffer-website.s3.me-south-1.amazonaws.com/documents/TuwaiqTrackerPoster.pdf)
+And a mini pdf document I made a few months ago: [PDF](https://assets.alialjaffer.com/documents/TuwaiqTrackerPoster.pdf)
 
 ## The Problem(s)
 
@@ -47,11 +47,11 @@ I've been a user of the Academy website since June 2024. As I browsed the websit
 
 As you can see, the pages only display 9 courses at a time - requiring more wait time to load more courses. As a user, I wanted to see more results displayed to me, maybe I was thinking of an "infinite scroll" type of course viewer? Here is a screenshot on a 1920x1080 desktop:
 
-![A screengrab of Tuwaiq Academy on desktop showing 9 courses on display per page](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqAcademyCourseLimit.png)
+![A screengrab of Tuwaiq Academy on desktop showing 9 courses on display per page](https://assets.alialjaffer.com/images/tuwaiq-academy/TuwaiqAcademyCourseLimit.png)
 
 And here is the same complaint applying to mobile, showing only 2 courses per full screen!
 
-![A screengrab of Tuwaiq Academy on mobile showing 2 courses on display per page](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqAcademyCourseLimit-Mobile.png)
+![A screengrab of Tuwaiq Academy on mobile showing 2 courses on display per page](https://assets.alialjaffer.com/images/tuwaiq-academy/TuwaiqAcademyCourseLimit-Mobile.png)
 
 So, my plan is to use more screen real-estate to show more information to the user at a glance.
 
@@ -61,7 +61,7 @@ So, my plan is to use more screen real-estate to show more information to the us
 
 To understand the amount of friction in the academy website, let's take a look at a typical userflow of landing page arrival and then navigating to course catalog:
 
-![Three screenshots of a webpage: home screen, loading screen, course offering page, with the loading screen taking 5 seconds to load](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/Sketching-bg.png)
+![Three screenshots of a webpage: home screen, loading screen, course offering page, with the loading screen taking 5 seconds to load](https://assets.alialjaffer.com/images/tuwaiq-academy/Sketching-bg.png)
 
 The issue I found was that the loading screen takes up 5 seconds to load the courses, but... the user only sees 9 courses once everything loads up. To me, that's extremely slow. So loading one course takes ~1.8 seconds? I just HAD to improve that metric.
 
@@ -84,11 +84,11 @@ Now, say a user wants to learn Python. When they use the Academy's search functi
 
 Lastly, let's take a look at the time metrics and how long it takes for the website to fully load. This is done on Google Chrome, using **No Throttling**:
 
-![Tuwaiq Academy: metrics of website load, no throttle: 8.9MB Transferred, 4.8 seconds Finish.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqAcademyLoadTimes.png)
+![Tuwaiq Academy: metrics of website load, no throttle: 8.9MB Transferred, 4.8 seconds Finish.](https://assets.alialjaffer.com/images/tuwaiq-academy/TuwaiqAcademyLoadTimes.png)
 
 So 8.9 megabytes transferred, and finished in 4.8 seconds. Let's look at a throttled connection simulating **Slow 4G** in a busy area with less than ideal signal:
 
-![Tuwaiq Academy: metrics of website load, Slow 4G throttle: 8.9MB Transferred, 52 seconds Finish.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqAcademyLoadTimes-Slow4G.png)
+![Tuwaiq Academy: metrics of website load, Slow 4G throttle: 8.9MB Transferred, 52 seconds Finish.](https://assets.alialjaffer.com/images/tuwaiq-academy/TuwaiqAcademyLoadTimes-Slow4G.png)
 
 A whopping 52 second load time. This is a metric I will be looking to improve on my implementation, for sure.
 
@@ -100,7 +100,7 @@ For that, Next is perfect. So I set up a **Next.js + TypeScript** project and a 
 
 I started with Figma for the design and overall look of the website. I wanted it simple and straight to the point. This was my first draft:
 
-![First draft of the design on Figma for Tuwaiq Tracker](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/FirstDraft.png)
+![First draft of the design on Figma for Tuwaiq Tracker](https://assets.alialjaffer.com/images/tuwaiq-academy/FirstDraft.png)
 
 The final product did adapt the main components, so I was happy with the design overall. Next, I started building the frontend. Just enough functionality to know it worked.
 
@@ -116,7 +116,7 @@ Lastly, once all was well and hooked-up, I deployed the website to Vercel, the c
 
 ## System Design
 
-![System Design behind the TuwaiqTracker website](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/SystemDesign-PlanAv2.png)
+![System Design behind the TuwaiqTracker website](https://assets.alialjaffer.com/images/tuwaiq-academy/SystemDesign-PlanAv2.png)
 
 **UPDATE JUL 10, 2025**: As of today, I replaced the CRON job with an AWS [[aws/application-integration-eventbridge|EventBridge]] rule, which triggers a [[aws/compute-lambda|Lambda]] function every 6 hours to check for new courses. If the check fails, I get email alerts through AWS [[aws/application-integration-sns|SNS]], which gives me way better monitoring than a bare cron job.
 
@@ -130,13 +130,13 @@ Achieved load time improvement of **660%** (Avg. 0.787 seconds vs. Tuwaiq Academ
 
 Data transferred also went down by **96%**, using only **342kB** vs. **8.9MB** used by Tuwaiq Academy.
 
-![Tuwaiq Tracker: metrics of website load, no throttle: 342kB Transferred, 0.987 seconds Finish.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqTrackerLoadTimes.png)
+![Tuwaiq Tracker: metrics of website load, no throttle: 342kB Transferred, 0.987 seconds Finish.](https://assets.alialjaffer.com/images/tuwaiq-academy/TuwaiqTrackerLoadTimes.png)
 
-![Tuwaiq Tracker: metrics of website load, Slow 4G throttle: 357kB Transferred, 3.58 seconds Finish.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqTrackerLoadTimes-Slow4G.png)
+![Tuwaiq Tracker: metrics of website load, Slow 4G throttle: 357kB Transferred, 3.58 seconds Finish.](https://assets.alialjaffer.com/images/tuwaiq-academy/TuwaiqTrackerLoadTimes-Slow4G.png)
 
 And these are the Lighthouse metrics:
 
-![Lighthouse metrics: 1.4s FCP, 1.9s LCP, 170 ms TBT, 0 CLS, 1.4s Speed Index](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/TuwaiqTrackerMetrics.png)
+![Lighthouse metrics: 1.4s FCP, 1.9s LCP, 170 ms TBT, 0 CLS, 1.4s Speed Index](https://assets.alialjaffer.com/images/tuwaiq-academy/TuwaiqTrackerMetrics.png)
 
 ### Simpler UI/UX
 
@@ -144,7 +144,7 @@ When you load into the website, ALL available courses are loaded in. I decided t
 
 I also added visual cues to courses: categories are color-coded by the border, and newly added courses have a blue circle on top of them.
 
-![A screenshot of the homepage with all the information presented readily to users.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/website.png)
+![A screenshot of the homepage with all the information presented readily to users.](https://assets.alialjaffer.com/images/tuwaiq-academy/website.png)
 
 ### Rapid search, "globally"
 
@@ -158,7 +158,7 @@ _As of June 23, 2025_
 
 - **6.8** Average position over the past 3 months on Google Search
 
-![A snapshot of CloudFlare statistics for the dates 24 May to 23 June showing 1.65k unique visitors, 41.17k total requests, 2.13% cached, 1GB total data served, 26MB data cached](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/tuwaiq-academy/data.png)
+![A snapshot of CloudFlare statistics for the dates 24 May to 23 June showing 1.65k unique visitors, 41.17k total requests, 2.13% cached, 1GB total data served, 26MB data cached](https://assets.alialjaffer.com/images/tuwaiq-academy/data.png)
 
 ## Challenges
 

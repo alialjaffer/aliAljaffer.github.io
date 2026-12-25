@@ -9,7 +9,7 @@ azure-3t-app:
   images:
     - caption: "System Design - In-depth with the Azure Gateway"
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/azure-3t-app/sd2.png
+      url: https://assets.alialjaffer.com/images/azure-3t-app/sd2.png
   show: true
   date: "2025-09-20"
   type: "project"
@@ -46,7 +46,7 @@ I started out using Container Apps, then quickly switched to App Service for VNe
 
 Not shown are monitoring alerts and autoscaling settings. This diagram just covers the core design.
 
-![System Design of the application, showing provisional resources. Not shown are monitoring alerts and autoscaling settings.](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/azure-3t-app/sd2.png)
+![System Design of the application, showing provisional resources. Not shown are monitoring alerts and autoscaling settings.](https://assets.alialjaffer.com/images/azure-3t-app/sd2.png)
 
 ## Key Outcomes
 

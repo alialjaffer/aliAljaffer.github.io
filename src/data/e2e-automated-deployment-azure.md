@@ -56,19 +56,19 @@ In another Virtual Network, we'll deploy a VM hosting a SonarQube server, to run
 
 ### Main System
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/e2e-automated-deployment-azure/system-design.png)
+![](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/system-design.png)
 
 The diagram shows the proposed system along with the resources we'll use. Each tier of the application will be in its own subnet, with strict Network Security Group rules for Inbound and Outbound connections.
 
 ### Different Pipelines
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/e2e-automated-deployment-azure/workflows.png)
+![](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/workflows.png)
 
 The four different workflows we'll use. None of these run on push events, rather on `workflow_call` by the master workflow that we'll look at next.
 
 ### CI/CD - Master Workflow
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/e2e-automated-deployment-azure/master-workflow.png)
+![](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/master-workflow.png)
 
 First time implementing this pattern. Makes sense and is actually efficient. Will defenitely be using this approach in my future projects.
 

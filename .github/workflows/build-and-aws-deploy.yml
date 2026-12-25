@@ -1,4 +1,4 @@
-name: Build and Deploy to S3 and GCP
+name: Build and Deploy to GCP Cloud Run
 on:
   push:
     branches: ["main"]
@@ -100,43 +100,9 @@ jobs:
           name: build_files
           path: ${{env.BUILD_DIR_NAME}}
 
-  deploy-s3:
-    needs: builder
-    if: false
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download build
-        uses: actions/download-artifact@v8
-        with:
-          name: build_files
-          path: ./dist
-
-      - uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: ${{secrets.AWS_ROLE_ARN}}
-          aws-region: ${{secrets.AWS_REGION}}
-
-      - name: Sync to S3
-        run: |
-          aws s3 sync ./${{env.BUILD_DIR_NAME}} s3://${{ secrets.AWS_S3_BUCKET}}/ \
-            --delete \
-            --exclude "images/*" \
-            --exclude "documents/*"
-
-      - name: Sync Honeypot too
-        run: |
-          aws s3 cp ./${{env.BUILD_DIR_NAME}}/env.txt s3://${{ secrets.AWS_S3_BUCKET}}/env.txt \
-            --content-type "text/plain" \
-            --metadata-directive REPLACE
-
-      - name: Invalidate CloudFront
-        run: |
-          aws cloudfront create-invalidation \
-            --distribution-id ${{secrets.DISTRIBUTION_ID}} \
-            --paths "${{secrets.INVALIDATION_PATH}}"
-
   deploy-gcp:
     needs: builder
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -192,8 +158,9 @@ jobs:
             --project ${GCP_PROJECT}
 
       - name: Purge Cloudflare cache (apex)
+        continue-on-error: true
         run: |
-          curl -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
             -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
             -H "Content-Type: application/json" \
-            --data '{"files":["https://alialjaffer.com/"]}'
+            --data '{"files":["https://alialjaffer.com/","https://www.alialjaffer.com/"]}'

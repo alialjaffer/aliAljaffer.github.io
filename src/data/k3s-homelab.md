@@ -60,7 +60,7 @@ Manifests I use can be found in here: https://github.com/aliAljaffer/homelab
 
 #### Cert Manager + ExternalDNS in Action
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/certmanager.png)
+![](https://assets.alialjaffer.com/images/homelab/certmanager.png)
 
 All my ingresses:
 
@@ -74,9 +74,9 @@ Accessing my applications becomes easier!
 
 #### A new toy in town: ArgoCD
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/argocd.png)
+![](https://assets.alialjaffer.com/images/homelab/argocd.png)
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/argocd2.png)
+![](https://assets.alialjaffer.com/images/homelab/argocd2.png)
 
 We're up and functional! Really enjoyed getting to know this tool and I can immediately feel the benefits of it.
 
@@ -84,19 +84,19 @@ We're up and functional! Really enjoyed getting to know this tool and I can imme
 
 #### Self-hosted GitHub Action Runners!
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/runner.png)
+![](https://assets.alialjaffer.com/images/homelab/runner.png)
 
 Ran my first workflow to build and deploy THIS website on a Kubernetes pod! :)
 
 #### RAM upgrade! 2GB -> 16GB
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/after-ram-upgrade.png)
+![](https://assets.alialjaffer.com/images/homelab/after-ram-upgrade.png)
 
 ### UPDATES Nov. 6, 2025
 
 #### New node!
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/updated.png)
+![](https://assets.alialjaffer.com/images/homelab/updated.png)
 
 - New node specs:
   - `OS`: Fedora Workstation 43
@@ -109,27 +109,27 @@ Ran my first workflow to build and deploy THIS website on a Kubernetes pod! :)
 
 #### Grafana Control Plane Monitoring
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/grafana.png)
+![](https://assets.alialjaffer.com/images/homelab/k3s-grafana.png)
 
 ### UPDATES Nov. 5, 2025
 
 #### Pi-Hole
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/pihole.png)
+![](https://assets.alialjaffer.com/images/homelab/pihole.png)
 
 #### Upgrades
 
 ##### Before SSD upgrade
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/pre.jpeg)
+![](https://assets.alialjaffer.com/images/homelab/pre.jpeg)
 
 ##### After: SSD upgraded, thermal paste changed
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/post.jpeg)
+![](https://assets.alialjaffer.com/images/homelab/post.jpeg)
 
 #### Cluster is ready! 😊
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/homelab/l.jpeg)
+![](https://assets.alialjaffer.com/images/homelab/l.jpeg)
 
 ## Text Updates
 

@@ -9,13 +9,13 @@ catus-locatus:
   images:
     - caption: "Loadtesting results (some caching involved, probably)"
       alt-text: "Loadtesting results (some caching involved, probably)"
-      url: "https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/hey.png"
+      url: "https://assets.alialjaffer.com/images/catus-locatus/hey.png"
     - caption: "I just love looking at GitHub branch graphs! :)"
       alt-text: "I just love looking at GitHub branch graphs! :)"
-      url: "https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/gh-branches.png"
+      url: "https://assets.alialjaffer.com/images/catus-locatus/gh-branches.png"
     - caption: "Rescaling successful under CPU load!"
       alt-text: "Rescaling successful under CPU load!"
-      url: "https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/rescale.jpeg"
+      url: "https://assets.alialjaffer.com/images/catus-locatus/rescale.jpeg"
   show: true
   date: "2025-10-30"
   type: "project"
@@ -24,7 +24,7 @@ catus-locatus:
 
 ## (2025-10-30) Major Update: Deploying to Kubernetes
 
-![Frontend look](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/frontend.png)
+![Frontend look](https://assets.alialjaffer.com/images/catus-locatus/frontend.png)
 
 I was sponsored by [Saudi Digital Academy (SDA)](https://sda.edu.sa/) to attend a 3-month [DevOps & Cloud Computing Bootcamp](https://sda.edu.sa/ar/bootcamp/299) conducted by IronHack [(IronHack's version of the bootcamp)](https://www.ironhack.com/de-en/devops-cloud-computing/remote). In it, I improved my skills in Bash scripting, Linux, GitOps, Azure, Ansible, Terraform, Kubernetes, and more.
 
@@ -87,7 +87,7 @@ Our main Infrastructure-as-Code tool. Since the domain we were using (this same 
 
 ### CI/CD
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/pipeline.png)
+![](https://assets.alialjaffer.com/images/catus-locatus/pipeline.png)
 
 See master pipeline here: [.github/workflows/master-workflow.yml](https://github.com/aliAljaffer/catus-locatus-k8s/blob/main/.github/workflows/master-workflow.yml)
 
@@ -97,7 +97,7 @@ For pipelines, I wrote them for GitHub Actions using a master workflow pattern. 
 
 To manage tasks, we used Trello boards to keep track of tasks. Trello proved a nice and quick way of writing To-Dos and attributing them to a person.
 
-![Trello boards to divide tasks](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/trello-board.png)
+![Trello boards to divide tasks](https://assets.alialjaffer.com/images/catus-locatus/trello-board.png)
 
 From Trello cards, we derived User Stories and wrote them in GitHub Issues. From these Issues, we'd begin working on them and then eventually submit a Pull Request, referencing the Issue we're solving. This was a great system and it kept track of changes well.
 
@@ -107,7 +107,7 @@ From Trello cards, we derived User Stories and wrote them in GitHub Issues. From
 
 Azure is the main cloud provider we've been using throughout the bootcamp. Let's take a look at the resources deployed on it for this project!
 
-![Azure system, showing a resource group containing a Vnet, a storage account, an ACR, and a Key Vault](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/azure.png)
+![Azure system, showing a resource group containing a Vnet, a storage account, an ACR, and a Key Vault](https://assets.alialjaffer.com/images/catus-locatus/azure.png)
 
 Nothing unusual. I'm using PostgreSQL because the original [Catus Locatus](https://github.com/aliAljaffer/catus-locatus) uses Supabase which uses PostgreSQL for its flavor of SQL :-)
 
@@ -117,7 +117,7 @@ We're using a storage account with two containers - one for storing Terraform's 
 
 The reason why I'm using AWS here is because my domain is managed in AWS Route 53, so I decided to incorporate a bit of _multi-cloud_ flair into the project :P
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/aws.png)
+![](https://assets.alialjaffer.com/images/catus-locatus/aws.png)
 
 Again, nothing too fancy. We'll use the domain's Hosted Zone, and to manage the DNS records on it I created an IAM User that has access to ONLY the hosted zone. Principle of [[cloud/principle-of-least-privilege|Least Privilege]], anyone?
 
@@ -156,7 +156,7 @@ resource "aws_iam_policy" "external_dns" {
 
 The star of the show! This is my first project using Kubernetes, and I have to say: I absolutely love it. Coming into the bootcamp, Ansible and Kubernetes were the two technologies I was looking forward to learning the most. And they both did not disappoint!
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/k8s-cluster.png)
+![](https://assets.alialjaffer.com/images/catus-locatus/k8s-cluster.png)
 
 A cool looking cluster! At the heart of it, we have an `nginx-ingress`, directing traffic using the request's path.
 
@@ -174,13 +174,13 @@ Now, let's see how this all ties together!
 
 ### The Full System Architecture
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/overall.png)
+![](https://assets.alialjaffer.com/images/catus-locatus/overall.png)
 
 The main points are how Azure Key Vault allows the Service Account to connect, and how `external-dns` accesses my AWS account via an IAM User.
 
 ### Observability and Monitoring
 
-![](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/grafana.png)
+![](https://assets.alialjaffer.com/images/catus-locatus/grafana.png)
 
 We used application-focused metrics to supply Prometheus with the data. I wrapped database queries with a function to track query times, and used Middleware for others for HTTP requests metrics. This was all done using the help of `prom-client`!
 
@@ -238,8 +238,6 @@ Extremely satisfied with the outcome of this project. Really believe it's an eye
 - **Fully automated infrastructure**: Thanks to Terraform, we could delete and recreate this entire infrastructure in MINUTES! All the resources in the system diagrams above are created via Terraform and GitHub Actions Workflows.
 
 - **Spatial Queries**: This is more of a fullstack development feature than a DevOps one, but since we're building a map-focused app, I used spatial queries with PostgreSQL's POSTGIS extension! It did WONDERS for query times!
-
-![Spatial query using the POSTGIS extension](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/catus-locatus/spatial-query.png)
 
 ## Challenges
 

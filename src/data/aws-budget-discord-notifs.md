@@ -6,10 +6,7 @@ aws-budget-discord-notifs:
   description: Receive Budget Alerts straight to your personal Discord server channel!
   repo: "https://github.com/aliAljaffer/terraform-aws-budgets-discord-notifs"
   url: https://registry.terraform.io/modules/aliAljaffer/budgets-discord-notifs/aws/latest
-  images:
-    - caption: "Non-sensitive variables stored in terraform.auto.tfvars"
-      alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/aws-budget-discord-notifs/non-sensetive-vars.png
+  images: []
   show: true
   date: "2025-07-31"
   type: "project"
@@ -94,7 +91,7 @@ This is the model `tree`:
 
 ## Architectural Design
 
-![System Design for the project, showing VCS where Terraform module is stored and the resources that are deployed](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/aws-budget-discord-notifs/arch-design.png)
+![System Design for the project, showing VCS where Terraform module is stored and the resources that are deployed](https://assets.alialjaffer.com/images/aws-budget-discord-notifs/arch-design.png)
 
 ## Key Outcomes
 

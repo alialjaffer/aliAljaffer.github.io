@@ -20,7 +20,7 @@ teamwork-and-collaboration:
 
 Following my team's successful launch of our Project 2 -[End-to-end Fully Automated Three-tier Application hosted on Azure](https://github.com/aliAljaffer/e2e-automated-deployment-azure-app), the instructor was impressed with our collaboration as a team. As the **team's leader** for the project, I was asked by Mr. Saurabh Dhingra, our lead instructor, to prepare a session on the practices we used to achieve such level of collaboration.
 
-![The header of the drawing board used](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/teamwork-and-collaboration/header.png)
+![The header of the drawing board used](https://assets.alialjaffer.com/images/teamwork-and-collaboration/header.png)
 
 A session where I present GitHub concepts that aide and enhance teamwork between team members, like Github Issues, Pull Requests, Branching, Merging Branches, and more.
 
@@ -34,13 +34,13 @@ YouTube video (55:23)
 
 ### Why Github?
 
-![Why do we need Github?](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/teamwork-and-collaboration/why-github.png)
+![Why do we need Github?](https://assets.alialjaffer.com/images/teamwork-and-collaboration/why-github.png)
 
 This section explores the challenges of legacy collaboration systems and why Github is needed, and the issues it solves!
 
 ### A typical collaborative workflow
 
-![Typical workflow](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/teamwork-and-collaboration/workflow.png)
+![Typical workflow](https://assets.alialjaffer.com/images/teamwork-and-collaboration/workflow.png)
 
 Here I shared my team's workflow followed in Project 2, and why we still plan to follow it in Project 3!
 

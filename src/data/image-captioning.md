@@ -11,13 +11,13 @@ image-captioning:
   images:
     - caption: "Step 1: Selecting an image to upload"
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/image-captioning/photo.png
+      url: https://assets.alialjaffer.com/images/image-captioning/photo.png
     - caption: "Step 2: Uploading the image and waiting for processing"
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/image-captioning/loading.png
+      url: https://assets.alialjaffer.com/images/image-captioning/loading.png
     - caption: "Step 3: Result is shown"
       alt-text: ""
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/image-captioning/result.png
+      url: https://assets.alialjaffer.com/images/image-captioning/result.png
   show: true
   date: "2025-06-25"
   type: "project"
@@ -83,7 +83,7 @@ Size limitations that are enforced both on the frontend and the lambda backend s
 
 ## Architectural Design
 
-![System design for the Image Captioning project with the services used](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/image-captioning/alt-text-project.png)
+![System design for the Image Captioning project with the services used](https://assets.alialjaffer.com/images/image-captioning/alt-text-project.png)
 
 ## Key Outcomes
 

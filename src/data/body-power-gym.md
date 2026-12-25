@@ -9,16 +9,16 @@ body-power-gym:
   images:
     - caption: A summary of what leads to a scale down or up - in writing
       alt-text: A summary of what leads to a scale down or up - in writing
-      url: https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/scaling-summary.png
+      url: https://assets.alialjaffer.com/images/body-power-gym/scaling-summary.png
     - caption: Photos from the gym - Legs workout section
       alt-text: ""
-      url: https://bodypowergym.s3.me-south-1.amazonaws.com/lowq_half_size_01215_1223fe5826.jpg
+      url: https://assets.alialjaffer.com/images/body-power-gym/lowq_half_size_01215_1223fe5826.jpg
     - caption: Photos from the gym - Near the Entrance
       alt-text: ""
-      url: https://bodypowergym.s3.me-south-1.amazonaws.com/lowq_half_size_01218_ab4c9d67ee.jpg
+      url: https://assets.alialjaffer.com/images/body-power-gym/lowq_half_size_01218_ab4c9d67ee.jpg
     - caption: Photos from the gym - 1st Floor - "The Studio"
       alt-text: ""
-      url: https://bodypowergym.s3.me-south-1.amazonaws.com/lowq_half_size_01198_b849ea6b83.jpg
+      url: https://assets.alialjaffer.com/images/body-power-gym/lowq_half_size_01198_b849ea6b83.jpg
   show: true
   date: "2025-07-01"
   type: "project"
@@ -63,7 +63,7 @@ The other requirements included: Pages for offers, subscription plans, and an im
 
 I do photography as a hobby, so I did all of the photography shots for the gym, as well! Was a pretty cool experience, but the low-light conditions in the gym were a struggle.
 
-![A quick snap near the upper-body section!](https://bodypowergym.s3.me-south-1.amazonaws.com/lowq_half_size_01208_2474e9b949.jpg)
+![A quick snap near the upper-body section!](https://assets.alialjaffer.com/images/body-power-gym/lowq_half_size_01208_2474e9b949.jpg)
 
 ### Now to the Technical
 
@@ -119,11 +119,11 @@ The same lambda function comes to the rescue. This time, we will be counting the
 
 #### Scaling Overview
 
-![An overview showing a flowchart for scaling either up or down](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/scaling.png)
+![An overview showing a flowchart for scaling either up or down](https://assets.alialjaffer.com/images/body-power-gym/scaling.png)
 
 ### CI/CD
 
-![General CI/CD Overview showing the two flows: Dev flow, staff flow](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/scaling-diagram.png)
+![General CI/CD Overview showing the two flows: Dev flow, staff flow](https://assets.alialjaffer.com/images/body-power-gym/scaling-diagram.png)
 
 #### Content Changes
 
@@ -131,7 +131,7 @@ Webhooks are wonderful. They're basically a way for service A to notify service 
 
 When a PUBLISH or UNPUBLISH event happens in Strapi, we want the frontend to rebuild itself so new content shows up. One way to do that is with [[aws/networking-api-gateway|API Gateway]] and an endpoint (`/webhook` for example) that triggers a Lambda to rebuild the frontend.
 
-![CI/CD Flow for a Strapi content change by a staff member](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/cicd-staff.png)
+![CI/CD Flow for a Strapi content change by a staff member](https://assets.alialjaffer.com/images/body-power-gym/cicd-staff.png)
 
 #### Source Code Changes
 
@@ -139,11 +139,11 @@ The frontend and backend live in two separate GitHub repositories. On push, a Gi
 
 We have two ECR repos: `bapgym/frontend` and `bapgym/backend`. I also set up an EventBridge rule: whenever a PUSH succeeds on either repo, it triggers a Lambda function that forces the ECS service to redeploy so the new changes take effect right away.
 
-![CI/CD Flow for a Source Code change by a developer](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/cicd-dev.png)
+![CI/CD Flow for a Source Code change by a developer](https://assets.alialjaffer.com/images/body-power-gym/cicd-dev.png)
 
 ## Architectural Design
 
-![System Architecture showing the various AWS services used to build the project](https://alialjaffer-website.s3.me-south-1.amazonaws.com/images/body-power-gym/system-architecture.png)
+![System Architecture showing the various AWS services used to build the project](https://assets.alialjaffer.com/images/body-power-gym/system-architecture.png)
 
 ## Key Outcomes
 

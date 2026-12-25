@@ -39,7 +39,7 @@ export default function ArchivePage() {
       >
         <BackLink href="/">← Home</BackLink>
 
-        <header className="mt-6 border-b border-[#e5e5e5] pb-4">
+        <header className="mt-6">
           <h1>Archive</h1>
         </header>
 

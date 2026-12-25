@@ -1,10 +1,12 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import "@excalidraw/excalidraw/index.css";
 
 const Excalidraw = dynamic(
-  async () => (await import("@excalidraw/excalidraw")).Excalidraw,
+  async () => {
+    await import("@excalidraw/excalidraw/index.css");
+    return (await import("@excalidraw/excalidraw")).Excalidraw;
+  },
   { ssr: false },
 );
 

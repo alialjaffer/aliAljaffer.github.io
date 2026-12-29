@@ -6,6 +6,11 @@ export interface ProjectImage {
   url: string;
 }
 
+export interface CaseStudyBanner {
+  url: string;
+  "alt-text": string;
+}
+
 export interface CaseStudy {
   name: string;
   /** Compact title shown on narrow screens so list rows never ellipsize. */
@@ -14,6 +19,7 @@ export interface CaseStudy {
   repo: string;
   url: string;
   description: string;
+  banner?: CaseStudyBanner;
   images: ProjectImage[];
   show: boolean;
   date: string;

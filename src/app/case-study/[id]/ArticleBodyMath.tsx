@@ -8,10 +8,17 @@ import { sanitizeSchema, rehypeYoutubeOnly } from "@/lib/sanitize";
 import MarkdownArticle from "./MarkdownArticle";
 import "katex/dist/katex.min.css";
 
-export default function ArticleBodyMath({ content }: { content: string }) {
+export default function ArticleBodyMath({
+  content,
+  hasBanner = false,
+}: {
+  content: string;
+  hasBanner?: boolean;
+}) {
   return (
     <MarkdownArticle
       content={content}
+      hasBanner={hasBanner}
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={[
         rehypeRaw,

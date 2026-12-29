@@ -6,6 +6,7 @@ import CaseStudyHeader from "@/app/components/CaseStudyHeader";
 import RelatedPosts from "@/app/components/RelatedPosts";
 import GiscusComments from "@/app/components/GiscusComments";
 import Footer from "@/app/components/Footer";
+import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import NotFound from "@/app/not-found";
@@ -51,13 +52,33 @@ export default function CaseStudyClient({
             caseStudy={caseStudy}
             readingMinutes={readingMinutes}
           />
+          {caseStudy.banner?.url && (
+            <figure className="mt-2 mb-6 overflow-hidden rounded-[var(--brand-radius)] shadow-[var(--brand-shadow)]">
+              <Image
+                src={caseStudy.banner.url}
+                alt={caseStudy.banner["alt-text"]}
+                width={1200}
+                height={630}
+                priority
+                fetchPriority="high"
+                className="block h-auto w-full object-cover"
+                sizes="(max-width: 860px) 100vw, 812px"
+              />
+            </figure>
+          )}
           <CaseStudyToc headings={headings} />
 
           <div className="mt-6">
             {hasMath ? (
-              <ArticleBodyMath content={caseStudy.content} />
+              <ArticleBodyMath
+                content={caseStudy.content}
+                hasBanner={Boolean(caseStudy.banner?.url)}
+              />
             ) : (
-              <ArticleBody content={caseStudy.content} />
+              <ArticleBody
+                content={caseStudy.content}
+                hasBanner={Boolean(caseStudy.banner?.url)}
+              />
             )}
           </div>
 

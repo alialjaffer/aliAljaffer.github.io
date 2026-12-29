@@ -6,7 +6,13 @@ homelab:
   description: The k3s cluster grew up. Talos Linux, full GitOps, real disaster recovery, and three stacked firmware bugs on a 2012 MacBook.
   repo: "https://github.com/aliAljaffer/homelab"
   url: ""
-  images: []
+  images:
+    - caption: Run a Talos cluster through ArgoCD
+      alt-text: Lino feature card showing kubectl get nodes across five Talos Linux nodes
+      url: https://assets.alialjaffer.com/images/homelab/overview.webp
+    - caption: Talos Kubernetes cluster managed with ArgoCD
+      alt-text: Lino Open Graph cover for homelab with its carved house server rack mark
+      url: https://assets.alialjaffer.com/images/homelab/cover.webp
   show: true
   date: "2026-08-15"
   type: "blog"

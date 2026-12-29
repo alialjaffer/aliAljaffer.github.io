@@ -7,6 +7,12 @@ s2t:
   repo: https://github.com/aliAljaffer/s2t
   url: ""
   images:
+    - caption: Read Kubernetes secrets in plain text
+      alt-text: Lino feature card showing s2t decoding a Kubernetes secret in plain and env formats
+      url: https://assets.alialjaffer.com/images/s2t/overview.webp
+    - caption: Decode, diff and edit Kubernetes secrets
+      alt-text: Lino Open Graph cover for s2t with its carved padlock mark
+      url: https://assets.alialjaffer.com/images/s2t/cover.webp
   show: true
   date: "2026-07-15"
   type: "project"

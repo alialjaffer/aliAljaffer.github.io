@@ -2,13 +2,18 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const font = (weight: number) =>
-  readFile(path.join(process.cwd(), "src/app/lamp/og", `literata-${weight}.ttf`));
+const INK = "#e9e6f5";
 
-/** The picture that a shared link shows: the page under its lamp. */
+const file = (name: string) => readFile(path.join(process.cwd(), "src/app/lamp/og", name));
+
+/**
+ * The picture that a shared link shows: the page under its lamp, at night.
+ * Behind it is night.jpg, one frame of the home page's gradient at this size.
+ */
 export async function brandCard({
   title,
   subtitle,
@@ -20,9 +25,13 @@ export async function brandCard({
   meta?: string;
   subtitleLines?: number;
 }) {
-  const [regular, bold] = await Promise.all([font(400), font(600)]);
+  const [regular, bold, night] = await Promise.all([
+    file("literata-400.ttf"),
+    file("literata-600.ttf"),
+    file("night.jpg"),
+  ]);
 
-  return new ImageResponse(
+  const card = new ImageResponse(
     (
       <div
         style={{
@@ -31,20 +40,19 @@ export async function brandCard({
           alignItems: "center",
           width: "100%",
           height: "100%",
-          padding: "0 90px 40px",
-          background:
-            "linear-gradient(#ffeeb5, #ffe08a 52%, #f8a653 76%, #c5667a 88%, #5f5593)",
-          color: "#2e2608",
+          padding: "0 90px 18px",
+          backgroundImage: `url(data:image/jpeg;base64,${night.toString("base64")})`,
+          color: INK,
           fontFamily: "Literata",
           textAlign: "center",
         }}
       >
-        <div style={{ display: "flex", width: 3, height: 56, backgroundColor: "#2e2608" }} />
+        <div style={{ display: "flex", width: 3, height: 40, backgroundColor: INK }} />
         <svg width="136" height="106" viewBox="0 0 160 124">
-          <circle cx="80" cy="62" r="17" fill="#fffdf4" />
-          <path d="M72 0h16v10c30 4 50 24 52 52H20c2-28 22-48 52-52z" fill="#2e2608" />
-          <path d="M116 62v44" stroke="#2e2608" strokeWidth="2" />
-          <circle cx="116" cy="111" r="5" fill="#2e2608" />
+          <circle cx="80" cy="62" r="17" fill="#45456b" />
+          <path d="M72 0h16v10c30 4 50 24 52 52H20c2-28 22-48 52-52z" fill={INK} />
+          <path d="M116 62v44" stroke={INK} strokeWidth="2" />
+          <circle cx="116" cy="111" r="5" fill={INK} />
         </svg>
         <div
           style={{
@@ -71,14 +79,19 @@ export async function brandCard({
               marginTop: 18,
               fontSize: 28,
               lineHeight: 1.4,
-              color: "#57461a",
+              color: "#bdbbdb",
             }}
           >
             {subtitle}
           </div>
         )}
-        <div style={{ display: "flex", marginTop: "auto", fontSize: 24, color: "#fff8df" }}>
-          {meta ?? "alialjaffer.com"}
+        {meta && (
+          <div style={{ display: "flex", marginTop: 18, fontSize: 24, color: "#bdbbdb" }}>
+            {meta}
+          </div>
+        )}
+        <div style={{ display: "flex", marginTop: "auto", fontSize: 24, color: "#22180a" }}>
+          alialjaffer.com
         </div>
       </div>
     ),
@@ -90,4 +103,9 @@ export async function brandCard({
       ],
     },
   );
+  // With the grain, a PNG with all of its colors is almost twice as big.
+  const small = await sharp(await card.arrayBuffer())
+    .png({ palette: true, colors: 64, dither: 0, effort: 10 })
+    .toBuffer();
+  return new Response(new Uint8Array(small), { headers: { "Content-Type": "image/png" } });
 }

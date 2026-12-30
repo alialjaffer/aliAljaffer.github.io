@@ -125,6 +125,7 @@ export default function GiscusComments() {
 
   return (
     <section
+      id="comments"
       aria-labelledby="comments-heading"
       className="mt-10 border-t border-rule pt-6"
     >

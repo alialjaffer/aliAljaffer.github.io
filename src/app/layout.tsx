@@ -4,6 +4,7 @@ import "./globals.css";
 import Script from "next/script";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import UmamiEvents from "./components/UmamiEvents";
+import { CLEAN_ADDRESS } from "@/lib/address";
 import { SITE_URL } from "@/lib/site";
 import { HOME_DESCRIPTION, HOME_TITLE, KEYWORDS, NAME, pageMetadata } from "@/lib/seo";
 import { Literata } from "next/font/google";
@@ -67,7 +68,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://umami.alialjaffer.com" />
         <link rel="preconnect" href="https://assets.alialjaffer.com" />
         <link rel="dns-prefetch" href="https://giscus.app" />
-        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
+        <script dangerouslySetInnerHTML={{ __html: CLEAN_ADDRESS + BEFORE_PAINT }} />
       </head>
       <body>
         <Shell>{children}</Shell>
@@ -80,6 +81,7 @@ export default function RootLayout({
           data-performance="true"
           data-tag="portfolio"
           data-domains="alialjaffer.com"
+          data-exclude-hash="true"
         />
         <GoogleAnalytics id="G-CWKB4GRTEB" />
       </body>

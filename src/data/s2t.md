@@ -6,13 +6,10 @@ s2t:
   description: A small CLI that decodes Kubernetes Secrets and ConfigMaps into readable key/value pairs
   repo: https://github.com/aliAljaffer/s2t
   url: ""
-  images:
-    - caption: Read Kubernetes secrets in plain text
-      alt-text: Lino feature card showing s2t decoding a Kubernetes secret in plain and env formats
-      url: https://assets.alialjaffer.com/images/s2t/overview.webp
-    - caption: Decode, diff and edit Kubernetes secrets
-      alt-text: Lino Open Graph cover for s2t with its carved padlock mark
-      url: https://assets.alialjaffer.com/images/s2t/cover.webp
+  banner:
+    url: https://assets.alialjaffer.com/images/s2t/cover.webp
+    alt-text: s2t - Decode, diff and edit Kubernetes secrets
+  images: []
   show: true
   date: "2026-07-15"
   type: "project"
@@ -40,6 +37,8 @@ Github Repository: [aliAljaffer/s2t](https://github.com/aliAljaffer/s2t)
 Started as a small Go CLI, first written against the stdlib `flag` package, then rewritten on `cobra` for a proper comparison. It auto-detects the input format (YAML, JSON, or a plain `key: value` blob) whether it comes from a file, stdin, or a live `kubectl` fetch by name. Resource names support `kind/name` and `kind name`, matching `kubectl` itself, and `-n`/`--namespace` autocompletes just like `kubectl` too.
 
 Output isn't limited to plain decode - `-o env`, `-o json`, `-o jsonc`, and `-o yaml` all produce a patch-ready payload, so `s2t -f secret.yaml -o jsonc` can be piped straight into `kubectl patch`. Added `-k configmap` to handle ConfigMaps (`data` + `binaryData`) the same way, `--mask` to redact values for screen-shares without leaking their length, and `s2t diff` to compare two manifests' decoded values key by key instead of a raw line diff. There's also client-side decryption for Sealed Secrets manifests, given the controller's private key.
+
+![Read Kubernetes secrets in plain text and env format with s2t](https://assets.alialjaffer.com/images/s2t/overview.webp)
 
 ## Key Outcomes
 

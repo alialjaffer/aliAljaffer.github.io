@@ -45,23 +45,28 @@ function rawHeading(node: HastElement | undefined, source: string): string {
 
 interface MarkdownArticleProps {
   content: string;
+  hasBanner?: boolean;
   remarkPlugins: Plugins;
   rehypePlugins: Plugins;
 }
 
 export default function MarkdownArticle({
   content,
+  hasBanner = false,
   remarkPlugins,
   rehypePlugins,
 }: MarkdownArticleProps) {
-  // The first image that actually renders gets fetch priority. Derived from the
-  // source rather than tracked while rendering, which would mutate render state.
-  const firstImageSrc = (() => {
-    for (const m of content.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)) {
-      if (!inDeadRegion(m[1])) return m[1];
-    }
-    return null;
-  })();
+  // The first image that actually renders gets fetch priority, unless a top
+  // banner already claims LCP. Derived from the source rather than tracked
+  // while rendering, which would mutate render state.
+  const firstImageSrc = hasBanner
+    ? null
+    : (() => {
+        for (const m of content.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)) {
+          if (!inDeadRegion(m[1])) return m[1];
+        }
+        return null;
+      })();
 
   const slugCounts = new Map<string, number>();
 

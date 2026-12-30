@@ -5,10 +5,17 @@ import rehypePrism from "rehype-prism-plus";
 import { sanitizeSchema, rehypeYoutubeOnly } from "@/lib/sanitize";
 import MarkdownArticle from "./MarkdownArticle";
 
-export default function ArticleBody({ content }: { content: string }) {
+export default function ArticleBody({
+  content,
+  hasBanner = false,
+}: {
+  content: string;
+  hasBanner?: boolean;
+}) {
   return (
     <MarkdownArticle
       content={content}
+      hasBanner={hasBanner}
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[
         rehypeRaw,

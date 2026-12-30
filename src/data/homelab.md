@@ -6,13 +6,10 @@ homelab:
   description: The k3s cluster grew up. Talos Linux, full GitOps, real disaster recovery, and three stacked firmware bugs on a 2012 MacBook.
   repo: "https://github.com/aliAljaffer/homelab"
   url: ""
-  images:
-    - caption: Run a Talos cluster through ArgoCD
-      alt-text: Lino feature card showing kubectl get nodes across five Talos Linux nodes
-      url: https://assets.alialjaffer.com/images/homelab/overview.webp
-    - caption: Talos Kubernetes cluster managed with ArgoCD
-      alt-text: Lino Open Graph cover for homelab with its carved house server rack mark
-      url: https://assets.alialjaffer.com/images/homelab/cover.webp
+  banner:
+    url: https://assets.alialjaffer.com/images/homelab/cover.webp
+    alt-text: homelab - Talos Kubernetes cluster managed with ArgoCD
+  images: []
   show: true
   date: "2026-08-15"
   type: "blog"
@@ -50,6 +47,8 @@ The one rule that hasn't changed, straight from the repo's README: **"Everything
 - **Metrics/logs**: kube-prometheus-stack + [Thanos](https://thanos.io/) + [Loki](https://grafana.com/oss/loki/)
 - **DR**: [Velero](https://velero.io/) + Longhorn's own backup target
 - **Power**: [Kepler](https://sustainable-computing.io/) feeds a power-cost panel in Grafana, priced in SAR since that's where this cluster lives
+
+![Run a Talos cluster through ArgoCD across five Talos Linux nodes](https://assets.alialjaffer.com/images/homelab/overview.webp)
 
 Why Talos instead of a regular distro plus `kubeadm`? No SSH surface to harden, API-managed end to end, fits the "everything through the repo" idea all the way down to the OS. It also, as it turns out, does not fit an EFI Mac out of the box. Which brings me to the best story in this whole project.
 

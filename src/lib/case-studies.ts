@@ -100,6 +100,12 @@ export function getAllCaseStudyIds(): string[] {
     .map((file) => path.basename(file, ".md"));
 }
 
+function isCaseStudyBanner(banner: unknown): boolean {
+  if (typeof banner !== "object" || banner === null) return false;
+  const obj = banner as Record<string, unknown>;
+  return typeof obj.url === "string" && typeof obj["alt-text"] === "string";
+}
+
 function isCaseStudy(data: unknown): data is CaseStudy {
   if (typeof data !== "object" || data === null) return false;
 
@@ -112,6 +118,7 @@ function isCaseStudy(data: unknown): data is CaseStudy {
     typeof obj.url === "string" &&
     typeof obj.description === "string" &&
     typeof obj.show === "boolean" &&
+    (!obj.banner || isCaseStudyBanner(obj.banner)) &&
     (!obj.images ||
       (Array.isArray(obj.images) &&
         obj.images.every(

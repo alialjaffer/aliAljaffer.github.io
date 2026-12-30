@@ -4,8 +4,8 @@ author-clock:
   short-title: "Author Clock"
   caseStudyId: author-clock
   description: Author Clock replica built on Raspberry Pi with YouTube, Spotify, and Kodi integration
-  repo: "https://github.com/no-repo"
-  url: https://no-url.com/
+  repo: ""
+  url: ""
   images:
     - caption: "The Pi is laid bare. But working. Floss for size reference."
       alt-text: ""
@@ -33,7 +33,7 @@ The Author Clock is inspired by the original [Author Clock](https://www.authorcl
 
 [ Arabic ] demo on YouTube:
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/prxKZgmRL6U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/prxKZgmRL6U" title="Raspberry Pi clock and entertainment system (Arabic)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 Just showcasing the three main core functionalities:
 
@@ -88,4 +88,4 @@ Honestly, was super proud of the outcome. Achieved all the goals I set initially
 
 ## Conclusion
 
-As mentioned before, I did not expect this outcome the way it did. I would have loved if the box was better-suited to the screen and device, but in the end I decorated it to make it less hideous. Overall, super happy with this!
+As mentioned before, I did not expect this outcome the way it did. I would have loved if the box was better-suited to the screen and device, but in the end I decorated it to make it less hideous. Overall, super happy with this! Later, an old laptop became [my first Kubernetes homelab](/case-study/k3s-homelab/).

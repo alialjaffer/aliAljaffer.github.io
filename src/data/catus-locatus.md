@@ -26,9 +26,9 @@ catus-locatus:
 
 ![Frontend look](https://assets.alialjaffer.com/images/catus-locatus/frontend.png)
 
-I was sponsored by [Saudi Digital Academy (SDA)](https://sda.edu.sa/) to attend a 3-month [DevOps & Cloud Computing Bootcamp](https://sda.edu.sa/ar/bootcamp/299) conducted by IronHack [(IronHack's version of the bootcamp)](https://www.ironhack.com/de-en/devops-cloud-computing/remote). In it, I improved my skills in Bash scripting, Linux, GitOps, Azure, Ansible, Terraform, Kubernetes, and more.
+I was sponsored by Saudi Digital Academy (SDA) to attend a 3-month DevOps & Cloud Computing Bootcamp conducted by IronHack [(IronHack's version of the bootcamp)](https://www.ironhack.com/de-en/devops-cloud-computing/remote). In it, I improved my skills in Bash scripting, Linux, GitOps, Azure, Ansible, Terraform, Kubernetes, and more.
 
-For the final project, we had to deploy a three-tier application onto a Kubernetes Cluster (Azure Kubernetes Service). The application code was provided to us, but I chose to deploy this app instead.
+For the final project, we had to deploy a three-tier application onto a Kubernetes Cluster (Azure Kubernetes Service). The application code was provided to us, but I chose to deploy this app instead. The project before it was [an automated deployment on Azure](/case-study/e2e-automated-deployment-azure/).
 
 You can find the source code of the Kubernetes-deployed version here: [aliAljaffer/catus-locatus-k8s](https://github.com/aliAljaffer/catus-locatus-k8s)
 
@@ -87,7 +87,7 @@ Our main Infrastructure-as-Code tool. Since the domain we were using (this same 
 
 ### CI/CD
 
-![](https://assets.alialjaffer.com/images/catus-locatus/pipeline.png)
+![The CI/CD pipeline on merge: it detects what changed, then builds images or deploys infrastructure and Kubernetes resources](https://assets.alialjaffer.com/images/catus-locatus/pipeline.png)
 
 See master pipeline here: [.github/workflows/master-workflow.yml](https://github.com/aliAljaffer/catus-locatus-k8s/blob/main/.github/workflows/master-workflow.yml)
 
@@ -117,7 +117,7 @@ We're using a storage account with two containers - one for storing Terraform's 
 
 The reason why I'm using AWS here is because my domain is managed in AWS Route 53, so I decided to incorporate a bit of _multi-cloud_ flair into the project :P
 
-![](https://assets.alialjaffer.com/images/catus-locatus/aws.png)
+![An IAM user with a role that can only change the Route 53 hosted zone](https://assets.alialjaffer.com/images/catus-locatus/aws.png)
 
 Again, nothing too fancy. We'll use the domain's Hosted Zone, and to manage the DNS records on it I created an IAM User that has access to ONLY the hosted zone. Principle of [[cloud/principle-of-least-privilege|Least Privilege]], anyone?
 
@@ -156,7 +156,7 @@ resource "aws_iam_policy" "external_dns" {
 
 The star of the show! This is my first project using Kubernetes, and I have to say: I absolutely love it. Coming into the bootcamp, Ansible and Kubernetes were the two technologies I was looking forward to learning the most. And they both did not disappoint!
 
-![](https://assets.alialjaffer.com/images/catus-locatus/k8s-cluster.png)
+![The cluster: NGINX Ingress in front of the frontend and backend, with Prometheus, Grafana, ExternalDNS and cert-manager](https://assets.alialjaffer.com/images/catus-locatus/k8s-cluster.png)
 
 A cool looking cluster! At the heart of it, we have an `nginx-ingress`, directing traffic using the request's path.
 
@@ -174,13 +174,13 @@ Now, let's see how this all ties together!
 
 ### The Full System Architecture
 
-![](https://assets.alialjaffer.com/images/catus-locatus/overall.png)
+![Azure, AWS, the CI/CD pipeline and the Kubernetes cluster in one diagram](https://assets.alialjaffer.com/images/catus-locatus/overall.png)
 
 The main points are how Azure Key Vault allows the Service Account to connect, and how `external-dns` accesses my AWS account via an IAM User.
 
 ### Observability and Monitoring
 
-![](https://assets.alialjaffer.com/images/catus-locatus/grafana.png)
+![The Grafana dashboard during the load test, with 116 requests waiting for a database connection](https://assets.alialjaffer.com/images/catus-locatus/grafana.png)
 
 We used application-focused metrics to supply Prometheus with the data. I wrapped database queries with a function to track query times, and used Middleware for others for HTTP requests metrics. This was all done using the help of `prom-client`!
 

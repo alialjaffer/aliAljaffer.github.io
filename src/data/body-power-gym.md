@@ -37,7 +37,7 @@ The project is a frontend (Next.js) and a CMS backend (Strapi) hosted entirely o
 
 Link to demo and architecture overview:
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/Iisu17KC55k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/Iisu17KC55k" title="Body &amp; Power Gym: Next.js frontend and Strapi CMS on AWS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## The Problem
 
@@ -166,4 +166,4 @@ We have two ECR repos: `bapgym/frontend` and `bapgym/backend`. I also set up an 
 
 ## Conclusion
 
-This has been the most fun I had so far in a project. It had everything: web developing a website, working with a backend, containerization, cloud deployment, security, networking, automation, monitoring, and even PHOTOGRAPHY/VIDEOGRAPHY. It has truly been an experience and I'm so glad I learned so much working on it! Now, to re-do the project using Infrastructure as Code! 😊
+This has been the most fun I had so far in a project. It had everything: web developing a website, working with a backend, containerization, cloud deployment, security, networking, automation, monitoring, and even PHOTOGRAPHY/VIDEOGRAPHY. It has truly been an experience and I'm so glad I learned so much working on it! Now, to re-do the project using Infrastructure as Code! 😊 I also built [Tuwaiq Tracker](/case-study/tuwaiq-tracker/) with Next.js.

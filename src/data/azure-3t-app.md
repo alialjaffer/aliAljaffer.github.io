@@ -18,7 +18,7 @@ azure-3t-app:
 
 ## Overview
 
-The frontend and backend code was provided by Mr. Saurabh Dhingra ([github/saurabhd2106](https://github.com/saurabhd2106)) as part of a project during the [DevOps & Cloud Computing Bootcamp](https://sda.edu.sa/ar/bootcamp/299) offered by [Saudi Digital Academy](https://sda.edu.sa/).
+The frontend and backend code was provided by Mr. Saurabh Dhingra ([github/saurabhd2106](https://github.com/saurabhd2106)) as part of a project during the DevOps & Cloud Computing Bootcamp offered by Saudi Digital Academy.
 
 This is my first project on Azure! I'm an AWS advocator and after trying Azure, I still am an AWS advocator. Maybe even more than before. :)
 
@@ -26,11 +26,11 @@ This is my first project on Azure! I'm an AWS advocator and after trying Azure, 
 
 Youtube:
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/y5rP0JmYzTQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/y5rP0JmYzTQ" title="Azure three-tier web app deployment with Terraform" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 Visit my other repository: [terraform-3t-app-with-cicd](https://github.com/aliAljaffer/terraform-3t-app-with-cicd) to see how I integrated a CI/CD pipeline that deploys the resources using Terraform and handles building and pushing the Docker images to Dockerhub, which are in turn used in the Terraform configuration for App Service.
 
-The entire pipeline is powered by this GitHub Actions workflow: [https://github.com/aliAljaffer/terraform-3t-app-with-cicd/blob/main/.github/workflows/3t-deploy.yml](https://github.com/aliAljaffer/terraform-3t-app-with-cicd/blob/main/.github/workflows/3t-deploy.yml)
+The entire pipeline is powered by this GitHub Actions workflow: [github.com/aliAljaffer/terraform-3t-app-with-cicd/blob/main/.github/workflows/3t-deploy.yml](https://github.com/aliAljaffer/terraform-3t-app-with-cicd/blob/main/.github/workflows/3t-deploy.yml)
 
 ## The Problem
 
@@ -72,4 +72,4 @@ Not shown are monitoring alerts and autoscaling settings. This diagram just cove
 
 ## Conclusion
 
-A very frustrating project to work on, mainly due to Azure-specific annoyances but I'm glad it's done! Enjoyed getting to know all the resources and how they work and connect together!
+A very frustrating project to work on, mainly due to Azure-specific annoyances but I'm glad it's done! Enjoyed getting to know all the resources and how they work and connect together! For the next version, I [automated the whole deployment with CI/CD pipelines](/case-study/e2e-automated-deployment-azure/).

@@ -54,4 +54,4 @@ First version crashed on enable with `TypeError: can't access property "MIDDLE"`
 
 ## Conclusion
 
-Nothing fancy here, just a small extension that scratches a real itch. Credit to [annoyedmilk](https://github.com/annoyedmilk) for `airpods-tui`, this project is really just a thin GNOME-shaped wrapper around it.
+Nothing fancy here, just a small extension that scratches a real itch. Credit to [annoyedmilk](https://github.com/annoyedmilk) for `airpods-tui`, this project is really just a thin GNOME-shaped wrapper around it. I like having small things in the bar: [subBar](/case-study/subbar/) does it for subscriptions and AI limits.

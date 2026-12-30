@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articles = [...blogs, ...projects].map((article) => ({
     url: `${BASE_URL}/case-study/${article.caseStudyId}/`,
-    lastModified: new Date(article.date),
+    lastModified: new Date(article.updated ?? article.date),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -21,7 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     Math.max(...articles.map((article) => article.lastModified.getTime())),
   );
 
-  const tags = getTagCounts().map(({ tag }) => ({
+  // A list of one article says no more than the article.
+  const tags = getTagCounts().filter(({ count }) => count > 1).map(({ tag }) => ({
     url: `${BASE_URL}/tags/${tagToSlug(tag)}/`,
     lastModified: newest,
     changeFrequency: "weekly" as const,

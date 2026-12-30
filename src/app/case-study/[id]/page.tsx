@@ -10,6 +10,7 @@ import {
 import { getMarkdownContent } from "@/lib/markdown-loader";
 import { hasMath } from "@/lib/has-math";
 import { extractHeadings } from "@/lib/heading";
+import { videosIn } from "@/lib/videos";
 import { estimateReadingMinutes } from "@/lib/reading-time";
 import { SITE_URL } from "@/lib/site";
 import { author, breadcrumbs, NAME, pageMetadata } from "@/lib/seo";
@@ -35,7 +36,11 @@ export async function generateMetadata({
     description: caseStudy.description,
     path: `/case-study/${id}/`,
     keywords: [...caseStudy.tags, NAME],
-    article: { publishedTime: caseStudy.date, tags: caseStudy.tags },
+    article: {
+      publishedTime: caseStudy.date,
+      modifiedTime: caseStudy.updated ?? caseStudy.date,
+      tags: caseStudy.tags,
+    },
   });
 }
 
@@ -61,6 +66,7 @@ export default async function CaseStudyPage({
   if (caseStudy.images?.some((image) => image.url.length > 1))
     headings.push({ text: "Screenshots", slug: "screenshots", level: 2 });
   const url = `${SITE_URL}/case-study/${id}/`;
+  const videos = videosIn(content, caseStudy.description);
   const jsonLd = {
     "@graph": [
       {
@@ -71,12 +77,14 @@ export default async function CaseStudyPage({
         headline: caseStudy.name,
         description: caseStudy.description,
         datePublished: caseStudy.date,
+        dateModified: caseStudy.updated ?? caseStudy.date,
         keywords: caseStudy.tags.join(", "),
         wordCount: content.split(/\s+/).length,
         inLanguage: "en",
         image: `${url}opengraph-image`,
         author,
         publisher: author,
+        ...(videos.length > 0 && { video: videos }),
         ...(caseStudy.repo && {
           about: { "@type": "SoftwareSourceCode", codeRepository: caseStudy.repo },
         }),

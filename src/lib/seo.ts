@@ -94,7 +94,7 @@ export function pageMetadata({
   description: string;
   path: string;
   keywords?: string[];
-  article?: { publishedTime: string; tags: string[] };
+  article?: { publishedTime: string; modifiedTime: string; tags: string[] };
 }): Metadata {
   const url = `${SITE_URL}${path}`;
   const shared = { title, description };

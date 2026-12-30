@@ -4,8 +4,8 @@ keda:
   short-title: "KEDA"
   caseStudyId: keda
   description: Scaling job consumers on Kubernetes with KEDA, based on the number of queued jobs.
-  repo: "https://github.com/keda-project-youtube"
-  url: https://example.com/
+  repo: "https://github.com/aliAljaffer/keda-project-youtube"
+  url: ""
   images:
     # - caption: "Image 1"
     #   alt-text: ""
@@ -27,7 +27,7 @@ A practical project I designed to introduce developers to a great solution that 
 
 Github Repository: [keda-project-youtube](https://github.com/aliAljaffer/keda-project-youtube/)
 
-<iframe className="aspect-16/9" loading="lazy" src="https://www.youtube.com/embed/U5NHGrqzWRg?si=qHiHKvuLt4kNKsTV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9" loading="lazy" src="https://www.youtube.com/embed/U5NHGrqzWRg?si=qHiHKvuLt4kNKsTV" title="A complete Kubernetes project: message queues, KEDA and job processing (Arabic)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## The Problem
 
@@ -47,7 +47,7 @@ You can customize much more - things like scaling behavior, query frequency, and
 
 ### Architectural Diagram
 
-![](/keda-architecture.png)
+![A job pusher adds jobs to a database, and KEDA scales the job consumers from the number of waiting jobs](/keda-architecture.png)
 
 The architecture is simple. We have two processes: A job pusher and a job consumer. Between them, we have a database with two tables: `jobs`, and `done_jobs`
 
@@ -183,3 +183,5 @@ stringData:
 - Simple project yet one that solves a real-world production problem. Perfect for a DevOps Engineer portfolio!
 
 - Kustomize-ready; one command to apply. `kubectl kustomize .` on the root project directory! Works on any Kubernetes cluster with KEDA and CRDs installed. [Deploying KEDA](https://keda.sh/docs/2.19/deploy/)
+
+- No cluster yet? A single old laptop is enough: see how I built [a K3s homelab](/case-study/k3s-homelab/).

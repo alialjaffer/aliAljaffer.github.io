@@ -23,6 +23,26 @@
   unicode-range: U+0000-00FF, U+2500-257F;
 }
 
+/* Until Literata is here, the serif of Android and of Linux in its size, so that
+   lines break in the same places. Next.js does the same for Times New Roman. */
+@font-face {
+  font-family: "Literata Android";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  ascent-override: 117.95%;
+  descent-override: 30.86%;
+  line-gap-override: 0%;
+  size-adjust: 99.79%;
+}
+
+@font-face {
+  font-family: "Literata Linux";
+  src: local("Liberation Serif"), local("Tinos");
+  ascent-override: 99.62%;
+  descent-override: 26.07%;
+  line-gap-override: 0%;
+  size-adjust: 118.15%;
+}
+
 @theme inline {
   --font-sans: var(--font-body);
   --color-ink: var(--brand-ink);
@@ -240,6 +260,7 @@ a:hover {
 
 .markdown-content em {
   color: var(--brand-ink);
+  font-family: var(--font-literata-italic), var(--font-body);
 }
 
 .markdown-content ul,

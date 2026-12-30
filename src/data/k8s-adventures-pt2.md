@@ -1,7 +1,7 @@
 ---
 k8s-adventures-pt2:
-  name: The end (?) of the Kubernetes learning journey
-  short-title: "End of the K8s journey"
+  name: "Kubestronaut: Passing All Five K8s Exams"
+  short-title: "Passing all five K8s exams"
   caseStudyId: k8s-adventures-pt2
   description: After passing all five Kubernetes exams to reach Kubestronaut, is the learning journey over?
   repo: ""
@@ -14,7 +14,7 @@ k8s-adventures-pt2:
 ---
 
 As a follow-up to [The Kubernetes learning journey (so far)
-](https://alialjaffer.com/case-study/k8s-adventures/), I've actually gone and achieved Kubestronaut status, by passing all five Kubernetes exams from the Cloud-Native Computing Foundation (CNCF): **CKAD** (Dec. 13, 2025) -> **CKA** (Dec. 19, 2025) -> **KCNA + KCSA** (Jan. 31, 2026) -> **CKS** (Feb. 8, 2026).
+](/case-study/k8s-adventures/), I've actually gone and achieved Kubestronaut status, by passing all five Kubernetes exams from the Cloud-Native Computing Foundation (CNCF): **CKAD** (Dec. 13, 2025) -> **CKA** (Dec. 19, 2025) -> **KCNA + KCSA** (Jan. 31, 2026) -> **CKS** (Feb. 8, 2026).
 
 Now let's go through what I learned working on each one! But before we do, here general tips that apply to all the exams:
 
@@ -29,7 +29,7 @@ Now let's go through what I learned working on each one! But before we do, here 
 - On the topic of documentation, on each question you'll have documentation links to whatever the question is asking you for. Asked to change the number of replicas on a deployment? A link to the "Deployment" page will be provided to you. Make sure to always check the links section because it might contain hints on what method you should take to approach the question!
 - Always check [killercoda](https://killercoda.com/)'s scenarios for fun practices on various topics for each exam. For me, I've done the scenarios twice before attempting the real exam.
 - When you purchase an exam voucher, you get access to simulated environments that show you how the exam looks and feels like. Go through it (or "them", in the case of CKA and CKS because you get two different environments) and make sure you time yourself.
-- Use [https://kubespec.dev/](https://kubespec.dev/) to familiarize yourself with every possible field on the YAML manifests for the current patch.
+- Use [kubespec.dev](https://kubespec.dev/) to familiarize yourself with every possible field on the YAML manifests for the current patch.
 - `kubectl explain` is your in-terminal documentation. Very valuable!
 - Use the [Network Policy Editor](https://editor.networkpolicy.io/) for both native K8s policies and Cilium policies.
 

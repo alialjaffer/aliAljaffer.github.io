@@ -6,12 +6,12 @@ import styles from "@/app/lamp/lamp.module.css";
 export default function PostList({
   posts,
   title,
-  all = false,
+  more,
 }: {
   posts: PostLink[];
   title: string;
-  /** Ends with a link to all articles. */
-  all?: boolean;
+  /** Where the link at the end goes. */
+  more: { href: string; label: string };
 }) {
   return (
     <main id="main-content" className={styles.list}>
@@ -28,11 +28,9 @@ export default function PostList({
           </ul>
         </section>
       ))}
-      {all && (
-        <Link className={styles.all} href="/archive/">
-          All articles
-        </Link>
-      )}
+      <Link className={styles.all} href={more.href}>
+        {more.label}
+      </Link>
     </main>
   );
 }

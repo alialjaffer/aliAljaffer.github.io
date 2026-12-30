@@ -29,9 +29,9 @@ For example, setting a monthly budget of $20 USD and wanting to be alerted when 
 
 Three secrets are needed in `/secrets.auto.tfvars`:
 
-- `AWS_ACCESS_KEY`: AWS Access Key with access to [[aws/compute-lambda|Lambda]], [[aws/application-integration-sns|SNS]], Budgets, and [[aws/security-iam|IAM]]. See: [https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html)
-- `AWS_SECRET_KEY`: AWS Secret Key. See: [https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html)
-- `WEBHOOK_URL`: A webhook URL for the targeted Discord channel to send notifications to. Just need the URL, See the \"Making a Webhook\" section here: [https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
+- `AWS_ACCESS_KEY`: AWS Access Key with access to [[aws/compute-lambda|Lambda]], [[aws/application-integration-sns|SNS]], Budgets, and [[aws/security-iam|IAM]]. See: [docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html)
+- `AWS_SECRET_KEY`: AWS Secret Key. See: [docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html)
+- `WEBHOOK_URL`: A webhook URL for the targeted Discord channel to send notifications to. Just need the URL, See the \"Making a Webhook\" section here: [support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
 
 And one last non-secret config variable in `/terraform.auto.tfvars`:
 
@@ -43,7 +43,7 @@ Published on Public Registry: [aliAljaffer/budgets-discord-notifs](https://regis
 
 Video demo:
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/Qp13gmzzybI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/Qp13gmzzybI" title="AWS budget notifications to Discord with Terraform" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## The Problem
 
@@ -98,3 +98,5 @@ This is the model `tree`:
 - Automated budget alerts to a channel on Discord
 - Tagged resources using AWS Tags, helps track spending, logs, and resource lookup.
 - Allows the user to set different budget variables like `limit_amount`, `limit_unit`, `budget_threshold`, and `AWS_REGION`.
+
+More Terraform, this time on Azure: [a three-tier web app](/case-study/azure-3t-app/).

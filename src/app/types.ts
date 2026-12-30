@@ -23,6 +23,8 @@ export interface CaseStudy {
   images: ProjectImage[];
   show: boolean;
   date: string;
+  /** When the text last changed in a way that matters to readers. */
+  updated?: string;
   type: "blog" | "project";
   tags: CaseStudyTag[];
 }

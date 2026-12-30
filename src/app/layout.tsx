@@ -1,11 +1,8 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-config.autoAddCss = false;
 import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import GoogleAnalytics from "./components/GoogleAnalytics";
 import UmamiEvents from "./components/UmamiEvents";
 import { SITE_URL } from "@/lib/site";
 import { HOME_DESCRIPTION, HOME_TITLE, KEYWORDS, NAME, pageMetadata } from "@/lib/seo";
@@ -15,8 +12,15 @@ import Shell from "./lamp/Shell";
 
 const literata = Literata({
   subsets: ["latin"],
-  style: ["normal", "italic"],
   variable: "--font-literata",
+});
+
+// Only a few words are slanted, so it does not hold up the page.
+const literataItalic = Literata({
+  subsets: ["latin"],
+  style: "italic",
+  variable: "--font-literata-italic",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -55,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={literata.variable}
+      className={`${literata.variable} ${literataItalic.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -75,9 +79,10 @@ export default function RootLayout({
           data-website-id="ea36b581-4b7d-4c81-9691-3182bfd8dfc8"
           data-performance="true"
           data-tag="portfolio"
+          data-domains="alialjaffer.com"
         />
+        <GoogleAnalytics id="G-CWKB4GRTEB" />
       </body>
-      <GoogleAnalytics gaId="G-CWKB4GRTEB" />
     </html>
   );
 }

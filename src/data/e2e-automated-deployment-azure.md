@@ -18,7 +18,7 @@ e2e-automated-deployment-azure:
 
 ## Overview
 
-This is an improvement from the first project, [Azure Three-tier E-commerce App](https://alialjaffer.com/case-study/azure-3t-app/), where deployment is fully automated using CI/CD principles and pipelines. Visit the repository: [aliAljaffer/e2e-automated-deployment-azure-app](https://github.com/aliAljaffer/e2e-automated-deployment-azure-app/tree/main)
+This is an improvement from the first project, [Azure Three-tier E-commerce App](/case-study/azure-3t-app/), where deployment is fully automated using CI/CD principles and pipelines. Visit the repository: [aliAljaffer/e2e-automated-deployment-azure-app](https://github.com/aliAljaffer/e2e-automated-deployment-azure-app/tree/main)
 
 ## Demo
 
@@ -26,19 +26,19 @@ No demo, but I did create videos to help other teams implement a similar solutio
 
 ### devops week5 day5 PART 1: EXTRA assignment - building infrastructure with Terraform using modules
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/RI0ltdZAduY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/RI0ltdZAduY" title="Building infrastructure with Terraform modules, part 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### devops week5 day5 PART 2: EXTRA assignment - building infrastructure with Terraform using modules
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/lrWJ69lk2Rg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/lrWJ69lk2Rg" title="Building infrastructure with Terraform modules, part 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### devops week5 day5 PART 3: EXTRA assignment - building infrastructure with Terraform using modules
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/dcckcMC6nko" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/dcckcMC6nko" title="Building infrastructure with Terraform modules, part 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### devops week5 day5 PART 4: EXTRA assignment - building infrastructure with Terraform using modules
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/BuIeE5QwKoY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/BuIeE5QwKoY" title="Building infrastructure with Terraform modules, part 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## The Problem
 
@@ -56,19 +56,19 @@ In another Virtual Network, we'll deploy a VM hosting a SonarQube server, to run
 
 ### Main System
 
-![](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/system-design.png)
+![The Azure system design: a main network with one subnet per tier, and a second network for SonarQube](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/system-design.png)
 
 The diagram shows the proposed system along with the resources we'll use. Each tier of the application will be in its own subnet, with strict Network Security Group rules for Inbound and Outbound connections.
 
 ### Different Pipelines
 
-![](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/workflows.png)
+![The steps of the four workflows: SonarQube VM, frontend, backend and Azure resources](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/workflows.png)
 
 The four different workflows we'll use. None of these run on push events, rather on `workflow_call` by the master workflow that we'll look at next.
 
 ### CI/CD - Master Workflow
 
-![](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/master-workflow.png)
+![The master workflow checks what a push changed and starts only the pipelines that it needs](https://assets.alialjaffer.com/images/e2e-automated-deployment-azure/master-workflow.png)
 
 First time implementing this pattern. Makes sense and is actually efficient. Will defenitely be using this approach in my future projects.
 

@@ -1,6 +1,8 @@
 import TerminalImage from "@/app/components/TerminalImage";
 import ExcalidrawViewer from "@/app/components/ExcalidrawViewer";
-import { displayVariant, inDeadRegion } from "@/lib/post-images";
+import YouTube from "@/app/components/YouTube";
+import { inDeadRegion, postImage, videoStill } from "@/lib/post-images";
+import Link from "next/link";
 import {
   isValidElement,
   type ComponentProps,
@@ -43,6 +45,9 @@ function rawHeading(node: HastElement | undefined, source: string): string {
   return headingSource(source.slice(start, end));
 }
 
+/** In characters of markdown, about one phone screen under the title. */
+const NEAR_THE_TOP = 600;
+
 interface MarkdownArticleProps {
   content: string;
   hasBanner?: boolean;
@@ -56,14 +61,14 @@ export default function MarkdownArticle({
   remarkPlugins,
   rehypePlugins,
 }: MarkdownArticleProps) {
-  // The first image that actually renders gets fetch priority, unless a top
-  // banner already claims LCP. Derived from the source rather than tracked
-  // while rendering, which would mutate render state.
+  // The first image that actually renders gets fetch priority, if it is near the
+  // top and no banner already claims LCP. Derived from the source rather than
+  // tracked while rendering, which would mutate render state.
   const firstImageSrc = hasBanner
     ? null
     : (() => {
         for (const m of content.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)) {
-          if (!inDeadRegion(m[1])) return m[1];
+          if (!inDeadRegion(m[1])) return m.index < NEAR_THE_TOP ? m[1] : null;
         }
         return null;
       })();
@@ -87,12 +92,22 @@ export default function MarkdownArticle({
               return (
                 <TerminalImage
                   src={src}
-                  displaySrc={displayVariant(src)}
+                  image={postImage(src)}
                   alt={props.alt}
-                  width={props.width}
-                  height={props.height}
                   className={props.className}
                   priority={src === firstImageSrc}
+                />
+              );
+            },
+            iframe: (props: { src?: string; title?: string }) => {
+              const src = props.src ?? "";
+              const id = new URL(src).pathname.split("/").pop() ?? "";
+              return (
+                <YouTube
+                  id={id}
+                  src={src}
+                  title={props.title ?? "YouTube video"}
+                  still={videoStill(id)}
                 />
               );
             },
@@ -130,6 +145,18 @@ export default function MarkdownArticle({
               void node;
               return <pre {...rest} tabIndex={0} />;
             },
+            span: (
+              props: React.HTMLAttributes<HTMLSpanElement> & { node?: unknown },
+            ) => {
+              const { node, ...rest } = props;
+              void node;
+              // Wide math scrolls sideways, so the keyboard has to reach it.
+              return rest.className === "katex-display" ? (
+                <span {...rest} role="group" aria-label="Equation" tabIndex={0} />
+              ) : (
+                <span {...rest} />
+              );
+            },
             p: "div",
             a: (
               props: React.AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -138,6 +165,8 @@ export default function MarkdownArticle({
             ) => {
               // eslint-disable-next-line @typescript-eslint/no-unused-vars
               const { node, ...rest } = props;
+              if (rest.href?.startsWith("/")) return <Link {...rest} href={rest.href} />;
+              if (rest.href?.startsWith("#")) return <a {...rest} />;
               return (
                 <a {...rest} target="_blank" rel="noopener noreferrer">
                   {props.children}

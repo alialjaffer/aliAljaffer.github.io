@@ -11,7 +11,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-export const alt = "Case study preview";
+export const alt = "Title of the article, with its date and topics";
 export const size = ogSize;
 export const contentType = "image/png";
 

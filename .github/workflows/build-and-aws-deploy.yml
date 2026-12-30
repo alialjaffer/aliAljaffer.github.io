@@ -201,3 +201,19 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
             -H "Content-Type: application/json" \
             --data '{"files":["https://alialjaffer.com/","https://www.alialjaffer.com/"]}'
+
+  # Bing also feeds other search and AI assistants. It never stops a deploy.
+  tell-search-engines:
+    needs: [deploy-gcp, deploy-cloudflare]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Send the changed articles to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --quiet --depth=1 origin "$BEFORE"
+          git diff --name-only "$BEFORE" HEAD -- 'src/data/*.md' | xargs node scripts/indexnow.mjs

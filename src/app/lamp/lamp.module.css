@@ -9,6 +9,69 @@
   transition: background-color 0.35s;
 }
 
+/* The grain of the home page, on the plain page behind an article. */
+.shell[data-page="post"]::before {
+  position: absolute;
+  z-index: -1;
+  background: url("./grain-day.png") 0 0 / 128px;
+  content: "";
+  image-rendering: pixelated;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-lamp="off"] .shell[data-page="post"]::before {
+  background-image: url("./grain-night.png");
+}
+
+/*
+ * At the end of a clicked link, until its page is here. It waits a moment, so
+ * quick pages show none, and it takes no room, so nothing moves.
+ */
+.shell a[data-loading]:not(:has(> span:last-child))::after,
+.shell a[data-loading] > span:last-child::after {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  flex: none;
+  margin: 0 -0.9em 0 0.25em;
+  animation:
+    appear 0.2s 0.3s both,
+    turn 1s linear infinite;
+  border: 0.1em solid;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  content: "";
+}
+
+/* Inside of a sentence it is small and raised, above the space before the next word. */
+.shell .sentence a:not(:has(> span:last-child)),
+.shell .sentence a > span:last-child {
+  position: relative;
+}
+
+.shell .sentence a[data-loading]:not(:has(> span:last-child))::after,
+.shell .sentence a[data-loading] > span:last-child::after {
+  position: absolute;
+  bottom: 0.95em;
+  left: 100%;
+  width: 0.45em;
+  height: 0.45em;
+  margin: 0 0 0 0.06em;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
 .top {
   display: flex;
   flex-direction: column;

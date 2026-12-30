@@ -25,7 +25,7 @@ export default function CaseStudyHeader({
         <time dateTime={caseStudy.date}>{formattedDate}</time>
         <span>{readingMinutes} min read</span>
         {caseStudy.tags.length > 0 && (
-          <span className="flex flex-wrap justify-center gap-x-3 gap-y-1">
+          <span className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             {caseStudy.tags.map((tag) => (
               <Link
                 key={tag}

@@ -131,7 +131,7 @@ function Adjacent({
   return (
     <Link href={`/case-study/${post.caseStudyId}/`} className={`min-w-0 ${className}`}>
       <span className="block text-xs text-muted">{label}</span>
-      <span className="block text-balance">{post["short-title"] ?? post.name}</span>
+      <span className="inline-block text-balance">{post["short-title"] ?? post.name}</span>
     </Link>
   );
 }

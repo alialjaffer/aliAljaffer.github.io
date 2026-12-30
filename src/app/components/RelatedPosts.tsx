@@ -16,7 +16,7 @@ export default function RelatedPosts({ items }: { items: CaseStudy[] }) {
             <li key={item.caseStudyId}>
               <Link href={`/case-study/${item.caseStudyId}/`}>
                 {Icon && <Icon aria-hidden="true" />}
-                {item["short-title"] ?? item.name}
+                <span>{item["short-title"] ?? item.name}</span>
               </Link>
             </li>
           );

@@ -1,12 +1,22 @@
-/** Along the gradient, with the light on and off. */
-const DAY = ["#fff2c4", "#ffd873", "#f8a653", "#c5667a", "#5f5593", "#22233d"];
-const NIGHT = ["#1b1c33", "#2f2e55", "#4c4680", "#a85a7a", "#f0964c", "#ffcf5c"];
+export type Gradient = { set(on: boolean): void; stop(): void };
 
-const VERTEX = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
+/**
+ * Draws the gradient, slowly moving, while it is in view. Returns null without
+ * WebGL; the canvas then keeps its CSS gradient.
+ *
+ * The page has this function as text, to draw before the scripts arrive. So all
+ * that it needs is inside of it.
+ */
+export function createGradient(canvas: HTMLCanvasElement, startLit: boolean): Gradient | null {
+  /** Along the gradient, with the light on and off. */
+  const DAY = ["#fff2c4", "#ffd873", "#f8a653", "#c5667a", "#5f5593", "#22233d"];
+  const NIGHT = ["#1b1c33", "#2f2e55", "#4c4680", "#a85a7a", "#f0964c", "#ffcf5c"];
 
-// Each pixel gets one number, its place in a list of six colors. The surface
-// changes that number, and only then does it turn into a color.
-const FRAGMENT = `
+  const VERTEX = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
+
+  // Each pixel gets one number, its place in a list of six colors. The surface
+  // changes that number, and only then does it turn into a color.
+  const FRAGMENT = `
 precision highp float;
 uniform vec2 size;
 uniform float scale;
@@ -111,44 +121,39 @@ void main() {
   gl_FragColor = vec4(mix(color, vec3(1.0, 0.93, 0.8), clamp(star, 0.0, 1.0)), 1.0);
 }`;
 
-/** "#ffe9a3" in OKLab, where mixed colors stay bright. */
-function toLab(hex: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  return [
-    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
-  ];
-}
-
-function compile(gl: WebGLRenderingContext) {
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, VERTEX],
-    [gl.FRAGMENT_SHADER, FRAGMENT],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
-    gl.attachShader(program, shader);
+  /** "#ffe9a3" in OKLab, where mixed colors stay bright. */
+  function toLab(hex: string) {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [
+      0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+      1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+      0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+    ];
   }
-  gl.linkProgram(program);
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
-}
 
-/**
- * Draws the gradient, slowly moving, while it is in view. Returns null without
- * WebGL; the canvas then keeps its CSS gradient.
- */
-export function createGradient(canvas: HTMLCanvasElement, startLit: boolean) {
+  function compile(gl: WebGLRenderingContext) {
+    const program = gl.createProgram();
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, VERTEX],
+      [gl.FRAGMENT_SHADER, FRAGMENT],
+    ] as const) {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
+  }
+
   const gl = canvas.getContext("webgl", { antialias: false });
   const program = gl && compile(gl);
   if (!gl || !program) return null;
@@ -221,6 +226,7 @@ export function createGradient(canvas: HTMLCanvasElement, startLit: boolean) {
     if (seen) frame ||= requestAnimationFrame(step);
   });
   view.observe(canvas);
+  draw();
 
   return {
     set(on: boolean) {

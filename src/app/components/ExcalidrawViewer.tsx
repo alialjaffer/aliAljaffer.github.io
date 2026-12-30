@@ -91,8 +91,13 @@ export default function ExcalidrawViewer({
     <div
       ref={containerRef}
       style={{ height: typeof height === "number" ? `${height}px` : height }}
-      className="my-6 overflow-hidden rounded border border-rule"
+      className="relative my-6 overflow-hidden rounded border border-rule"
     >
+      {!api && (
+        <p className="absolute inset-0 grid place-items-center text-sm text-muted">
+          Loading drawing…
+        </p>
+      )}
       {data && (
         <Excalidraw
           excalidrawAPI={(a) => setApi(a as unknown as ExcalidrawAPI)}

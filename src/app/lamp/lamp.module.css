@@ -25,6 +25,23 @@
 }
 
 /*
+ * The stars of the home page, down the whole night behind an article: a strip on
+ * each side of the widest text, to where the band draws its own. A small picture
+ * and no mask, as phones are slow to draw shapes or a mask on a long page.
+ */
+[data-lamp="off"] .shell[data-page="post"]::after {
+  --side: calc(min(420px, 50vw - 1rem) + 480px);
+  position: absolute;
+  z-index: -1;
+  background:
+    url("./stars.png") calc(50% - var(--side)) 0 repeat-y,
+    url("./stars.png") calc(50% + var(--side)) -700px repeat-y;
+  content: "";
+  inset: 0 0 calc(var(--foot) * 1.3);
+  pointer-events: none;
+}
+
+/*
  * At the end of a clicked link, until its page is here. It waits a moment, so
  * quick pages show none, and it takes no room, so nothing moves.
  */

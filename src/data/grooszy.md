@@ -88,7 +88,7 @@ I use a shared gateway instead of calling a provider from each app, so the promp
 
 ## How It Runs
 
-grooszy shares fai's spine: Keycloak OIDC with one allowed subject, CNPG with daily volume snapshots, and Cilium default deny with per-namespace egress rules. The `grooszy-chat` secret holds the gateway key. A ServiceMonitor scrapes metrics from a separate port, and a monthly SMTP reminder nags me to upload fresh statements. The [homelab post](/case-study/homelab/) covers the shared pieces.
+grooszy shares fai's spine: Keycloak OIDC with one allowed subject, CNPG with daily volume snapshots, and Cilium default deny with per-namespace egress rules. The `grooszy-chat` secret holds the gateway key. A ServiceMonitor scrapes metrics from a separate port, and a monthly SMTP reminder nags me to upload fresh statements. The [homelab post](/article/homelab/) covers the shared pieces.
 
 ### Render gates
 
@@ -112,4 +112,4 @@ CI snapshots every screen in both themes at desktop and mobile width, and fails 
 
 ## Conclusion
 
-I built grooszy to answer one question: where does the money go? It now runs next to [fai](/case-study/fai/), so read about it too!
+I built grooszy to answer one question: where does the money go? It now runs next to [fai](/article/fai/), so read about it too!

@@ -23,6 +23,26 @@
   unicode-range: U+0000-00FF, U+2500-257F;
 }
 
+/* Until Literata is here, the serif of Android and of Linux in its size, so that
+   lines break in the same places. Next.js does the same for Times New Roman. */
+@font-face {
+  font-family: "Literata Android";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  ascent-override: 117.95%;
+  descent-override: 30.86%;
+  line-gap-override: 0%;
+  size-adjust: 99.79%;
+}
+
+@font-face {
+  font-family: "Literata Linux";
+  src: local("Liberation Serif"), local("Tinos");
+  ascent-override: 99.62%;
+  descent-override: 26.07%;
+  line-gap-override: 0%;
+  size-adjust: 118.15%;
+}
+
 @theme inline {
   --font-sans: var(--font-body);
   --color-ink: var(--brand-ink);
@@ -161,13 +181,13 @@ a:hover {
 
 /* Reading measure for case studies. At the 17px body size 578px is about 74
    characters per line; the full 812px column was 107, well past the 45-75 range
-   that stays comfortable to read. Figures, code blocks and tables are direct
+   that stays comfortable to read. Figures, drawings, code and tables are direct
    children that are not listed here, so they keep the full width. The :is()
    wrapper is not cosmetic: the per-element rules further down set margin
    shorthands at the same specificity, and without it headings, lists and quotes
    would be narrowed but stay flush left while the paragraphs centred. */
 .markdown-content
-  > :is(div:not(:has(figure, pre, table)), h2, h3, ul, ol, blockquote) {
+  > :is(div:not(:has(figure, pre, table, [data-drawing])), h2, h3, ul, ol, blockquote) {
   max-width: 578px;
   margin-inline: auto;
 }
@@ -240,6 +260,7 @@ a:hover {
 
 .markdown-content em {
   color: var(--brand-ink);
+  font-family: var(--font-literata-italic), var(--font-body);
 }
 
 .markdown-content ul,

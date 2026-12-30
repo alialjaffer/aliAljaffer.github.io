@@ -27,17 +27,17 @@ I built **Tuwaiq Tracker** as an alternative (not a replacement) to [Tuwaiq Acad
 
 [Arabic] Video showcase and architecture discussion:
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/0zNaL_-hTWE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/0zNaL_-hTWE" title="Tuwaiq Tracker showcase and architecture (Arabic)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Demo
 
 The website has been live since September, 2024.
 
-You can check it out here: [https://tuwaiqtracker.com/](https://tuwaiqtracker.com/)
+You can check it out here: [tuwaiqtracker.com](https://tuwaiqtracker.com/)
 
-For feedback: [ali@tuwaiqtracker.com](ali@tuwaiqtracker.com) 😄
+For feedback: [ali@tuwaiqtracker.com](mailto:ali@tuwaiqtracker.com) 😄
 
-And a mini pdf document I made a few months ago: [PDF](https://assets.alialjaffer.com/documents/TuwaiqTrackerPoster.pdf)
+And a mini pdf document I made a few months ago: [Tuwaiq Tracker poster (PDF)](https://assets.alialjaffer.com/documents/TuwaiqTrackerPoster.pdf)
 
 ## The Problem(s)
 
@@ -170,4 +170,4 @@ _As of June 23, 2025_
 
 ## Conclusion
 
-I'm very proud of this project, not only for the experience I gained building and maintaining it, but also for the fact that it's being used by hundreds of people at the moment. I always wanted a public-facing website that served a purpose!
+I'm very proud of this project, not only for the experience I gained building and maintaining it, but also for the fact that it's being used by hundreds of people at the moment. I always wanted a public-facing website that served a purpose! Later I built [a website for my local gym](/article/body-power-gym/).

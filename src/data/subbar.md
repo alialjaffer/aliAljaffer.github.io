@@ -1,6 +1,6 @@
 ---
 subbar:
-  name: "subBar: Subscriptions and AI Limits in the Menu Bar"
+  name: "subBar: AI Limits in Your Menu Bar"
   short-title: subBar
   caseStudyId: subbar
   repo: https://github.com/aliAljaffer/subBar
@@ -115,6 +115,6 @@ A couple of smaller UI bugs bit me too:
 
 The whole thing took two days. Coding agents wrote most of the code, while I picked the features and kept poking at the UI until it stopped bugging me.
 
-Honestly, I'm super happy with how this turned out. I just keep it running and click it when I want to check a charge or see how much usage I have left.
+Honestly, I'm super happy with how this turned out. It is not my first thing that lives in a bar, there is also [AirPods battery status for GNOME](/article/airpods-status/). I just keep it running and click it when I want to check a charge or see how much usage I have left.
 
 The license is `MIT No Attribution`, so do whatever you want with it. There are more pictures in the [README](https://github.com/aliAljaffer/subBar). And if you run Ubuntu or KDE, the Linux build could still use some real-world testing - there are [open issues](https://github.com/aliAljaffer/subBar/issues) for that if you feel like helping out.

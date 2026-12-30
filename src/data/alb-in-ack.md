@@ -1,9 +1,9 @@
 ---
 alb-in-ack:
-  name: Using ALB in Alibaba Container Service for Kubernetes
+  name: ALB Ingress on Alibaba Cloud ACK
   short-title: "ALB in Alibaba ACK"
   caseStudyId: alb-in-ack
-  description: Customize an Application Load Balancer and use it with Ingress or Gateway API on Alibaba cloud.
+  description: Customize an Application Load Balancer and use it with Ingress or Gateway API on Alibaba Cloud.
   repo: ""
   url: ""
   images: []
@@ -343,4 +343,4 @@ NAME              CLASS          ADDRESS                                        
 ali-alb-gateway   ali-waf-class  alb-xt50h6m2\*\*\*\*\*.me-central-1.alb.aliyuncsslbintl.com  True         3m
 ```
 
-All done! You just provision an Application Load Balancer using Ingress and/or Gateway API objects!
+All done! You just provision an Application Load Balancer using Ingress and/or Gateway API objects! At home, without a cloud load balancer, I used MetalLB in [my K3s homelab](/article/k3s-homelab/).

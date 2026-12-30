@@ -7,7 +7,7 @@ image-captioning:
     A serverless image captioning app using AWS services and a HuggingFace
     model on SageMaker.
   repo: ""
-  url: https://textify.alialjaffer.com/
+  url: ""
   images:
     - caption: "Step 1: Selecting an image to upload"
       alt-text: ""
@@ -32,15 +32,13 @@ The frontend is built with **React**, and the backend is serverless and secured 
 
 Video showcase and architecture discussion:
 
-<iframe className="aspect-16/9" loading="lazy" src="https://www.youtube.com/embed/oZR8Nvrwt4Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9" loading="lazy" src="https://www.youtube.com/embed/oZR8Nvrwt4Q" title="Textify: serverless image captioning on AWS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Demo
 
-<iframe className="aspect-16/9" loading="lazy" src="https://www.youtube.com/embed/_dbX_a1pUL4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9" loading="lazy" src="https://www.youtube.com/embed/_dbX_a1pUL4" title="Textify demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-Try it out! [https://textify.alialjaffer.com](https://textify.alialjaffer.com)
-
-**Disclaimer**: Cold start of the Machine Learning model could lead to some extra waiting time while the image processes...
+The live version is offline now, but the video above shows how it works.
 
 GitHub repository: [aliAljaffer/alt-text-generator](https://github.com/aliAljaffer/alt-text-generator)
 
@@ -122,4 +120,4 @@ response = lambda_client.invoke(
 
 ## Conclusion
 
-This was an overall fun (and slightly frustrating at times) project to build. It came at a time where I was craving a break from studying by watching theory lectures, and actually got me to go with the hands-on approach to AWS.
+This was an overall fun (and slightly frustrating at times) project to build. It came at a time where I was craving a break from studying by watching theory lectures, and actually got me to go with the hands-on approach to AWS. Another project that runs entirely on AWS is [a website for my local gym](/article/body-power-gym/).

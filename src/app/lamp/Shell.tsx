@@ -36,7 +36,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   }
 
   const page: Page =
-    segment === null ? "home" : segment === "case-study" ? "post" : "list";
+    segment === null ? "home" : segment === "article" ? "post" : "list";
 
   return (
     <div className={styles.shell} data-page={page} onClick={follow}>

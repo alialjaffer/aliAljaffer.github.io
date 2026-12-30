@@ -13,7 +13,7 @@ k3s-homelab:
   tags: ["Kubernetes", "Homelab", "Networking", "Automation"]
 ---
 
-**NOTE:** This post is out of date! The cluster's moved way past `k3s` since this was written. Check out [the up-to-date homelab post](/case-study/homelab/) for where things stand now. Keeping this one up for archival reasons :)
+**NOTE:** This post is out of date! The cluster's moved way past `k3s` since this was written. Check out [the up-to-date homelab post](/article/homelab/) for where things stand now. Keeping this one up for archival reasons :)
 
 ## Overview
 
@@ -60,7 +60,7 @@ Manifests I use can be found in here: https://github.com/aliAljaffer/homelab
 
 #### Cert Manager + ExternalDNS in Action
 
-![](https://assets.alialjaffer.com/images/homelab/certmanager.png)
+![Three ingresses with their own domain names, and Grafana answering over HTTPS](https://assets.alialjaffer.com/images/homelab/certmanager.png)
 
 All my ingresses:
 
@@ -74,9 +74,9 @@ Accessing my applications becomes easier!
 
 #### A new toy in town: ArgoCD
 
-![](https://assets.alialjaffer.com/images/homelab/argocd.png)
+![ArgoCD showing Catus Locatus healthy and synced, with its services and pods](https://assets.alialjaffer.com/images/homelab/argocd.png)
 
-![](https://assets.alialjaffer.com/images/homelab/argocd2.png)
+![Five applications in ArgoCD, all healthy and synced](https://assets.alialjaffer.com/images/homelab/argocd2.png)
 
 We're up and functional! Really enjoyed getting to know this tool and I can immediately feel the benefits of it.
 
@@ -84,19 +84,19 @@ We're up and functional! Really enjoyed getting to know this tool and I can imme
 
 #### Self-hosted GitHub Action Runners!
 
-![](https://assets.alialjaffer.com/images/homelab/runner.png)
+![A GitHub Actions job for this website, running on a pod in the cluster](https://assets.alialjaffer.com/images/homelab/runner.png)
 
 Ran my first workflow to build and deploy THIS website on a Kubernetes pod! :)
 
 #### RAM upgrade! 2GB -> 16GB
 
-![](https://assets.alialjaffer.com/images/homelab/after-ram-upgrade.png)
+![Grafana after the upgrade: memory usage at 10.9%](https://assets.alialjaffer.com/images/homelab/after-ram-upgrade.png)
 
 ### UPDATES Nov. 6, 2025
 
 #### New node!
 
-![](https://assets.alialjaffer.com/images/homelab/updated.png)
+![Both nodes ready, the new one tainted for GPU workloads](https://assets.alialjaffer.com/images/homelab/updated.png)
 
 - New node specs:
   - `OS`: Fedora Workstation 43
@@ -109,27 +109,27 @@ Ran my first workflow to build and deploy THIS website on a Kubernetes pod! :)
 
 #### Grafana Control Plane Monitoring
 
-![](https://assets.alialjaffer.com/images/homelab/k3s-grafana.png)
+![CPU, memory, disk and temperature of the control plane in Grafana](https://assets.alialjaffer.com/images/homelab/k3s-grafana.png)
 
 ### UPDATES Nov. 5, 2025
 
 #### Pi-Hole
 
-![](https://assets.alialjaffer.com/images/homelab/pihole.png)
+![Pi-hole running on the cluster, with 18.9% of queries blocked](https://assets.alialjaffer.com/images/homelab/pihole.png)
 
 #### Upgrades
 
 ##### Before SSD upgrade
 
-![](https://assets.alialjaffer.com/images/homelab/pre.jpeg)
+![Inside the MacBook Pro with its old hard drive](https://assets.alialjaffer.com/images/homelab/pre.jpeg)
 
 ##### After: SSD upgraded, thermal paste changed
 
-![](https://assets.alialjaffer.com/images/homelab/post.jpeg)
+![Inside the MacBook Pro with the new Kingston SSD](https://assets.alialjaffer.com/images/homelab/post.jpeg)
 
 #### Cluster is ready! 😊
 
-![](https://assets.alialjaffer.com/images/homelab/l.jpeg)
+![The MacBook Pro as a ready control plane](https://assets.alialjaffer.com/images/homelab/l.jpeg)
 
 ## Text Updates
 

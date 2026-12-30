@@ -1,7 +1,7 @@
 /* The colors, with the lamp on and off. */
 :root {
   color-scheme: light;
-  --font-body: var(--font-literata), Georgia, serif;
+  --font-body: var(--font-literata), "Literata Android", "Literata Linux", Georgia, serif;
   --brand-code-inline-bg: color-mix(in srgb, var(--brand-ink) 9%, transparent);
   --brand-code-inline-fg: var(--brand-ink);
   --brand-paper: #ffe9a3;

@@ -1,6 +1,6 @@
 ---
 certification-roadmap:
-  name: "Guide to: Cloud Certifications and Building Side Projects"
+  name: A Simple Cloud Certification Roadmap
   short-title: "Cloud Certs & Side Projects"
   caseStudyId: certification-roadmap
   description: A simple, 4-cert roadmap to cover many positions. And a how-to on showing off your projects.
@@ -19,7 +19,7 @@ Due to the ABUNDANCE of certifications, it sometimes gets too confusing knowing 
 
 ## Video
 
-<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/PBMwOnIjkng" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe className="aspect-16/9"  src="https://www.youtube.com/embed/PBMwOnIjkng" title="Certification roadmap for cloud careers in Saudi Arabia (Arabic)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Excalidraw
 
@@ -76,3 +76,5 @@ So, if you're building a cloud projects you're probably scared of running over a
 4. Once your demo is recorded, take down the project and its resources.
 
 Depending on how long you spend recording the demo, you will pay literally CENTS only. And you never have to be more.
+
+When you are ready for Kubernetes, here is [what I learned from passing all five exams](/article/k8s-adventures-pt2/).

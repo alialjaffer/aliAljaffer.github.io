@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { preload } from "react-dom";
-import Image from "next/image";
 import Modal from "./Modal";
+import type { PostImage } from "@/lib/post-images";
 
 interface TerminalImageProps {
   src?: string;
-  /** Smaller AVIF shown in the page. The enlarged view keeps `src`. */
-  displaySrc?: string;
+  /** Its size and the smaller AVIFs for the page. The enlarged view keeps `src`. */
+  image?: PostImage;
   alt?: string;
   caption?: string;
-  width?: string | number;
-  height?: string | number;
   className?: string;
+  /** Near the top of the page, so it loads first. */
   priority?: boolean;
   /** Crop to an even gallery tile and keep the caption for the enlarged view. */
   thumbnail?: boolean;
@@ -22,165 +21,145 @@ interface TerminalImageProps {
 }
 
 /** Phone shots and thin strips lose too much when cropped to a 4:3 tile. */
-function fitsTile(img: HTMLImageElement): boolean {
-  const ratio = img.naturalWidth / img.naturalHeight;
-  return ratio >= 0.75 && ratio <= 2;
-}
+const fitsTile = (ratio: number) => ratio >= 0.75 && ratio <= 2;
 
 export default function TerminalImage({
   src,
-  displaySrc,
+  image,
   alt,
   caption,
-  width = 600,
-  height = 400,
   className = "",
   priority = false,
   thumbnail = false,
   unavailable = false,
 }: TerminalImageProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [status, setStatus] = useState<"loading" | "loaded" | "error">(
-    unavailable ? "error" : "loading",
-  );
-  const [cropped, setCropped] = useState(true);
+  const [failed, setFailed] = useState(unavailable);
   const imgRef = useRef<HTMLImageElement>(null);
 
   const imageSrc = src || "/placeholder.svg";
   const imageAlt = alt || caption || "Figure";
+  const imageCaption = caption || alt;
+  const { width = 600, height = 400, variants = [] } = image ?? {};
+  const ratio = width / height;
 
-  const imageWidth =
-    typeof width === "string" ? parseInt(width) || 600 : width || 600;
-  const imageHeight =
-    typeof height === "string" ? parseInt(height) || 400 : height || 400;
+  // As wide as the text allows and no higher than most of the screen. All of it
+  // is known before the image arrives, so nothing moves when it does.
+  const shown = Math.min(width, variants.at(-1)?.width ?? width);
+  const sizes = thumbnail
+    ? "(min-width: 768px) 270px, (min-width: 640px) 50vw, 100vw"
+    : `min(100vw, ${shown}px, ${(60 * ratio).toFixed(1)}vh, 812px)`;
+  const srcSet = variants.map((v) => `${v.src} ${v.width}w`).join(", ");
 
-  if (!caption || caption.length === 0) caption = alt;
-
-  if (priority && displaySrc) {
-    preload(displaySrc, {
+  if (priority && srcSet) {
+    preload(variants.at(-1)!.src, {
       as: "image",
       type: "image/avif",
+      imageSrcSet: srcSet,
+      imageSizes: sizes,
       fetchPriority: "high",
     });
   }
 
-  // An image that settled before hydration never fires onLoad or onError, so read its state once mounted.
+  // An image that failed before hydration never fires onError, so read its state once mounted.
   useEffect(() => {
     const img = imgRef.current;
-    if (img?.complete) {
-      setStatus(img.naturalWidth > 0 ? "loaded" : "error");
-      setCropped(fitsTile(img));
-    }
+    if (img?.complete && img.naturalWidth === 0) setFailed(true);
   }, [imageSrc]);
 
-  if (status === "error") {
+  const figcaption = imageCaption && !thumbnail && (
+    <figcaption className="mt-2 text-sm text-muted">{imageCaption}</figcaption>
+  );
+
+  if (failed) {
     return (
-      <figure
-        className={`my-6 max-w-full text-center ${className}`}
-      >
+      <figure className={`my-6 max-w-full text-center ${className}`}>
         <div
           role="img"
           aria-label={imageAlt}
           className="img-placeholder w-full "
           style={{
-            aspectRatio: thumbnail ? "4 / 3" : `${imageWidth} / ${imageHeight}`,
+            aspectRatio: thumbnail ? "4 / 3" : `${width} / ${height}`,
             maxHeight: "60dvh",
           }}
         >
           <span className="block">Image unavailable</span>
           <span className="block">{imageSrc.split("/").pop()}</span>
         </div>
-        {caption && !thumbnail && (
-          <figcaption className="mt-2 text-sm text-muted">
-            {caption}
-          </figcaption>
-        )}
+        {figcaption}
       </figure>
     );
   }
 
+  const box: CSSProperties | undefined = thumbnail
+    ? undefined
+    : { width: `min(100%, ${shown}px, ${(60 * ratio).toFixed(2)}dvh)` };
+
   return (
     <>
-      <figure
-        className={`my-6 max-w-full text-center ${className}`}
-      >
+      <figure className={`my-6 max-w-full text-center ${className}`}>
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className={`max-w-full hover:opacity-90 motion-safe:transition-opacity p-0 ${status === "loading" ? "img-stripes block w-full" : `${thumbnail ? "block w-full" : "inline-block"} bg-transparent`}`}
-          aria-label={imageAlt ? `Enlarge image: ${imageAlt}` : "Enlarge image"}
+          className={`max-w-full bg-transparent p-0 hover:opacity-90 motion-safe:transition-opacity ${thumbnail ? "block w-full" : "inline-block"}`}
+          style={box}
+          aria-label={`Enlarge image: ${imageAlt}`}
         >
           <picture className="contents">
-            {displaySrc && <source srcSet={displaySrc} type="image/avif" />}
-            <Image
+            {srcSet && <source srcSet={srcSet} sizes={sizes} type="image/avif" />}
+            <img
               ref={imgRef}
               src={imageSrc}
               alt={imageAlt}
-              width={imageWidth}
-              height={imageHeight}
-              onLoad={(e) => {
-                setCropped(fitsTile(e.currentTarget));
-                setStatus("loaded");
-              }}
-              onError={() => setStatus("error")}
-              className={`block max-w-full ${thumbnail ? `aspect-4/3 w-full bg-sunken ${cropped ? "object-cover object-top" : "object-contain"}` : `object-contain h-auto ${status === "loading" ? "w-full" : "w-auto"}`}`}
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 75vw, 50vw"
-              priority={priority && !displaySrc}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : undefined}
-              style={
+              width={width}
+              height={height}
+              onError={() => setFailed(true)}
+              className={
                 thumbnail
-                  ? undefined
-                  : {
-                      maxHeight: "60dvh",
-                      ...(status === "loading" && {
-                        aspectRatio: `${imageWidth} / ${imageHeight}`,
-                      }),
-                    }
+                  ? `block aspect-4/3 w-full max-w-full bg-sunken ${fitsTile(ratio) ? "object-cover object-top" : "object-contain"}`
+                  : "block h-auto w-full"
               }
+              loading={priority ? "eager" : "lazy"}
+              decoding="async"
+              fetchPriority={priority ? "high" : undefined}
             />
           </picture>
         </button>
-        {caption && !thumbnail && (
-          <figcaption className="mt-2 text-sm text-muted">
-            {caption}
-          </figcaption>
-        )}
+        {figcaption}
       </figure>
 
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <div className="flex flex-col items-center gap-3 max-w-[92dvw] max-h-[90dvh]">
-          <div className=" p-1 min-h-0">
-            <a
-              href={imageSrc}
-              target="_blank"
-              rel="noreferrer"
-              title="Open full size in new tab"
-              className="block"
-            >
-              <Image
-                src={imageSrc}
-                alt={imageAlt}
-                width={0}
-                height={0}
-                sizes="92vw"
-                className="max-w-full w-auto h-auto object-contain"
-                style={{
-                  width: "auto",
-                  height: "auto",
-                  maxWidth: "88dvw",
-                  maxHeight: caption ? "78dvh" : "86dvh",
-                }}
-              />
-            </a>
-          </div>
+        {/* The original can be megabytes, so it only loads when it is asked for. */}
+        {isModalOpen && (
+          <div className="flex flex-col items-center gap-3 max-w-[92dvw] max-h-[90dvh]">
+            <div className=" p-1 min-h-0">
+              <a
+                href={imageSrc}
+                target="_blank"
+                rel="noreferrer"
+                title="Open full size in new tab"
+                className="block"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imageSrc}
+                  alt={imageAlt}
+                  className="max-w-full w-auto h-auto object-contain"
+                  style={{
+                    maxWidth: "88dvw",
+                    maxHeight: imageCaption ? "78dvh" : "86dvh",
+                  }}
+                />
+              </a>
+            </div>
 
-          {caption && (
-            <p className="text-neutral-300 text-xs text-center max-w-[88dvw] break-words  pt-2">
-              {caption}
-            </p>
-          )}
-        </div>
+            {imageCaption && (
+              <p className="text-neutral-300 text-xs text-center max-w-[88dvw] break-words  pt-2">
+                {imageCaption}
+              </p>
+            )}
+          </div>
+        )}
       </Modal>
     </>
   );

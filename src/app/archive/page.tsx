@@ -17,7 +17,7 @@ export default function ArchivePage() {
   return (
     <>
       <JsonLd data={breadcrumbs({ name: "Articles", path: "/archive/" })} />
-      <PostList posts={getPostLinks()} title="Articles" />
+      <PostList posts={getPostLinks()} title="Articles" more={{ href: "/tags/", label: "All tags" }} />
     </>
   );
 }

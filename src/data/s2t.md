@@ -1,6 +1,6 @@
 ---
 s2t:
-  name: 's2t: Decode Kubernetes Secrets'
+  name: 's2t: Decode Kubernetes Secrets in a CLI'
   short-title: s2t
   caseStudyId: s2t
   description: A small CLI that decodes Kubernetes Secrets and ConfigMaps into readable key/value pairs
@@ -46,3 +46,5 @@ Output isn't limited to plain decode - `-o env`, `-o json`, `-o jsonc`, and `-o 
 - Shell autocompletion on secret/configmap names, just like `kubectl`
 - Output formats that plug directly into `kubectl patch` and `.env` workflows
 - CI (`go vet` + `go test`) and prebuilt binaries for macOS, Windows, and Linux using Makefile
+
+Need a cluster to try it on? Here is how I built [mine](/article/homelab/).

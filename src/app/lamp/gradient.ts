@@ -2,7 +2,7 @@ export type Gradient = { set(on: boolean): void; stop(): void };
 
 /**
  * Draws the gradient, slowly moving, while it is in view. Returns null without
- * WebGL; the canvas then keeps its CSS gradient.
+ * WebGL or a graphics chip; the canvas then keeps its CSS gradient.
  *
  * The page has this function as text, to draw before the scripts arrive. So all
  * that it needs is inside of it.
@@ -154,9 +154,17 @@ void main() {
     return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
   }
 
-  const gl = canvas.getContext("webgl", { antialias: false });
-  const program = gl && compile(gl);
-  if (!gl || !program) return null;
+  /** Without a graphics chip, the processor would draw all of this. */
+  function isSoftware(gl: WebGLRenderingContext) {
+    const names = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(gl.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  }
+
+  const gl = canvas.getContext("webgl", { antialias: false, failIfMajorPerformanceCaveat: true });
+  if (!gl || isSoftware(gl)) return null;
+  const program = compile(gl);
+  if (!program) return null;
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let lit = startLit ? 1 : 0;
@@ -185,7 +193,8 @@ void main() {
   gl.uniform3fv(at("day"), DAY.flatMap(toLab));
   gl.uniform3fv(at("night"), NIGHT.flatMap(toLab));
 
-  function draw() {
+  /** Reading sizes makes the browser do its layout, so only when they can change. */
+  function measure() {
     if (!gl) return;
     // A long page gets fewer pixels, to stay within what a phone can draw.
     const ratio = Math.min(devicePixelRatio, 2, 4096 / canvas.clientHeight);
@@ -202,6 +211,11 @@ void main() {
     // The same as --foot in the styles.
     gl.uniform1f(foot, Math.min(23 * rem, Math.max(14 * rem, innerHeight * 0.38)) * ratio);
     gl.uniform1f(lamp, document.querySelector("header button")?.clientHeight ?? 0);
+    draw();
+  }
+
+  function draw() {
+    if (!gl) return;
     gl.uniform1f(clock, time);
     gl.uniform1f(light, lit);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -219,14 +233,15 @@ void main() {
     draw();
   }
 
-  const resize = new ResizeObserver(draw);
+  const resize = new ResizeObserver(measure);
+  addEventListener("resize", measure);
   resize.observe(canvas);
   const view = new IntersectionObserver(([entry]) => {
     seen = entry.isIntersecting && !still.matches;
     if (seen) frame ||= requestAnimationFrame(step);
   });
   view.observe(canvas);
-  draw();
+  measure();
 
   return {
     set(on: boolean) {
@@ -238,6 +253,7 @@ void main() {
     stop() {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      removeEventListener("resize", measure);
       view.disconnect();
     },
   };

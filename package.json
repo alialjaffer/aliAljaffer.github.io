@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--max-old-space-size=2048 next dev -p 5050",
-    "build": "next build --webpack",
+    "build": "npm run images && next build --webpack",
     "typecheck": "tsc --noEmit",
     "server": "json-server --port 3001 ./src/data/case-studies.json",
     "start": "next start",
@@ -14,11 +14,6 @@
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
-    "@fortawesome/fontawesome-svg-core": "^7.2.0",
-    "@fortawesome/free-brands-svg-icons": "^7.2.0",
-    "@fortawesome/free-solid-svg-icons": "^7.2.0",
-    "@fortawesome/react-fontawesome": "^3.3.1",
-    "@next/third-parties": "^16.1.0",
     "fs": "^0.0.1-security",
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.1.1",

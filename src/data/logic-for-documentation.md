@@ -1,6 +1,6 @@
 ---
 logic-for-documentation:
-  name: "Math Makes You a Better Technical Writer: Propositional Logic"
+  name: Propositional Logic for Technical Writing
   short-title: "Math Makes You a Better Technical Writer"
   caseStudyId: logic-for-documentation
   description: "Bad documentation is basically unprovable math. Six ideas from propositional logic that fix vague writing, with before and after rewrites."
@@ -21,7 +21,7 @@ Feels fine, doesn't it? A logician would read that and flag three problems befor
 
 Nothing... "If needed" is decoration. I've written it myself so I'm guilty as well.
 
-All this came to me because of a class I've taken senior semester, **MTH2800: Writing Math Proofs** (Shoutout to Dr. Slilaty and his sketchy [website](https://www.daniel-slilaty.xyz/)!). It got me into learning [propositional logic](https://en.wikipedia.org/wiki/Propositional_calculus), the branch of math that deals with what's true and what isn't. Bad documentation is basically unprovable math, and once you see that, you can't unsee it.
+All this came to me because of a class I've taken senior semester, **MTH2800: Writing Math Proofs** (Shoutout to Dr. Slilaty and his sketchy website!). It got me into learning [propositional logic](https://en.wikipedia.org/wiki/Propositional_calculus), the branch of math that deals with what's true and what isn't. Bad documentation is basically unprovable math, and once you see that, you can't unsee it.
 
 Let me introduce the main components of propositional logic, and how they connect to writing usable documentation!
 
@@ -62,7 +62,7 @@ The fix is small but non-negotiable: every $\exists$ claim needs an identity rig
 | "There is a way to undo this action."   | "Press Ctrl+Z to undo the last action."           |
 | "An error code is returned on failure." | "The API returns HTTP 422 when validation fails." |
 
-#### Quantifier Order ($\forall x\exists y$ is not the same as $\exists x\forall y$)
+### Quantifier Order ($\forall x\exists y$ is not the same as $\exists x\forall y$)
 
 The order of $\forall$ and $\exists$ changes the meaning of a sentence completely, and it's infuriating every single time you catch it flipped in the wild.
 
@@ -86,7 +86,7 @@ That's a contract. When P is true, Q must be true. Writers break it constantly, 
 | "The build will fail with missing dependencies."     | "If a dependency is missing, the build fails with exit code 1." |
 | "Restart the service after editing the config file." | "If you edit the config file, restart the service."             |
 
-#### Error Messages Are Contrapositives
+### Error Messages Are Contrapositives
 
 Here's my favorite part. If $P \implies Q$ is true, then $\neg Q \implies \neg P$ is true too. Always. Same claim, flipped:
 
@@ -102,7 +102,7 @@ Still, look at what a useful failure message does: the request failed, so which 
 
 And the "an error occurred" school of writing? It states $\neg Q$ and stops. Your reader has a failure and zero explanations.
 
-#### The Converse However..
+### The Converse However..
 
 The converse of $P \implies Q$ is $Q \implies P$, and it is **not equivalent** to the original. People trip on this constantly, partly because some converses happen to be true, which hides the ones that aren't.
 
@@ -225,3 +225,5 @@ What actually changed:
 - the support contact has a real location and tells you what to include
 
 Nothing new was added. The logic and information stayed the same, and the wording finally got precise.
+
+Writing is only half of it, the team has to find it too: I also gave a session on [working together on GitHub](/article/teamwork-and-collaboration/).

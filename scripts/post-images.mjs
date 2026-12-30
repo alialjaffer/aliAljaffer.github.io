@@ -1,4 +1,4 @@
-// Usage: npm run images
+// Usage: npm run images. Every build runs it too, so new images need no extra step.
 // Encodes page-sized AVIFs for the images of the posts and the stills of their
 // videos, and writes down the size of each, so that the page keeps their place.
 // It skips the ones it has. To make one again, delete its files first.
@@ -30,7 +30,7 @@ const matches = (texts, pattern, group = 0) =>
   [...new Set(texts.flatMap((text) => [...text.matchAll(pattern)].map((m) => m[group])))].sort();
 
 async function download(url) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
 }
@@ -46,9 +46,16 @@ const readStill = (id) =>
 
 /** Search engines want to know when a video came out. */
 const readUpload = async (id) =>
-  String(await download(`https://www.youtube.com/watch?v=${id}`)).match(
-    /"uploadDate":"([^"]+)"/,
-  )?.[1];
+  String(
+    await download(`https://www.youtube.com/watch?v=${id}`).catch(() => ""),
+  ).match(/"uploadDate":"([^"]+)"/)?.[1];
+
+/** Without an entry the page shows the original, so one bad image never stops a build. */
+const orWarn = (key, job) => () =>
+  job().catch((error) => {
+    console.warn(`${key}: not converted, the page will use the original. ${error.message}`);
+    return null;
+  });
 
 async function encode(key, name, original) {
   const { autoOrient, format, pages = 1 } = await sharp(original).metadata();
@@ -89,17 +96,21 @@ const images = matches(texts, IMAGE).filter(
 const videos = matches(texts, VIDEO, 1);
 
 const jobs = [
-  ...images.map((url) => async () =>
-    isDone(url) ? [url, known[url]] : encode(url, nameOf(url), await readImage(url)),
+  ...images.map((url) =>
+    orWarn(url, async () =>
+      isDone(url) ? [url, known[url]] : encode(url, nameOf(url), await readImage(url)),
+    ),
   ),
-  ...videos.map((id) => async () => {
-    if (isDone(id)) return [id, known[id]];
-    const [, still] = await encode(id, `videos/${id}`, await readStill(id));
-    return [id, { ...still, uploaded: await readUpload(id) }];
-  }),
+  ...videos.map((id) =>
+    orWarn(id, async () => {
+      if (isDone(id)) return [id, known[id]];
+      const [, still] = await encode(id, `videos/${id}`, await readStill(id));
+      return [id, { ...still, uploaded: await readUpload(id) }];
+    }),
+  ),
 ];
 const entries = [];
 for (let i = 0; i < jobs.length; i += CONCURRENCY) {
   entries.push(...(await Promise.all(jobs.slice(i, i + CONCURRENCY).map((job) => job()))));
 }
-await writeFile(manifestPath, JSON.stringify(Object.fromEntries(entries), null, 2) + "\n");
+await writeFile(manifestPath, JSON.stringify(Object.fromEntries(entries.filter(Boolean)), null, 2) + "\n");

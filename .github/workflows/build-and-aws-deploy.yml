@@ -1,4 +1,4 @@
-name: Build and Deploy to GCP Cloud Run
+name: Build and Deploy to Cloud Run and Cloudflare
 on:
   push:
     branches: ["main"]
@@ -8,6 +8,7 @@ on:
       - .github/workflows/
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
 env:
   BUILD_DIR_NAME: dist
 permissions:
@@ -102,7 +103,7 @@ jobs:
 
   deploy-gcp:
     needs: builder
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -163,6 +164,40 @@ jobs:
         continue-on-error: true
         run: |
           curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data '{"files":["https://alialjaffer.com/","https://www.alialjaffer.com/"]}'
+
+  # The same build as Cloud Run. Both answer for the site, and a page of one build
+  # cannot use the data of another: it would load the whole page again.
+  deploy-cloudflare:
+    needs: builder
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Download build
+        uses: actions/download-artifact@v8
+        with:
+          name: build_files
+          path: ./dist
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      # The zone settings were changed to stop caching HTML (cache_level basic,
+      # browser TTL respecting origin). This purge clears anything cached under
+      # the old policy.
+      - name: Purge the edge cache
+        continue-on-error: true
+        run: |
+          curl -sS -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
             -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
             -H "Content-Type: application/json" \
             --data '{"files":["https://alialjaffer.com/","https://www.alialjaffer.com/"]}'

@@ -10,7 +10,7 @@ export const contentType = "image/png";
 export default async function Image() {
   const tagCounts = getTagCounts();
   const topTags = tagCounts
-    .slice(0, 10)
+    .slice(0, 8)
     .map(({ tag }) => `#${tagToSlug(tag)}`)
     .join("  ");
   const subtitle = `${tagCounts.length} tags in use`;

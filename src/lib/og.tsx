@@ -49,12 +49,14 @@ export async function brandCard({
         <div
           style={{
             display: "flex",
+            justifyContent: "center",
             marginTop: 18,
             fontWeight: 600,
             fontSize: title.length > 42 ? 50 : 72,
             lineHeight: 1.15,
             letterSpacing: "-0.02em",
-            textWrap: "balance",
+            // On one line, this moves the text off the center.
+            textWrap: title.length > 20 ? "balance" : "wrap",
           }}
         >
           {title}

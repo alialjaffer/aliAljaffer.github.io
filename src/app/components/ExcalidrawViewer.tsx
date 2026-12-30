@@ -2,13 +2,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
-const Excalidraw = dynamic(
-  async () => {
-    await import("@excalidraw/excalidraw/index.css");
-    return (await import("@excalidraw/excalidraw")).Excalidraw;
-  },
-  { ssr: false },
-);
+const Excalidraw = dynamic(() => import("./Drawing"), { ssr: false });
 
 interface ExcalidrawViewerProps {
   src?: string;

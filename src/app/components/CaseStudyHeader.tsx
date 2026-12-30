@@ -1,9 +1,6 @@
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import type { CaseStudy } from "@/app/types";
 import { tagToSlug } from "@/data/case-study-tags";
-import { SITE_URL } from "@/lib/site";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -21,19 +18,14 @@ export default function CaseStudyHeader({
 }) {
   const formattedDate = dateFormat.format(new Date(caseStudy.date));
 
-  const postUrl = `${SITE_URL}/case-study/${caseStudy.caseStudyId}/`;
-  const shareText = `"${caseStudy.name}" - ${caseStudy.description} (${readingMinutes} min read)`;
-  const xShareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(shareText)}`;
-  const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`;
-
   return (
-    <header className="pb-4">
-      <h1 className="leading-[1.15]">{caseStudy.name}</h1>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+    <header className="pb-4 text-center">
+      <h1>{caseStudy.name}</h1>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted">
         <time dateTime={caseStudy.date}>{formattedDate}</time>
         <span>{readingMinutes} min read</span>
         {caseStudy.tags.length > 0 && (
-          <span className="flex flex-wrap gap-x-3 gap-y-1">
+          <span className="flex flex-wrap justify-center gap-x-3 gap-y-1">
             {caseStudy.tags.map((tag) => (
               <Link
                 key={tag}
@@ -45,27 +37,6 @@ export default function CaseStudyHeader({
             ))}
           </span>
         )}
-        <span className="flex items-center gap-1 sm:ml-auto">
-          <span className="mr-1">Share</span>
-          <a
-            href={xShareUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Share on X"
-            className="inline-flex size-11 items-center justify-center hover:bg-sunken hover:text-ink sm:size-8"
-          >
-            <FontAwesomeIcon icon={faXTwitter} className="size-4" />
-          </a>
-          <a
-            href={linkedInShareUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Share on LinkedIn"
-            className="inline-flex size-11 items-center justify-center hover:bg-sunken hover:text-ink sm:size-8"
-          >
-            <FontAwesomeIcon icon={faLinkedin} className="size-4" />
-          </a>
-        </span>
       </div>
     </header>
   );

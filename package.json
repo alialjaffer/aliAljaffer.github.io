@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack -p 5050",
+    "dev": "cross-env NODE_OPTIONS=--max-old-space-size=2048 next dev -p 5050",
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
     "server": "json-server --port 3001 ./src/data/case-studies.json",

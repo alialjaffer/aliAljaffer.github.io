@@ -36,12 +36,13 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
   return (
     <nav
       aria-label="On this page"
-      className="mx-auto mt-4 max-w-[578px] border-y border-rule py-3"
+      className="mx-auto mt-4 max-w-[578px]"
     >
-      <p className="text-xs font-semibold tracking-[0.12em] text-muted">
-        On this page
-      </p>
-      <ul className="mt-2">
+      <details>
+        <summary className="min-h-11 cursor-pointer list-none content-center text-center text-sm text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+          On this page +
+        </summary>
+        <ul className="pb-4">
         {numberHeadings(headings).map((heading) => (
           <li
             key={heading.slug}
@@ -67,7 +68,8 @@ export default function CaseStudyToc({ headings }: CaseStudyTocProps) {
             </a>
           </li>
         ))}
-      </ul>
+        </ul>
+      </details>
     </nav>
   );
 }

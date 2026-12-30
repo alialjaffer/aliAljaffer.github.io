@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page does not exist.",
+  alternates: { canonical: null },
+};
 
 export default function NotFound({ message }: { message?: string }) {
   return (
-    <div
+    <main
+      id="main-content"
       data-page-type="404"
-      className="flex min-h-dvh flex-col items-center justify-center px-6 text-center"
+      className="flex flex-1 flex-col items-center justify-center px-6 text-center"
     >
       <h1 className="text-[2.3rem]">Page not found.</h1>
       {message && (
@@ -16,6 +24,6 @@ export default function NotFound({ message }: { message?: string }) {
       >
         ← Home
       </Link>
-    </div>
+    </main>
   );
 }

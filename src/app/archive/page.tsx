@@ -1,51 +1,23 @@
 import type { Metadata } from "next";
-import Layout from "@/app/components/Layout";
-import BackLink from "@/app/components/BackLink";
-import Footer from "@/app/components/Footer";
-import ArchiveFilter from "@/app/components/ArchiveFilter";
-import { getVisibleCaseStudies } from "@/lib/case-studies";
-import { SITE_URL } from "@/lib/site";
+import JsonLd from "@/app/components/JsonLd";
+import PostList from "@/app/components/PostList";
+import { getPostLinks } from "@/lib/posts";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-const title = "Archive - Ali Aljaffer";
-const description = "All blog posts and projects, grouped by year.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: `${SITE_URL}/archive/` },
-  openGraph: {
-    title,
-    description,
-    url: `${SITE_URL}/archive/`,
-    type: "website",
-  },
-  twitter: { card: "summary", title, description },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Articles",
+  description:
+    "Every article by Ali Aljaffer: Kubernetes, Terraform, CI/CD, cloud security, homelab and side projects, by year.",
+  path: "/archive/",
+});
 
 export default function ArchivePage() {
-  const items = [
-    ...(getVisibleCaseStudies("blog") ?? []),
-    ...(getVisibleCaseStudies("project") ?? []),
-  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
   return (
-    <Layout>
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="mx-auto w-full max-w-[53.75rem] flex-1 px-5 pb-10 pt-6 sm:px-6"
-      >
-        <BackLink href="/">← Home</BackLink>
-
-        <header className="mt-6">
-          <h1>Archive</h1>
-        </header>
-
-        <ArchiveFilter items={items} />
-      </main>
-      <Footer />
-    </Layout>
+    <>
+      <JsonLd data={breadcrumbs({ name: "Articles", path: "/archive/" })} />
+      <PostList posts={getPostLinks()} title="Articles" />
+    </>
   );
 }

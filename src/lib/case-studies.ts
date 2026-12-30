@@ -41,14 +41,19 @@ export function getTagCounts(): { tag: CaseStudyTag; count: number }[] {
 
 // Ranks other visible posts by shared tag count (ties broken by most recent),
 // dropping anything with zero overlap rather than backfilling with unrelated
-// posts just to hit the limit.
+// posts just to hit the limit. Posts that the page already links are left out.
 export function getRelatedCaseStudies(
   current: CaseStudy,
+  linked: (CaseStudy | null)[] = [],
   limit = 3,
 ): CaseStudy[] {
   const all = getAllCaseStudies() ?? [];
   return all
-    .filter((study) => study.show && study.caseStudyId !== current.caseStudyId)
+    .filter(
+      (study) =>
+        study.show &&
+        ![current, ...linked].some((post) => post?.caseStudyId === study.caseStudyId),
+    )
     .map((study) => ({
       study,
       sharedTags: study.tags.filter((tag) => current.tags.includes(tag))

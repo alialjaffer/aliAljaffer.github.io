@@ -1,67 +1,42 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import {
-  DM_Serif_Display,
-  Atkinson_Hyperlegible,
-} from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import UmamiEvents from "./components/UmamiEvents";
-import brand from "@/brand/brand.json";
 import { SITE_URL } from "@/lib/site";
-import { contactData } from "@/data/profile";
+import { HOME_DESCRIPTION, HOME_TITLE, KEYWORDS, NAME, pageMetadata } from "@/lib/seo";
+import { Literata } from "next/font/google";
+import { BEFORE_PAINT } from "./lamp/beforePaint";
+import Shell from "./lamp/Shell";
 
-const title = "Ali Aljaffer - Platform Engineer";
-const description =
-  "Portfolio of Ali Aljaffer, a platform engineer writing about Kubernetes, cloud infrastructure, and self-hosted systems.";
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: "Ali Aljaffer",
-      jobTitle: "Platform Engineer",
-      url: SITE_URL,
-      sameAs: contactData
-        .filter((c) => c.label !== "Resume" && c.label !== "Docs")
-        .map((c) => c.value),
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: title,
-      description,
-      author: { "@id": `${SITE_URL}/#person` },
-    },
-  ],
-};
+const literata = Literata({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-literata",
+});
 
 export const metadata: Metadata = {
+  ...pageMetadata({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+    keywords: KEYWORDS,
+  }),
   metadataBase: new URL(SITE_URL),
-  title,
-  description,
+  title: { default: HOME_TITLE, template: `%s - ${NAME}` },
+  applicationName: NAME,
+  authors: [{ name: NAME, url: SITE_URL }],
+  creator: NAME,
+  publisher: NAME,
   manifest: "/site.webmanifest",
-  alternates: {
-    canonical: SITE_URL,
-    types: { "application/rss+xml": `${SITE_URL}/rss.xml` },
-  },
-  openGraph: {
-    title,
-    description,
-    url: SITE_URL,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   icons: {
     apple: "/icons/apple-touch-icon.png",
@@ -69,23 +44,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: brand.light.paper,
+  colorScheme: "light dark",
 };
-
-const displayFont = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-dm-serif",
-  display: "swap",
-});
-
-const atkinsonFont = Atkinson_Hyperlegible({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-atkinson",
-  display: "swap",
-});
 
 export default function RootLayout({
   children,
@@ -95,20 +55,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${atkinsonFont.variable}`}
+      className={literata.variable}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://umami.alialjaffer.com" />
         <link rel="preconnect" href="https://assets.alialjaffer.com" />
         <link rel="dns-prefetch" href="https://giscus.app" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
       </head>
       <body>
-        {children}
+        <Shell>{children}</Shell>
         <UmamiEvents />
         <Script
           strategy="afterInteractive"

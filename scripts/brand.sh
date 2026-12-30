@@ -1,5 +1,6 @@
 #!/bin/sh
 # Vendor the theme from the main branch of the branding repo (export/portfolio only).
+# The icons and the colors of the web manifest are the site's own, so they stay.
 set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
@@ -16,15 +17,4 @@ cp "$src/brand.json" "$src/portfolio.css" src/brand/
 cp "$src"/fonts/*.woff2 "$src"/fonts/OFL-*.txt src/brand/fonts/
 mkdir -p src/brand/og
 cp "$src"/og/* src/brand/og/
-cp "$src/favicon.svg" src/app/icon.svg
-cp "$src/favicon.ico" src/app/favicon.ico
-cp "$src/apple-touch-icon.png" "$src/icon-192.png" "$src/icon-512.png" public/icons/
-node -e '
-const fs = require("fs");
-const brand = JSON.parse(fs.readFileSync("src/brand/brand.json", "utf8"));
-const manifest = JSON.parse(fs.readFileSync("public/site.webmanifest", "utf8"));
-manifest.background_color = brand.light.paper;
-manifest.theme_color = brand.light.paper;
-fs.writeFileSync("public/site.webmanifest", JSON.stringify(manifest, null, 2) + "\n");
-'
 echo "brand vendored from branding main ($(git -C "$tmp/branding" rev-parse --short HEAD))"

@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
+  devIndicators: false,
   allowedDevOrigins: ["ali.tail6c5083.ts.net", "*.tail6c5083.ts.net"],
+  // Lets the dev server use Turbopack next to the webpack setup of the build.
+  turbopack: {},
   webpack: (config, { isServer }) => {
     // Only allow fs module on server-side
     if (!isServer) {

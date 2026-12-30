@@ -2,12 +2,13 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import brand from "@/brand/brand.json";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const load = (...parts: string[]) => readFile(path.join(process.cwd(), ...parts));
+const font = (weight: number) =>
+  readFile(path.join(process.cwd(), "src/app/lamp/og", `literata-${weight}.ttf`));
 
+/** The picture that a shared link shows: the page under its lamp. */
 export async function brandCard({
   title,
   subtitle,
@@ -19,12 +20,7 @@ export async function brandCard({
   meta?: string;
   subtitleLines?: number;
 }) {
-  const [display, text, code] = await Promise.all([
-    load("src/brand/og/display.ttf"),
-    load("src/brand/og/text.ttf"),
-    load("src/brand/og/code.ttf"),
-  ]);
-  const c = brand.light;
+  const [regular, bold] = await Promise.all([font(400), font(600)]);
 
   return new ImageResponse(
     (
@@ -32,49 +28,63 @@ export async function brandCard({
         style={{
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          alignItems: "center",
           width: "100%",
           height: "100%",
-          padding: 64,
-          backgroundColor: c.paper,
-          color: c.ink,
-          fontFamily: "Text",
+          padding: "0 90px 40px",
+          background:
+            "linear-gradient(#ffeeb5, #ffe08a 52%, #f8a653 76%, #c5667a 88%, #5f5593)",
+          color: "#2e2608",
+          fontFamily: "Literata",
+          textAlign: "center",
         }}
       >
-        <div style={{ display: "flex", fontFamily: "Code", fontSize: 24, color: c.accent_ink }}>
-          alialjaffer.com
+        <div style={{ display: "flex", width: 3, height: 56, backgroundColor: "#2e2608" }} />
+        <svg width="136" height="106" viewBox="0 0 160 124">
+          <circle cx="80" cy="62" r="17" fill="#fffdf4" />
+          <path d="M72 0h16v10c30 4 50 24 52 52H20c2-28 22-48 52-52z" fill="#2e2608" />
+          <path d="M116 62v44" stroke="#2e2608" strokeWidth="2" />
+          <circle cx="116" cy="111" r="5" fill="#2e2608" />
+        </svg>
+        <div
+          style={{
+            display: "flex",
+            marginTop: 18,
+            fontWeight: 600,
+            fontSize: title.length > 42 ? 50 : 72,
+            lineHeight: 1.15,
+            letterSpacing: "-0.02em",
+            textWrap: "balance",
+          }}
+        >
+          {title}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ display: "flex", fontFamily: "Display", fontSize: title.length > 42 ? 58 : 76, lineHeight: 1.1, letterSpacing: "-0.02em", color: c.ink_strong }}>
-            {title}
+        {subtitle && (
+          <div
+            style={{
+              display: "-webkit-box",
+              WebkitBoxOrient: "vertical",
+              WebkitLineClamp: subtitleLines,
+              overflow: "hidden",
+              marginTop: 18,
+              fontSize: 28,
+              lineHeight: 1.4,
+              color: "#57461a",
+            }}
+          >
+            {subtitle}
           </div>
-          {subtitle && (
-            <div
-              style={{
-                display: "-webkit-box",
-                WebkitBoxOrient: "vertical",
-                WebkitLineClamp: subtitleLines,
-                overflow: "hidden",
-                fontSize: 28,
-                lineHeight: 1.4,
-                color: c.ink_soft,
-              }}
-            >
-              {subtitle}
-            </div>
-          )}
-          {meta && (
-            <div style={{ display: "flex", fontFamily: "Code", fontSize: 22, color: c.ink_soft }}>{meta}</div>
-          )}
+        )}
+        <div style={{ display: "flex", marginTop: "auto", fontSize: 24, color: "#fff8df" }}>
+          {meta ?? "alialjaffer.com"}
         </div>
       </div>
     ),
     {
       ...ogSize,
       fonts: [
-        { name: "Display", data: display, weight: brand.type.heading_weight as 700, style: "normal" },
-        { name: "Text", data: text, weight: 400, style: "normal" },
-        { name: "Code", data: code, weight: 400, style: "normal" },
+        { name: "Literata", data: regular, weight: 400, style: "normal" },
+        { name: "Literata", data: bold, weight: 600, style: "normal" },
       ],
     },
   );

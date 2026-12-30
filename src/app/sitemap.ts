@@ -16,9 +16,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // The home page and the lists change when there is a new article.
+  const newest = new Date(
+    Math.max(...articles.map((article) => article.lastModified.getTime())),
+  );
+
   const tags = getTagCounts().map(({ tag }) => ({
     url: `${BASE_URL}/tags/${tagToSlug(tag)}/`,
-    lastModified: new Date(),
+    lastModified: newest,
     changeFrequency: "weekly" as const,
     priority: 0.5,
   }));
@@ -26,19 +31,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${BASE_URL}/`,
-      lastModified: new Date(),
+      lastModified: newest,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${BASE_URL}/tags/`,
-      lastModified: new Date(),
+      lastModified: newest,
       changeFrequency: "weekly",
       priority: 0.6,
     },
     {
       url: `${BASE_URL}/archive/`,
-      lastModified: new Date(),
+      lastModified: newest,
       changeFrequency: "weekly",
       priority: 0.6,
     },

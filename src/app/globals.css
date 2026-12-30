@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../brand/portfolio.css";
+@import "./theme.css";
 
 @font-face {
   font-family: "OpenMono";
@@ -24,7 +25,6 @@
 
 @theme inline {
   --font-sans: var(--font-body);
-  --font-serif: var(--font-dm-serif), Georgia, serif;
   --color-ink: var(--brand-ink);
   --color-body: var(--brand-ink);
   --color-muted: var(--brand-ink-soft);
@@ -37,16 +37,20 @@
   --color-complement: var(--brand-complement);
 }
 
-:root {
-  color-scheme: light;
-  --font-body: var(--font-atkinson), Arial, Helvetica, sans-serif;
-}
-
 * {
   box-sizing: border-box;
 }
 
+html[data-end="top"] {
+  background: var(--above);
+}
+
+/*
+ * Phones show this color when a drag goes past an end of the page, but only if
+ * the body has no color. The page itself has it, in Shell.
+ */
 html {
+  background: var(--below);
   scroll-behavior: smooth;
   font-size: clamp(1rem, 0.6875rem + 0.3125vw, 1.1875rem);
 }
@@ -54,22 +58,21 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  color: var(--brand-ink);
   font-family: var(--font-body);
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: color 0.35s;
 }
 
 h1 {
   margin: 0;
-  font-family: var(--font-dm-serif), Georgia, serif;
-  font-size: clamp(2rem, 1.6rem + 1.8vw, 2.3rem);
-  font-weight: 400;
+  font-size: clamp(1.875rem, 1.6rem + 1.1vw, 2.375rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -90,7 +93,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--brand-ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -107,12 +110,52 @@ a:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/*
+ * From one page to the next. The lamp and the name move to their new place, the
+ * old text fades out and the new text comes up. Browsers without this just swap.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+::view-transition-old(.page) {
+  animation: page-out 0.12s ease-out both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 0.33s 0.12s ease-out both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
 }
 
 .markdown-content {
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: var(--color-ink);
+  color: var(--brand-ink);
   overflow-wrap: break-word;
 }
 
@@ -143,7 +186,7 @@ a:hover {
   margin: 2rem 0 0.75rem;
   font-size: 2rem;
   line-height: 1.2;
-  color: var(--color-ink);
+  color: var(--brand-ink);
 }
 
 .markdown-content h1:first-child {
@@ -152,7 +195,7 @@ a:hover {
 
 .markdown-content h2 {
   margin: 2rem 0 0.5rem;
-  color: var(--color-ink);
+  color: var(--brand-ink);
   font-family: var(--font-body);
   font-size: 1.35rem;
   font-weight: 600;
@@ -164,7 +207,7 @@ a:hover {
 
 .markdown-content h3 {
   margin: 1.5rem 0 0.4rem;
-  color: var(--color-ink);
+  color: var(--brand-ink);
   font-family: var(--font-body);
   font-size: 1.125rem;
   font-weight: 600;
@@ -173,30 +216,30 @@ a:hover {
 
 .markdown-content h4 {
   margin: 1.25rem 0 0.4rem;
-  color: var(--color-ink);
+  color: var(--brand-ink);
   font-size: 1rem;
   font-weight: 600;
 }
 
 .markdown-content a {
-  color: var(--color-ink);
+  color: var(--brand-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--brand-accent-ink);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 .markdown-content a:hover {
-  color: var(--color-accent);
+  color: var(--brand-accent-ink);
 }
 
 .markdown-content strong {
-  color: var(--color-ink);
+  color: var(--brand-ink);
   font-weight: 600;
 }
 
 .markdown-content em {
-  color: var(--color-ink);
+  color: var(--brand-ink);
 }
 
 .markdown-content ul,
@@ -227,8 +270,8 @@ a:hover {
 .markdown-content blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;
-  border-left: 2px solid var(--color-rule);
-  color: var(--color-muted);
+  border-left: 2px solid var(--brand-rule);
+  color: var(--brand-ink-soft);
 }
 
 .markdown-content blockquote > div:last-child,
@@ -239,7 +282,7 @@ a:hover {
 .markdown-content hr {
   margin: 2rem 0;
   border: 0;
-  border-top: 1px solid var(--color-rule);
+  border-top: 1px solid var(--brand-rule);
 }
 
 .markdown-content code {
@@ -255,10 +298,10 @@ a:hover {
   margin: 1.25rem 0;
   padding: 1rem;
   overflow-x: auto;
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--brand-rule);
   border-radius: var(--brand-radius);
-  background: var(--color-raised);
-  color: var(--color-ink);
+  background: var(--brand-paper-2);
+  color: var(--brand-ink);
   font-family: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875rem;
   line-height: 1.6;
@@ -282,14 +325,14 @@ a:hover {
 .markdown-content th,
 .markdown-content td {
   padding: 0.4rem 0.65rem;
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--brand-rule);
   text-align: left;
   vertical-align: top;
 }
 
 .markdown-content th {
-  background: var(--color-raised);
-  color: var(--color-ink);
+  background: var(--brand-paper-2);
+  color: var(--brand-ink);
   font-weight: 600;
 }
 
@@ -299,7 +342,7 @@ a:hover {
 
 .markdown-content figcaption {
   margin-top: 0.4rem;
-  color: var(--color-muted);
+  color: var(--brand-ink-soft);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -339,14 +382,14 @@ a:hover {
 
 .img-stripes,
 .img-placeholder {
-  background: var(--color-sunken);
+  background: var(--brand-paper-3);
 }
 
 .img-placeholder {
   display: grid;
   place-items: center;
   padding: 1rem;
-  color: var(--color-faint);
+  color: var(--brand-ink-faint);
   font-size: 0.875rem;
   line-height: 1.5;
   text-align: center;

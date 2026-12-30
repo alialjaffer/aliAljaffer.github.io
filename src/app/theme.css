@@ -1,0 +1,51 @@
+/* The colors, with the lamp on and off. */
+:root {
+  color-scheme: light;
+  --font-body: var(--font-literata), Georgia, serif;
+  --brand-code-inline-bg: color-mix(in srgb, var(--brand-ink) 9%, transparent);
+  --brand-code-inline-fg: var(--brand-ink);
+  --brand-paper: #ffe9a3;
+  --brand-paper-2: #fff3cb;
+  --brand-ink: #2e2608;
+  --brand-ink-soft: #57461a;
+  --brand-ink-faint: #57461a;
+  --brand-rule: #d9bd62;
+  --brand-accent-ink: #8f3d00;
+  /* The first and the last color of a page. */
+  --above: #fff2c4;
+  --below: #22233d;
+  /* How high the gradient at the foot of a page is. */
+  --foot: clamp(14rem, 38svh, 23rem);
+}
+
+/* Paler behind long text. */
+:root:has([data-page="post"]) {
+  --brand-paper: #fff8df;
+  --brand-paper-2: #fffdf4;
+  --brand-rule: #e8d9a4;
+}
+
+:root[data-lamp="off"] {
+  color-scheme: dark;
+  --brand-paper: #22233d;
+  --brand-paper-2: #2b2c4a;
+  --brand-ink: #e9e6f5;
+  --brand-ink-soft: #bdbbdb;
+  --brand-ink-faint: #bdbbdb;
+  --brand-rule: #474970;
+  --brand-accent-ink: #ffcf5c;
+  --above: #1b1c33;
+  --below: #ffcf5c;
+  --brand-syntax-comment: #aaa8c9;
+  --brand-syntax-punctuation: #c4c2dc;
+  --brand-syntax-keyword: #ffcf5c;
+  --brand-syntax-string: #a8dba8;
+  --brand-syntax-function: #9cc7ff;
+  --brand-syntax-number: #ffb18f;
+  --brand-syntax-type: #d5b8ff;
+}
+
+/* The top of an article is plain. */
+:root:has([data-page="post"]) {
+  --above: var(--brand-paper);
+}

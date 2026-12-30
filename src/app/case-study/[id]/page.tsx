@@ -4,14 +4,16 @@ import type { Metadata } from "next";
 import {
   getCaseStudy,
   getAllCaseStudyIds,
-  getRelatedCaseStudies,
   getAdjacentCaseStudies,
+  getRelatedCaseStudies,
 } from "@/lib/case-studies";
 import { getMarkdownContent } from "@/lib/markdown-loader";
 import { hasMath } from "@/lib/has-math";
 import { extractHeadings } from "@/lib/heading";
 import { estimateReadingMinutes } from "@/lib/reading-time";
 import { SITE_URL } from "@/lib/site";
+import { author, breadcrumbs, NAME, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/app/components/JsonLd";
 import CaseStudyClient from "./CaseStudyClient";
 import NotFound from "@/app/not-found";
 
@@ -28,25 +30,13 @@ export async function generateMetadata({
   const caseStudy = getCaseStudy(id);
   if (!caseStudy) return {};
 
-  const url = `${SITE_URL}/case-study/${id}/`;
-  return {
+  return pageMetadata({
     title: caseStudy.name,
     description: caseStudy.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: caseStudy.name,
-      description: caseStudy.description,
-      url,
-      type: "article",
-      publishedTime: caseStudy.date,
-      tags: caseStudy.tags,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: caseStudy.name,
-      description: caseStudy.description,
-    },
-  };
+    path: `/case-study/${id}/`,
+    keywords: [...caseStudy.tags, NAME],
+    article: { publishedTime: caseStudy.date, tags: caseStudy.tags },
+  });
 }
 
 export default async function CaseStudyPage({
@@ -66,40 +56,48 @@ export default async function CaseStudyPage({
   if (!content) {
     return NotFound({ message: `No content found for case study: ${id}` });
   }
-  const relatedPosts = getRelatedCaseStudies(caseStudy);
   const adjacent = getAdjacentCaseStudies(caseStudy);
   const headings = extractHeadings(content);
   if (caseStudy.images?.some((image) => image.url.length > 1))
     headings.push({ text: "Screenshots", slug: "screenshots", level: 2 });
   const url = `${SITE_URL}/case-study/${id}/`;
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": caseStudy.type === "blog" ? "BlogPosting" : "CreativeWork",
-    headline: caseStudy.name,
-    description: caseStudy.description,
-    url,
-    datePublished: caseStudy.date,
-    dateModified: caseStudy.date,
-    keywords: caseStudy.tags.join(", "),
-    image: `${SITE_URL}/case-study/${id}/opengraph-image`,
-    author: { "@id": `${SITE_URL}/#person` },
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": url,
+        mainEntityOfPage: url,
+        url,
+        headline: caseStudy.name,
+        description: caseStudy.description,
+        datePublished: caseStudy.date,
+        keywords: caseStudy.tags.join(", "),
+        wordCount: content.split(/\s+/).length,
+        inLanguage: "en",
+        image: `${url}opengraph-image`,
+        author,
+        publisher: author,
+        ...(caseStudy.repo && {
+          about: { "@type": "SoftwareSourceCode", codeRepository: caseStudy.repo },
+        }),
+      },
+      breadcrumbs(
+        { name: "Articles", path: "/archive/" },
+        { name: caseStudy.name, path: `/case-study/${id}/` },
+      ),
+    ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <CaseStudyClient
         caseStudy={{
           ...caseStudy,
           content: content || "",
         }}
-        relatedPosts={relatedPosts}
         adjacent={adjacent}
+        relatedPosts={getRelatedCaseStudies(caseStudy, [adjacent.prev, adjacent.next])}
         hasMath={hasMath(content)}
         headings={headings}
         readingMinutes={estimateReadingMinutes(content)}

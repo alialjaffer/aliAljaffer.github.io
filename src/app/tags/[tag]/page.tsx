@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Layout from "@/app/components/Layout";
-import BackLink from "@/app/components/BackLink";
-import PostRow from "@/app/components/PostRow";
-import Footer from "@/app/components/Footer";
+import JsonLd from "@/app/components/JsonLd";
+import PostList from "@/app/components/PostList";
 import NotFound from "@/app/not-found";
 import {
   CASE_STUDY_TAGS,
@@ -10,7 +8,8 @@ import {
   tagToSlug,
 } from "@/data/case-study-tags";
 import { getCaseStudiesByTag } from "@/lib/case-studies";
-import { SITE_URL } from "@/lib/site";
+import { getPostLinks } from "@/lib/posts";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return CASE_STUDY_TAGS.filter(
@@ -27,16 +26,12 @@ export async function generateMetadata({
   const tag = tagFromSlug(slug);
   if (!tag) return {};
 
-  const url = `${SITE_URL}/tags/${slug}/`;
-  const title = `${tag} - Ali Aljaffer`;
-  const description = `Blog posts and projects tagged "${tag}".`;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website" },
-    twitter: { card: "summary", title, description },
-  };
+  return pageMetadata({
+    title: `${tag} articles`,
+    description: `Articles and projects about ${tag} by Ali Aljaffer, platform engineer.`,
+    path: `/tags/${slug}/`,
+    keywords: [tag, "Ali Aljaffer"],
+  });
 }
 
 export default async function TagPage({
@@ -48,33 +43,20 @@ export default async function TagPage({
   const tag = tagFromSlug(slug);
   if (!tag) return NotFound({ message: `Unknown tag: ${slug}` });
 
-  const items = getCaseStudiesByTag(tag);
-  if (items.length === 0) {
+  const posts = getPostLinks().filter((post) => post.tags.includes(tag));
+  if (posts.length === 0) {
     return NotFound({ message: `No posts tagged "${tag}" yet` });
   }
 
   return (
-    <Layout>
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="mx-auto w-full max-w-[53.75rem] flex-1 px-5 pb-10 pt-6 sm:px-6"
-      >
-        <BackLink href="/">← Home</BackLink>
-
-        <header className="mt-6 border-b border-rule pb-4">
-          <h1>#{tagToSlug(tag)}</h1>
-        </header>
-
-        <ul className="mt-4">
-          {items.map((item) => (
-            <li key={item.caseStudyId}>
-              <PostRow item={item} />
-            </li>
-          ))}
-        </ul>
-      </main>
-      <Footer />
-    </Layout>
+    <>
+      <JsonLd
+        data={breadcrumbs(
+          { name: "Tags", path: "/tags/" },
+          { name: tag, path: `/tags/${slug}/` },
+        )}
+      />
+      <PostList posts={posts} title={`#${tagToSlug(tag)}`} all />
+    </>
   );
 }

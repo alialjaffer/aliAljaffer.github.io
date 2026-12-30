@@ -5,10 +5,9 @@ export const alt = "Ali Aljaffer - Platform Engineer";
 export const size = ogSize;
 export const contentType = "image/png";
 
-const NAME = "Ali Aljaffer";
-const ROLE = "Platform Engineer";
-const TAGLINE = "Cloud Engineering and DevOps Portfolio";
-
 export default async function Image() {
-  return brandCard({ title: NAME, subtitle: ROLE, meta: TAGLINE });
+  return brandCard({
+    title: "Ali Aljaffer",
+    subtitle: "Platform engineer. Articles and videos about platform engineering and cloud computing.",
+  });
 }

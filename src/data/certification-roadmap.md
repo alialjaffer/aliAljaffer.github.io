@@ -77,4 +77,4 @@ So, if you're building a cloud projects you're probably scared of running over a
 
 Depending on how long you spend recording the demo, you will pay literally CENTS only. And you never have to be more.
 
-When you are ready for Kubernetes, here is [what I learned from passing all five exams](/case-study/k8s-adventures-pt2/).
+When you are ready for Kubernetes, here is [what I learned from passing all five exams](/article/k8s-adventures-pt2/).

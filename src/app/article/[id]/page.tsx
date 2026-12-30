@@ -1,4 +1,4 @@
-// src/app/case-study/[id]/page.tsx
+// src/app/article/[id]/page.tsx
 
 import type { Metadata } from "next";
 import {
@@ -34,7 +34,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: caseStudy.name,
     description: caseStudy.description,
-    path: `/case-study/${id}/`,
+    path: `/article/${id}/`,
     keywords: [...caseStudy.tags, NAME],
     article: {
       publishedTime: caseStudy.date,
@@ -65,7 +65,7 @@ export default async function CaseStudyPage({
   const headings = extractHeadings(content);
   if (caseStudy.images?.some((image) => image.url.length > 1))
     headings.push({ text: "Screenshots", slug: "screenshots", level: 2 });
-  const url = `${SITE_URL}/case-study/${id}/`;
+  const url = `${SITE_URL}/article/${id}/`;
   const videos = videosIn(content, caseStudy.description);
   const jsonLd = {
     "@graph": [
@@ -91,7 +91,7 @@ export default async function CaseStudyPage({
       },
       breadcrumbs(
         { name: "Articles", path: "/archive/" },
-        { name: caseStudy.name, path: `/case-study/${id}/` },
+        { name: caseStudy.name, path: `/article/${id}/` },
       ),
     ],
   };

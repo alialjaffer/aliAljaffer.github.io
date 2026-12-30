@@ -33,7 +33,7 @@ fai:
 - An Electron desktop app for Windows, macOS, and Linux (Homebrew cask and installers).
 - Telegram, on the phone.
 
-Its sibling, [grooszy](/case-study/grooszy/), was built the same week on the same infrastructure.
+Its sibling, [grooszy](/article/grooszy/), was built the same week on the same infrastructure.
 
 ## Demo
 
@@ -90,7 +90,7 @@ Two gotchas. The old `/search` endpoint returns `410 Gone`, so I use `/rest/api/
 
 ## How It Runs
 
-fai shares grooszy's spine (covered in the [homelab post](/case-study/homelab/)):
+fai shares grooszy's spine (covered in the [homelab post](/article/homelab/)):
 
 - **Auth**: Keycloak OIDC with direct JWT validation (no `oauth2-proxy`). `AUTH_MODE` splits Compose (`proxy-header` behind Caddy) from Kubernetes (`oidc`).
 - **Storage**: Postgres runs on a CNPG cluster with scheduled backups. Attachments and `TELEGRAM_STATE_FILE` share a Longhorn RWX PVC.

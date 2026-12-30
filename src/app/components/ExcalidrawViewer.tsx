@@ -7,10 +7,12 @@ const Excalidraw = dynamic(() => import("./Drawing"), { ssr: false });
 interface ExcalidrawViewerProps {
   src?: string;
   height?: string | number;
+  /** The id of the element, such as a frame, that fills the first view. */
+  start?: string;
 }
 
 type SceneData = {
-  elements?: unknown[];
+  elements?: { id: string }[];
   appState?: Record<string, unknown>;
   files?: Record<string, unknown>;
 };
@@ -18,11 +20,16 @@ type SceneData = {
 type ExcalidrawAPI = {
   getAppState: () => { width: number; scrollX: number; zoom: { value: number } };
   updateScene: (scene: { appState: Record<string, unknown> }) => void;
+  scrollToContent: (
+    target: unknown,
+    opts: { fitToViewport: true; viewportZoomFactor: number; animate: false },
+  ) => void;
 };
 
 export default function ExcalidrawViewer({
   src,
   height = 500,
+  start,
 }: ExcalidrawViewerProps) {
   const [data, setData] = useState<SceneData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +54,15 @@ export default function ExcalidrawViewer({
     let cancelled = false;
     const id = window.setTimeout(() => {
       if (cancelled) return;
+      const first = start && data.elements?.find((element) => element.id === start);
+      if (first) {
+        api.scrollToContent(first, {
+          fitToViewport: true,
+          viewportZoomFactor: 0.95,
+          animate: false,
+        });
+        return;
+      }
       const s = api.getAppState();
       api.updateScene({
         appState: {
@@ -58,7 +74,7 @@ export default function ExcalidrawViewer({
       cancelled = true;
       window.clearTimeout(id);
     };
-  }, [api, data]);
+  }, [api, data, start]);
 
   useEffect(() => {
     if (!src || !visible) return;
@@ -90,6 +106,7 @@ export default function ExcalidrawViewer({
   return (
     <div
       ref={containerRef}
+      data-drawing
       style={{ height: typeof height === "number" ? `${height}px` : height }}
       className="relative my-6 overflow-hidden rounded border border-rule"
     >

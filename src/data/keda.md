@@ -184,4 +184,4 @@ stringData:
 
 - Kustomize-ready; one command to apply. `kubectl kustomize .` on the root project directory! Works on any Kubernetes cluster with KEDA and CRDs installed. [Deploying KEDA](https://keda.sh/docs/2.19/deploy/)
 
-- No cluster yet? A single old laptop is enough: see how I built [a K3s homelab](/case-study/k3s-homelab/).
+- No cluster yet? A single old laptop is enough: see how I built [a K3s homelab](/article/k3s-homelab/).

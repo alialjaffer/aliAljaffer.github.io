@@ -14,7 +14,7 @@ k8s-adventures-pt2:
 ---
 
 As a follow-up to [The Kubernetes learning journey (so far)
-](/case-study/k8s-adventures/), I've actually gone and achieved Kubestronaut status, by passing all five Kubernetes exams from the Cloud-Native Computing Foundation (CNCF): **CKAD** (Dec. 13, 2025) -> **CKA** (Dec. 19, 2025) -> **KCNA + KCSA** (Jan. 31, 2026) -> **CKS** (Feb. 8, 2026).
+](/article/k8s-adventures/), I've actually gone and achieved Kubestronaut status, by passing all five Kubernetes exams from the Cloud-Native Computing Foundation (CNCF): **CKAD** (Dec. 13, 2025) -> **CKA** (Dec. 19, 2025) -> **KCNA + KCSA** (Jan. 31, 2026) -> **CKS** (Feb. 8, 2026).
 
 Now let's go through what I learned working on each one! But before we do, here general tips that apply to all the exams:
 

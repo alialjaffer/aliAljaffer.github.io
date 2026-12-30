@@ -47,4 +47,4 @@ Output isn't limited to plain decode - `-o env`, `-o json`, `-o jsonc`, and `-o 
 - Output formats that plug directly into `kubectl patch` and `.env` workflows
 - CI (`go vet` + `go test`) and prebuilt binaries for macOS, Windows, and Linux using Makefile
 
-Need a cluster to try it on? Here is how I built [mine](/case-study/homelab/).
+Need a cluster to try it on? Here is how I built [mine](/article/homelab/).

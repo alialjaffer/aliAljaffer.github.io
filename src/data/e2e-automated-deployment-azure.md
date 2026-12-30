@@ -18,7 +18,7 @@ e2e-automated-deployment-azure:
 
 ## Overview
 
-This is an improvement from the first project, [Azure Three-tier E-commerce App](/case-study/azure-3t-app/), where deployment is fully automated using CI/CD principles and pipelines. Visit the repository: [aliAljaffer/e2e-automated-deployment-azure-app](https://github.com/aliAljaffer/e2e-automated-deployment-azure-app/tree/main)
+This is an improvement from the first project, [Azure Three-tier E-commerce App](/article/azure-3t-app/), where deployment is fully automated using CI/CD principles and pipelines. Visit the repository: [aliAljaffer/e2e-automated-deployment-azure-app](https://github.com/aliAljaffer/e2e-automated-deployment-azure-app/tree/main)
 
 ## Demo
 

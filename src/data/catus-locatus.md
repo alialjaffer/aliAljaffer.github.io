@@ -28,7 +28,7 @@ catus-locatus:
 
 I was sponsored by Saudi Digital Academy (SDA) to attend a 3-month DevOps & Cloud Computing Bootcamp conducted by IronHack [(IronHack's version of the bootcamp)](https://www.ironhack.com/de-en/devops-cloud-computing/remote). In it, I improved my skills in Bash scripting, Linux, GitOps, Azure, Ansible, Terraform, Kubernetes, and more.
 
-For the final project, we had to deploy a three-tier application onto a Kubernetes Cluster (Azure Kubernetes Service). The application code was provided to us, but I chose to deploy this app instead. The project before it was [an automated deployment on Azure](/case-study/e2e-automated-deployment-azure/).
+For the final project, we had to deploy a three-tier application onto a Kubernetes Cluster (Azure Kubernetes Service). The application code was provided to us, but I chose to deploy this app instead. The project before it was [an automated deployment on Azure](/article/e2e-automated-deployment-azure/).
 
 You can find the source code of the Kubernetes-deployed version here: [aliAljaffer/catus-locatus-k8s](https://github.com/aliAljaffer/catus-locatus-k8s)
 
@@ -40,7 +40,7 @@ Our team's PowerPoint slides: [Catus Locatus](https://docs.google.com/presentati
 
 ## Current Version!
 
-Homelab Cluster version: [team4.tuwaiqtracker.com/](https://team4.tuwaiqtracker.com/) hosted on [my homelab](https://alialjaffer.com/case-study/homelab/)
+Homelab Cluster version: [team4.tuwaiqtracker.com/](https://team4.tuwaiqtracker.com/) hosted on [my homelab](https://alialjaffer.com/article/homelab/)
 
 ## Overview
 

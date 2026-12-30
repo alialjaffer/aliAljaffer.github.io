@@ -32,7 +32,8 @@ function pageType(pathname: string) {
   if (marked) return marked;
   const segments = pathname.split("/").filter(Boolean);
   if (!segments.length) return "home";
-  if (segments[0] === "case-study") return "case-study";
+  // The old name of the path, so that the counts continue from before the move.
+  if (segments[0] === "article") return "case-study";
   if (segments[0] === "tags") return segments.length > 1 ? "tag" : "tags";
   if (segments[0] === "archive") return "archive";
   return "page";

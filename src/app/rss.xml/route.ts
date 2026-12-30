@@ -21,12 +21,15 @@ export function GET() {
 
   const itemsXml = items
     .map((item) => {
-      const url = `${SITE_URL}/case-study/${item.caseStudyId}/`;
+      const url = `${SITE_URL}/article/${item.caseStudyId}/`;
+      // Feed readers know an article by its guid. A new one would show them every
+      // article as unread, so it stays the address from before the move.
+      const guid = `${SITE_URL}/case-study/${item.caseStudyId}/`;
       return `
     <item>
       <title>${escapeXml(item.name)}</title>
       <link>${url}</link>
-      <guid>${url}</guid>
+      <guid isPermaLink="false">${guid}</guid>
       <pubDate>${new Date(item.date).toUTCString()}</pubDate>
       <description>${escapeXml(item.description)}</description>
     </item>`;

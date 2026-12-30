@@ -120,4 +120,4 @@ response = lambda_client.invoke(
 
 ## Conclusion
 
-This was an overall fun (and slightly frustrating at times) project to build. It came at a time where I was craving a break from studying by watching theory lectures, and actually got me to go with the hands-on approach to AWS. Another project that runs entirely on AWS is [a website for my local gym](/case-study/body-power-gym/).
+This was an overall fun (and slightly frustrating at times) project to build. It came at a time where I was craving a break from studying by watching theory lectures, and actually got me to go with the hands-on approach to AWS. Another project that runs entirely on AWS is [a website for my local gym](/article/body-power-gym/).

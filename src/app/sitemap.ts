@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogs = getVisibleCaseStudies("blog") ?? [];
 
   const articles = [...blogs, ...projects].map((article) => ({
-    url: `${BASE_URL}/case-study/${article.caseStudyId}/`,
+    url: `${BASE_URL}/article/${article.caseStudyId}/`,
     lastModified: new Date(article.updated ?? article.date),
     changeFrequency: "monthly" as const,
     priority: 0.8,

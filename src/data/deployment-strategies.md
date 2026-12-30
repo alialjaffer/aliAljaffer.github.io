@@ -63,4 +63,4 @@ All of them need a working `readinessProbe`. Without it, Kubernetes sends reques
 
 - [The drawing from the video, in Excalidraw](https://excalidraw.com/#json=IFSo0h9d64vxWMyOo_ztN,ENr1Mtx_44kgoXKHc5befw)
 - [The dashboard and the manifests, on GitHub](https://github.com/aliAljaffer/app-deployments)
-- Also on Kubernetes: [scaling workers from a queue with KEDA](/case-study/keda/)
+- Also on Kubernetes: [scaling workers from a queue with KEDA](/article/keda/)

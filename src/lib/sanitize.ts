@@ -24,7 +24,7 @@ export const sanitizeSchema: Options = {
       "width",
       "height",
     ],
-    excalidraw: ["src", "height"],
+    excalidraw: ["src", "height", "start"],
   },
 };
 

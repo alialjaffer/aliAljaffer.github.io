@@ -99,4 +99,4 @@ This is the model `tree`:
 - Tagged resources using AWS Tags, helps track spending, logs, and resource lookup.
 - Allows the user to set different budget variables like `limit_amount`, `limit_unit`, `budget_threshold`, and `AWS_REGION`.
 
-More Terraform, this time on Azure: [a three-tier web app](/case-study/azure-3t-app/).
+More Terraform, this time on Azure: [a three-tier web app](/article/azure-3t-app/).

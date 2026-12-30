@@ -88,4 +88,4 @@ Honestly, was super proud of the outcome. Achieved all the goals I set initially
 
 ## Conclusion
 
-As mentioned before, I did not expect this outcome the way it did. I would have loved if the box was better-suited to the screen and device, but in the end I decorated it to make it less hideous. Overall, super happy with this! Later, an old laptop became [my first Kubernetes homelab](/case-study/k3s-homelab/).
+As mentioned before, I did not expect this outcome the way it did. I would have loved if the box was better-suited to the screen and device, but in the end I decorated it to make it less hideous. Overall, super happy with this! Later, an old laptop became [my first Kubernetes homelab](/article/k3s-homelab/).

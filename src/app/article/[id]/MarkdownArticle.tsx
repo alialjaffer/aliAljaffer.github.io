@@ -173,8 +173,12 @@ export default function MarkdownArticle({
                 </a>
               );
             },
-            excalidraw: (props: { src?: string; height?: string }) => (
-              <ExcalidrawViewer src={props.src} height={props.height} />
+            excalidraw: (props: { src?: string; height?: string; start?: string }) => (
+              <ExcalidrawViewer
+                src={props.src}
+                height={props.height}
+                start={props.start}
+              />
             ),
           } as Components
         }

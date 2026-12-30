@@ -1,0 +1,2 @@
+# Articles were at /case-study/ before. The same rule is in nginx.conf.
+/case-study/* /article/:splat 301

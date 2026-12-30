@@ -20,7 +20,7 @@ export default function YouTube({
 }) {
   const [playing, setPlaying] = useState(false);
   const { width = 1280, height = 720, variants = [] } = still ?? {};
-  const box = "relative mx-auto my-6 block aspect-video w-full max-w-[578px] overflow-hidden";
+  const box = "relative mx-auto my-6 block aspect-video w-full overflow-hidden";
 
   if (playing) {
     const url = new URL(src);
@@ -52,7 +52,7 @@ export default function YouTube({
       <img
         src={variants.at(-1)?.src ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
         srcSet={variants.map((v) => `${v.src} ${v.width}w`).join(", ") || undefined}
-        sizes="min(100vw, 578px)"
+        sizes="min(100vw, 812px)"
         alt=""
         width={width}
         height={height}

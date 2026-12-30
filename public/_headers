@@ -5,7 +5,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 # Next writes Open Graph images without a file extension, so the platform
-# cannot infer a type. Both shapes cover the root, tag and case-study pages.
+# cannot infer a type. Both shapes cover the root, tag and article pages.
 /opengraph-image
   Content-Type: image/png
 
@@ -19,6 +19,7 @@
   Cache-Control: public, max-age=2592000
 
 /drawings/*
+  Content-Type: application/json
   Cache-Control: public, max-age=86400
 
 /post-images/*

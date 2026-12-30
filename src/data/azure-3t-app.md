@@ -72,4 +72,4 @@ Not shown are monitoring alerts and autoscaling settings. This diagram just cove
 
 ## Conclusion
 
-A very frustrating project to work on, mainly due to Azure-specific annoyances but I'm glad it's done! Enjoyed getting to know all the resources and how they work and connect together! For the next version, I [automated the whole deployment with CI/CD pipelines](/case-study/e2e-automated-deployment-azure/).
+A very frustrating project to work on, mainly due to Azure-specific annoyances but I'm glad it's done! Enjoyed getting to know all the resources and how they work and connect together! For the next version, I [automated the whole deployment with CI/CD pipelines](/article/e2e-automated-deployment-azure/).

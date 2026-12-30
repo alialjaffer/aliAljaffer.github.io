@@ -170,4 +170,4 @@ _As of June 23, 2025_
 
 ## Conclusion
 
-I'm very proud of this project, not only for the experience I gained building and maintaining it, but also for the fact that it's being used by hundreds of people at the moment. I always wanted a public-facing website that served a purpose! Later I built [a website for my local gym](/case-study/body-power-gym/).
+I'm very proud of this project, not only for the experience I gained building and maintaining it, but also for the fact that it's being used by hundreds of people at the moment. I always wanted a public-facing website that served a purpose! Later I built [a website for my local gym](/article/body-power-gym/).

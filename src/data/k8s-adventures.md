@@ -47,4 +47,4 @@ I learned this saying, which is a design philosophy where you treat your systems
 
 Excited to get even more in-depth, and go over more administrative concepts in K8s. Also looking forward to the security aspect of it!
 
-**UPDATE:** I passed [all five Kubernetes exams](/case-study/k8s-adventures-pt2/), and wrote down how I built [the K3s homelab](/case-study/k3s-homelab/).
+**UPDATE:** I passed [all five Kubernetes exams](/article/k8s-adventures-pt2/), and wrote down how I built [the K3s homelab](/article/k3s-homelab/).

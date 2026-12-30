@@ -22,7 +22,7 @@ export default function HomePage() {
         I also write <Link href="/archive/">articles</Link> and make{" "}
         <a href={youtube}>videos</a> about platform engineering and cloud computing. My
         latest article is{" "}
-        <Link href={`/case-study/${latest.id}/`} className={styles.latest}>
+        <Link href={`/article/${latest.id}/`} className={styles.latest}>
           {Icon && <Icon aria-hidden="true" />}
           <span>{latest.short}</span>
         </Link>

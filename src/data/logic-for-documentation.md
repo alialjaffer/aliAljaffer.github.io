@@ -226,4 +226,4 @@ What actually changed:
 
 Nothing new was added. The logic and information stayed the same, and the wording finally got precise.
 
-Writing is only half of it, the team has to find it too: I also gave a session on [working together on GitHub](/case-study/teamwork-and-collaboration/).
+Writing is only half of it, the team has to find it too: I also gave a session on [working together on GitHub](/article/teamwork-and-collaboration/).

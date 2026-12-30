@@ -14,7 +14,7 @@ export default function RelatedPosts({ items }: { items: CaseStudy[] }) {
           const Icon = postIcons[item.caseStudyId];
           return (
             <li key={item.caseStudyId}>
-              <Link href={`/case-study/${item.caseStudyId}/`}>
+              <Link href={`/article/${item.caseStudyId}/`}>
                 {Icon && <Icon aria-hidden="true" />}
                 <span>{item["short-title"] ?? item.name}</span>
               </Link>

@@ -22,7 +22,7 @@ export default function PostList({
           <ul>
             {group.posts.map((post) => (
               <li key={post.id}>
-                <Link href={`/case-study/${post.id}/`}>{post.title}</Link>
+                <Link href={`/article/${post.id}/`}>{post.title}</Link>
               </li>
             ))}
           </ul>

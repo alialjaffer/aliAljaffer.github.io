@@ -166,4 +166,4 @@ We have two ECR repos: `bapgym/frontend` and `bapgym/backend`. I also set up an 
 
 ## Conclusion
 
-This has been the most fun I had so far in a project. It had everything: web developing a website, working with a backend, containerization, cloud deployment, security, networking, automation, monitoring, and even PHOTOGRAPHY/VIDEOGRAPHY. It has truly been an experience and I'm so glad I learned so much working on it! Now, to re-do the project using Infrastructure as Code! 😊 I also built [Tuwaiq Tracker](/case-study/tuwaiq-tracker/) with Next.js.
+This has been the most fun I had so far in a project. It had everything: web developing a website, working with a backend, containerization, cloud deployment, security, networking, automation, monitoring, and even PHOTOGRAPHY/VIDEOGRAPHY. It has truly been an experience and I'm so glad I learned so much working on it! Now, to re-do the project using Infrastructure as Code! 😊 I also built [Tuwaiq Tracker](/article/tuwaiq-tracker/) with Next.js.
